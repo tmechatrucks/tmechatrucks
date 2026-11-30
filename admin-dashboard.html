@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -442,10 +441,14 @@ th{font-size:12px;color:var(--muted)}
 
             <div class="field">
               <label>Price including VAT (RWF) *</label>
-              <input id="price" type="number" min="0" step="1" required>
+              <input id="price" type="number" min="0" step="0.01" required>
             </div>
 
             <div class="field">
+              <label for="unitOfMeasure">Unit of Measure (optional)</label>
+              <input id="unitOfMeasure" list="priceUnits" maxlength="24" placeholder="L, KG, PCS, SET…">
+              <datalist id="priceUnits"><option value="L"><option value="KG"><option value="PCS"><option value="M"><option value="SET"><option value="PAIR"><option value="DRUM"></datalist>
+            </div><div class="field">
               <label>VAT rate (%)</label>
               <input id="vat" type="number" min="0" max="100" step="0.01" value="18">
             </div>
@@ -1004,7 +1007,7 @@ function preview() {
 
   $('excl').value = Number.isFinite(price) &&
     Number.isFinite(vat) && vat >= 0
-      ? money(Math.round(price / (1 + vat / 100)))
+      ? money(Math.round(price / (1 + vat / 100))) + ($("condition").value === "new" && $("unitOfMeasure").value.trim() ? "/" + $("unitOfMeasure").value.trim() : "")
       : '';
 
   const used = $('condition').value === 'used';
@@ -1014,7 +1017,7 @@ function preview() {
     : 'new-product.html';
 
   for (const id of [
-    'manufacturer','partNumber','quality',
+    'unitOfMeasure','manufacturer','partNumber','quality',
     'oe','fitment','specs'
   ]) {
     $(id).disabled = used;
@@ -1039,6 +1042,7 @@ function edit(id, table) {
     name:'name',
     sku:'sku',
     price:'unit_price_incl_vat',
+    unitOfMeasure:'unit_of_measure',
     vat:'vat_rate',
     qty:'stock_qty',
     manufacturer:'manufacturer',
@@ -1301,6 +1305,7 @@ validateFiles(files, existingCount, true);
 
     Object.assign(payload, {
       condition:'new',
+      unit_of_measure:$('unitOfMeasure').value.trim().replace(/^\/+/, '') || null,
       manufacturer:$('manufacturer').value.trim() || null,
       manufacturer_part_number:$('partNumber').value.trim() || null,
       quality_grade:$('quality').value || null,
@@ -1669,6 +1674,7 @@ $('newProduct').onclick = () => {
 };
 
 $('price').oninput = preview;
+$('unitOfMeasure').oninput = preview;
 $('vat').oninput = preview;
 $('condition').onchange = preview;
 

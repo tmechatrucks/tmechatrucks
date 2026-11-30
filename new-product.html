@@ -2284,6 +2284,12 @@ body.np-cart-lock {overflow:hidden;}
     }).format(number);
   }
 
+  function unitSuffix(product) {
+    const unit = String(product?.unit_of_measure || "").trim();
+    return unit ? "/" + unit : "";
+  }
+  function unitMoney(value, product) { return money(value) + unitSuffix(product); }
+
   function vatRate(product) {
     const rate = Number(product?.vat_rate);
     return 18; // The existing inclusive price is split into net + 18% VAT; no VAT added twice.
@@ -2638,8 +2644,8 @@ body.np-cart-lock {overflow:hidden;}
           <div class="np-sku">${t("sku")}: ${sku}</div>
           <div class="np-card-price-panel">
             <div class="np-price-label">${t("priceExcl")}</div>
-            ${discount && oldPrice !== null ? `<div class="np-price-before"><span class="np-old-price">${money(oldPrice)}</span><span class="np-discount-badge">-${discount}%</span></div>` : ""}
-            <div class="np-price">${price === null ? t("invalidPrice") : money(price)}</div>
+            ${discount && oldPrice !== null ? `<div class="np-price-before"><span class="np-old-price">${escapeHtml(unitMoney(oldPrice, product))}</span><span class="np-discount-badge">-${discount}%</span></div>` : ""}
+            <div class="np-price">${price === null ? t("invalidPrice") : escapeHtml(unitMoney(price, product))}</div>
           </div>
           <div class="np-card-actions">
             <button type="button" class="np-button np-secondary" data-view="${id}">
@@ -2750,13 +2756,13 @@ body.np-cart-lock {overflow:hidden;}
     }
     const oldExcl = oldExclVat(product);
     const discount = discountPercent(product);
-    oldPriceNode.textContent = discount && oldExcl !== null ? `${money(oldExcl)}  (−${discount}%)` : "";
+    oldPriceNode.textContent = discount && oldExcl !== null ? `${unitMoney(oldExcl, product)}  (−${discount}%)` : "";
     oldPriceNode.hidden = !discount;
-    $("#npDetailExcl").textContent = excl === null ? t("invalidPrice") : money(excl);
-    $("#npDetailVat").textContent = vat === null ? t("invalidPrice") : money(vat);
+    $("#npDetailExcl").textContent = excl === null ? t("invalidPrice") : unitMoney(excl, product);
+    $("#npDetailVat").textContent = vat === null ? t("invalidPrice") : unitMoney(vat, product);
     const vatLabel = $("#npDetailVat").previousElementSibling;
     if (vatLabel) vatLabel.textContent = `${t("vatAmount")} (18%)`;
-    $("#npDetailIncl").textContent = gross === null ? t("invalidPrice") : money(gross);
+    $("#npDetailIncl").textContent = gross === null ? t("invalidPrice") : unitMoney(gross, product);
     $("#npDetailAdd").disabled = gross === null;
     $("#npDetailQuantity").value = "1";
     updateDetailTotal();
@@ -2821,7 +2827,7 @@ body.np-cart-lock {overflow:hidden;}
         <div>
           <h3>${escapeHtml(product.name || t("unnamedProduct"))}</h3>
           <div class="np-sku">${t("sku")}: ${escapeHtml(product.sku || "—")}</div>
-          <div class="np-cart-item-price">${money(gross)} / ${t("unitPrice")}</div>
+          <div class="np-cart-item-price">${escapeHtml(unitSuffix(product) ? unitMoney(gross, product) : money(gross) + " / " + t("unitPrice"))}</div>
           <div class="np-quantity">
             <button type="button" data-minus="${escapeHtml(id)}" aria-label="${t("decrease")}">−</button>
             <input type="number" min="1" step="1" value="${quantity}"
@@ -2927,8 +2933,8 @@ body.np-cart-lock {overflow:hidden;}
 
         lines.push(`${index + 1}. ${product.name || t("unnamedProduct")}`);
         lines.push(`   ${t("sku")}: ${product.sku || "—"}`);
-        lines.push(`   ${t("qty")}: ${item.quantity}`);
-        lines.push(`   ${t("unitPrice")}: ${money(gross)}`);
+        lines.push(`   ${t("qty")}: ${item.quantity}${unitSuffix(product) ? " " + unitSuffix(product).slice(1) : ""}`);
+        lines.push(`   ${t("unitPrice")}: ${unitMoney(gross, product)}`);
         lines.push(`   ${t("subtotal")}: ${money(gross * item.quantity)}`);
         lines.push("");
       });
@@ -2963,7 +2969,7 @@ body.np-cart-lock {overflow:hidden;}
 
       const { data, error } = await supabaseClient
         .from("public_products")
-        .select("id, sku, name, description, image_url, unit_price_incl_vat, original_price_incl_vat, vat_rate, is_active, manufacturer, manufacturer_part_number, oe_numbers, quality_grade, technical_specs, fitment_notes")
+        .select("id, sku, name, description, image_url, unit_price_incl_vat, original_price_incl_vat, unit_of_measure, vat_rate, is_active, manufacturer, manufacturer_part_number, oe_numbers, quality_grade, technical_specs, fitment_notes")
         .eq("is_active", true);
 
       if (error) throw error;
