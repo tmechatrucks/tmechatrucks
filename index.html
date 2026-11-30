@@ -308,6 +308,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 .testimonial-meta{font-size:12px;color:var(--muted);margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
 
+.testimonial-card .review-photo{display:block;width:80px;height:80px;max-width:100%;object-fit:cover;object-position:center 20%;border-radius:50%;border:2px solid #c49a32;margin:12px auto 18px;background:var(--light)}
+
 .testimonial-stars{color:#c58b13;letter-spacing:2px;margin-bottom:8px;font-size:16px}
 
 .testimonial-actions{text-align:center;margin-top:26px}
@@ -2935,10 +2937,10 @@ async function loadApprovedTestimonials() {
   try {
     const { data, error } = await supabaseClient
       .from("testimonials")
-      .select("customer_name, service_used, testimonial, created_at")
+      .select("customer_name, service_used, testimonial, photo_url, created_at")
       .eq("status", "approved")
       .order("created_at", { ascending:false })
-      .limit(30);
+      .limit(3);
 
     if (error) throw error;
 
@@ -2953,6 +2955,22 @@ async function loadApprovedTestimonials() {
       const testimonial = escapeHtml(review.testimonial);
       const date = formatReviewDate(review.created_at, getLanguage());
 
+      let photoHtml = "";
+      if (review.photo_url) {
+        try {
+          const url = new URL(review.photo_url, document.baseURI);
+          if (url.protocol === "https:" || url.protocol === "http:") {
+            const photo = document.createElement("img");
+            photo.className = "review-photo";
+            photo.src = url.href;
+            photo.alt = review.customer_name || "";
+            photo.loading = "lazy";
+            photo.referrerPolicy = "no-referrer";
+            photoHtml = photo.outerHTML;
+          }
+        } catch (_) { /* Ignore invalid photo URLs. */ }
+      }
+
       const dateHtml = date
         ? '<div class="testimonial-meta">' + escapeHtml(date) + '</div>'
         : "";
@@ -2960,6 +2978,7 @@ async function loadApprovedTestimonials() {
       return (
         '<article class="testimonial-card">' +
           '<div class="testimonial-stars" aria-label="Customer review">★★★★★</div>' +
+          photoHtml +
           '<p>“' + testimonial + '”</p>' +
           '<div class="testimonial-meta"><strong>' +
           customerName + '</strong><br>' + serviceUsed + '</div>' +
