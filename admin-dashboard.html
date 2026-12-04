@@ -460,12 +460,12 @@ th{font-size:12px;color:var(--muted)}
 
             <div class="field">
               <label>Minimum stock (alert threshold)</label>
-              <input id="minimumStock" type="number" value="2" readonly>
+              <input id="minimumStock" type="number" min="0" step="1" value="2" required>
             </div>
 
             <div class="field">
               <label>Current stock (staff only)</label>
-              <input id="qty" readonly>
+              <input id="qty" type="number" min="0" step="1" required>
             </div>
 
             <div class="field">
@@ -484,22 +484,22 @@ th{font-size:12px;color:var(--muted)}
             </div>
 
             <div class="field">
-              <label>Manufacturer (New)</label>
+              <label>Manufacturer</label>
               <input id="manufacturer">
             </div>
 
             <div class="field">
-              <label>Manufacturer part number (New)</label>
+              <label>Manufacturer part number</label>
               <input id="partNumber">
             </div>
 
             <div class="field">
-              <label>Quality grade (New)</label>
+              <label>Quality grade</label>
               <input id="quality">
             </div>
 
             <div class="field">
-              <label>OE numbers (New)</label>
+              <label>OE numbers</label>
               <input id="oe">
             </div>
 
@@ -509,12 +509,12 @@ th{font-size:12px;color:var(--muted)}
             </div>
 
             <div class="field full">
-              <label>Fitment notes (New)</label>
+              <label>Fitment notes</label>
               <textarea id="fitment"></textarea>
             </div>
 
             <div class="field full">
-              <label>Technical specs JSON (New)</label>
+              <label>Technical specs JSON</label>
               <textarea id="specs">{}</textarea>
             </div>
 
@@ -557,7 +557,7 @@ th{font-size:12px;color:var(--muted)}
       <div class="card">
         <h3>Staff stock management</h3>
         <div class="note">
-          Low stock threshold: 2 units. Stock is not shown publicly.
+          Low stock threshold: configured per product. Stock is not shown publicly.
         </div>
 
         <div class="toolbar">
@@ -1007,7 +1007,7 @@ function preview() {
 
   $('excl').value = Number.isFinite(price) &&
     Number.isFinite(vat) && vat >= 0
-      ? money(Math.round(price / (1 + vat / 100))) + ($("condition").value === "new" && $("unitOfMeasure").value.trim() ? "/" + $("unitOfMeasure").value.trim() : "")
+      ? money(Math.round(price / (1 + vat / 100))) + ($("unitOfMeasure").value.trim() ? "/" + $("unitOfMeasure").value.trim() : "")
       : '';
 
   const used = $('condition').value === 'used';
@@ -1020,7 +1020,7 @@ function preview() {
     'unitOfMeasure','manufacturer','partNumber','quality',
     'oe','fitment','specs'
   ]) {
-    $(id).disabled = used;
+    $(id).disabled = false;
   }
 }
 
@@ -1045,6 +1045,7 @@ function edit(id, table) {
     unitOfMeasure:'unit_of_measure',
     vat:'vat_rate',
     qty:'stock_qty',
+    minimumStock:'minimum_stock',
     manufacturer:'manufacturer',
     partNumber:'manufacturer_part_number',
     quality:'quality_grade',
@@ -1059,6 +1060,7 @@ function edit(id, table) {
     $(id).value = p[column] ?? '';
   }
 
+  $('minimumStock').value = p.minimum_stock ?? 2;
   $('oe').value = (p.oe_numbers || []).join(', ');
   $('specs').value = JSON.stringify(
     p.technical_specs || {}, null, 2
@@ -1085,7 +1087,10 @@ function validate() {
     throw Error('Enter valid name, SKU, price and VAT.');
   }
 
-  return {name, sku, price, vat};
+  const qty = Number($('qty').value);
+  const minimum = Number($('minimumStock').value);
+  if ($('qty').value === '' || $('minimumStock').value === '' || !Number.isSafeInteger(qty) || qty < 0 || qty > 2147483647 || !Number.isSafeInteger(minimum) || minimum < 0 || minimum > 2147483647) throw Error('Enter valid non-negative whole stock quantities.');
+  return {name, sku, price, vat, qty, minimum};
 }
 
 function validateFiles(files, existingCount = 0, used = false) {
@@ -1279,6 +1284,7 @@ validateFiles(files, existingCount, true);
   }
 
   const payload = {
+    minimum_stock:values.minimum,
     name:values.name,
     sku:values.sku,
     description:$('description').value.trim(),
@@ -1289,7 +1295,7 @@ validateFiles(files, existingCount, true);
     country_of_origin:$('countryOfOrigin').value.trim() || null
   };
 
-  if (table === 'products') {
+  {
     let specs;
 
     try {
@@ -1304,7 +1310,6 @@ validateFiles(files, existingCount, true);
     }
 
     Object.assign(payload, {
-      condition:'new',
       unit_of_measure:$('unitOfMeasure').value.trim().replace(/^\/+/, '') || null,
       manufacturer:$('manufacturer').value.trim() || null,
       manufacturer_part_number:$('partNumber').value.trim() || null,
@@ -1312,10 +1317,11 @@ validateFiles(files, existingCount, true);
       oe_numbers:$('oe').value.split(',')
         .map(s => s.trim()).filter(Boolean),
       technical_specs:specs,
-      fitment_notes:$('fitment').value.trim(),
-      publication_status:status,
-      is_active:status === 'published'
+      fitment_notes:$('fitment').value.trim()
     });
+  }
+  if (table === 'products') {
+    Object.assign(payload, {condition:'new', publication_status:status, is_active:status === 'published'});
   } else {
     Object.assign(payload, {
       is_active:status === 'published',
@@ -1325,6 +1331,12 @@ validateFiles(files, existingCount, true);
     });
   }
 
+  const delta = values.qty - Number(selected?.stock_qty ?? 0);
+  let stockReason = '';
+  if (delta !== 0) {
+    stockReason = (prompt(`Reason for stock change (${delta > 0 ? '+' : ''}${delta}):`) || '').trim();
+    if (stockReason.length < 3) { notice('Stock change cancelled: reason required.', true); return; }
+  }
   if (!selected) payload.stock_qty = 0;
 
   busy = true;
@@ -1346,8 +1358,13 @@ validateFiles(files, existingCount, true);
     if (result.error) throw result.error;
 
     const id = result.data.id;
+    if (delta !== 0) {
+      const fn = table === 'products' ? 'adjust_new_stock' : 'adjust_used_stock';
+      const {error} = await db.rpc(fn, {p_product_id:id, p_quantity_change:delta, p_reason:stockReason});
+      if (error) throw error;
+    }
 
-    if (selected) await saveGalleryChanges(id, table);
+    if (selected && (removedPhotos.size || (mainPhotoUrl && mainPhotoUrl !== selected.image_url))) await saveGalleryChanges(id, table);
     await uploadPhotos(id, table);
     await load();
     edit(id, table);
@@ -1388,8 +1405,8 @@ function renderStock() {
       <td>${safe(p.name)}</td>
       <td>${safe(p.sku)}</td>
       <td>${safe(p.stock_qty ?? '—')}</td>
-      <td>${Number(p.stock_qty) <= 2
-        ? '<span class="low">LOW ≤ 2</span>' : 'OK'}</td>
+      <td>${Number(p.stock_qty) <= Number(p.minimum_stock ?? 2)
+        ? `<span class="low">LOW ≤ ${safe(p.minimum_stock ?? 2)}</span>` : 'OK'}</td>
       <td>
         <button class="btn small secondary"
           data-stock="${safe(p.id)}">Adjust</button>
@@ -1504,7 +1521,7 @@ function renderReports() {
       <td>${safe(p.name)}</td>
       <td>${published(p) ? 'Yes' : 'No'}</td>
       <td>${safe(p.stock_qty ?? '')}</td>
-      <td>${Number(p.stock_qty) <= 2 ? 'LOW' : 'OK'}</td>
+      <td>${Number(p.stock_qty) <= Number(p.minimum_stock ?? 2) ? 'LOW' : 'OK'}</td>
       <td>${money(p.unit_price_incl_vat)}</td>
     </tr>
   `).join('');
