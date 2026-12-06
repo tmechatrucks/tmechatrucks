@@ -319,7 +319,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 .product-img img{object-fit:contain}.photo-open{display:block;width:100%;height:100%;padding:0;border:0;background:#e9eef4;cursor:zoom-in}.gallery-main{cursor:zoom-in}#photoViewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:12px;background:#101820;color:white;z-index:3000}#photoViewer::backdrop{background:#101820}#photoViewer[open]{display:flex;flex-direction:column;gap:10px}.viewer-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.viewer-controls button{background:#fff;color:#082b50;border:0;border-radius:8px;padding:8px 14px}.viewer-stage{flex:1;min-height:0;overflow:auto;display:grid;place-items:center}.viewer-stage img{width:100%;height:100%;max-height:75dvh;object-fit:contain;cursor:zoom-in}.viewer-stage.zoomed{display:block}.viewer-stage.zoomed img{width:200%;height:auto;max-width:none;max-height:none;cursor:zoom-out}.viewer-thumbs{display:flex;justify-content:center;gap:8px;overflow:auto}.viewer-thumbs button{background:#fff;border:2px solid transparent;border-radius:6px;padding:3px}.viewer-thumbs button[aria-pressed=true]{border-color:#ff8a00}.viewer-thumbs img{width:60px;height:48px;object-fit:contain}
-.stock-qty{font-size:13px;font-weight:700}.stock-qty.available{color:#176343}.stock-qty.unavailable{color:#a22323}</style></head><body>
+.stock-qty{font-size:13px;font-weight:700}.stock-qty.available{color:#176343}.stock-qty.unavailable{color:#a22323}
+/* Keep search and cart together while scrolling on desktop. */
+.catalogue-sidebar{min-width:0;display:flex;flex-direction:column;gap:12px}
+.catalogue-sidebar .search{width:100%}
+@media(min-width:851px){
+ .catalogue-sidebar{position:sticky;top:105px;align-self:start;max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 8px}
+ #cartOverlay{position:static;inset:auto;min-width:0}
+ #cartOverlay .modal{max-height:none;overflow:visible}
+}
+@media(max-width:850px){
+ .catalogue-layout{display:flex;flex-direction:column;gap:0}
+ .catalogue-sidebar{order:-1;width:100%;margin-top:16px}
+ .catalogue-main{width:100%}
+}
+</style></head><body>
 
   <div class="topbar">
 
@@ -376,7 +390,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <section class="hero"><div class="hero-content"><span class="eyebrow" data-t="eyebrow">TRUSTED PARTS · EAST AFRICA</span><h1 data-t="heroTitle">Quality Used Spare Parts</h1><p data-t="heroText">Explore carefully selected used truck spare parts. View product details and send your request to our team for availability confirmation.</p><a class="btn btn-orange" href="#catalogue" data-t="explore">Explore Used Parts ↓</a></div></section>
 
-<main class="catalogue" id="catalogue"><div class="container"><div class="section-head"><div><span class="section-kicker" data-t="catalogueKicker">OUR CATALOGUE</span><h2 data-t="catalogueTitle">Available Used Parts</h2><p data-t="catalogueText">Browse our used parts and send a request. Our team will confirm availability.</p></div><label class="search">⌕ <input id="search" type="search" data-placeholder="search" placeholder="Search by part name or SKU" autocomplete="off"></label></div><div class="catalogue-layout"><div class="catalogue-main"><div class="results" id="results" aria-live="polite"></div><div class="products" id="products"><div class="status" data-t="loading">Loading available parts…</div></div></div><div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal" style="max-width:540px"><button class="close" data-close="cartOverlay" aria-label="Close">×</button><h2 id="cartTitle" data-t="yourCart">Your Used Parts Cart</h2><div class="cart-list" id="cartList"></div><div class="cart-total" id="cartTotal"></div><button class="btn btn-orange" id="sendRequest" data-t="send">Send Request on WhatsApp</button><p style="font-size:12px;color:var(--muted)" data-t="requestNote">This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.</p></div></div></div></div></main>
+<main class="catalogue" id="catalogue"><div class="container"><div class="section-head"><div><span class="section-kicker" data-t="catalogueKicker">OUR CATALOGUE</span><h2 data-t="catalogueTitle">Available Used Parts</h2><p data-t="catalogueText">Browse our used parts and send a request. Our team will confirm availability.</p></div></div><div class="catalogue-layout"><div class="catalogue-main"><div class="results" id="results" aria-live="polite"></div><div class="products" id="products"><div class="status" data-t="loading">Loading available parts…</div></div></div><aside class="catalogue-sidebar"><label class="search">⌕ <input id="search" type="search" data-placeholder="search" placeholder="Search by part name or SKU" autocomplete="off"></label><div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal" style="max-width:540px"><button class="close" data-close="cartOverlay" aria-label="Close">×</button><h2 id="cartTitle" data-t="yourCart">Your Used Parts Cart</h2><div class="cart-list" id="cartList"></div><div class="cart-total" id="cartTotal"></div><button class="btn btn-orange" id="sendRequest" data-t="send">Send Request on WhatsApp</button><p style="font-size:12px;color:var(--muted)" data-t="requestNote">This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.</p></div></div></aside></div></div></main>
 
 <button class="cart-fab" id="cartFab" aria-label="Open cart">🛒<span class="count" id="cartCount">0</span></button>  <div class="floating-contact">
 
