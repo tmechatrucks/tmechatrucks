@@ -326,6 +326,7 @@ th{font-size:12px;color:var(--muted)}
       <button data-page="reports">▥ Reports</button>
       <button data-page="activity">◷ Activity</button>
       <a href="Messages.html" target="_blank" rel="noopener">✉ Messages ↗</a>
+      <a href="admin-announcements.html" id="announcementAdmin" hidden>▣ Announcements</a>
       <button data-page="testimonials">★ Testimonials</button>
     </nav>
   </aside>
@@ -910,6 +911,7 @@ async function init() {
 
   const tab = document.querySelector('[data-page="testimonials"]');
   if (tab) tab.hidden = staffRole !== 'admin';
+  document.getElementById('announcementAdmin').hidden = staffRole !== 'admin';
 
   await load();
   reset();

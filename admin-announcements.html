@@ -1,0 +1,1072 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Manage Announcements | T-MechaTrucks</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.10/dist/umd/supabase.min.js"></script>
+
+<style>
+:root {
+  --navy: #082b50;
+  --orange: #ff8a00;
+  --background: #edf3f8;
+  --border: #dbe5ef;
+  --white: #ffffff;
+  --green: #18794e;
+  --red: #a12635;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--navy);
+  font: 15px/1.5 Arial, sans-serif;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.back-link {
+  display: inline-flex;
+  padding: 11px 17px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.back-link:hover {
+  background: #174b78;
+}
+
+h1 {
+  font-size: clamp(25px, 4vw, 36px);
+  margin-bottom: 8px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: #617589;
+  margin-bottom: 20px;
+}
+
+form,
+article {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(16px, 3vw, 30px);
+  margin: 15px 0;
+  box-shadow: 0 8px 24px #082b500b;
+}
+
+form {
+  border-top: 4px solid var(--orange);
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+input:not([type=checkbox]),
+textarea,
+select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #bbcbd8;
+  border-radius: 8px;
+  background: white;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input[type=checkbox] {
+  accent-color: var(--navy);
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+details {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 10px 0;
+  padding: 14px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details[open] {
+  background: #fbfdff;
+}
+
+button {
+  background: var(--navy);
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+
+button:hover:not(:disabled) {
+  background: #174b78;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button[value="publish"] {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+button[value="publish"]:hover:not(:disabled) {
+  background: #e77c00;
+}
+
+button[value="draft"],
+#resetBtn {
+  background: #e6eef6;
+  color: var(--navy);
+}
+
+.btn-delete {
+  background: #fce8eb;
+  color: var(--red);
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: var(--red);
+  color: white;
+}
+
+.btn-preview {
+  background: #e6eef6;
+  color: var(--navy);
+}
+
+.btn-unpublish {
+  background: #fff0db;
+  color: #914900;
+}
+
+#feedback {
+  position: sticky;
+  bottom: 10px;
+  z-index: 5;
+  background: var(--navy);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+#feedback:empty {
+  display: none;
+}
+
+#feedback.error {
+  background: var(--red);
+}
+
+#feedback.success {
+  background: var(--green);
+}
+
+.upload-box {
+  background: #f7faff;
+  border: 2px dashed #bbcbd8;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.help {
+  font-size: 13px;
+  color: #617589;
+  font-weight: 400;
+}
+
+#attachments div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--background);
+  border-radius: 8px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+#list article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.announcement-info {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.announcement-info strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-published {
+  background: #e1f5e9;
+  color: var(--green);
+}
+
+.badge-draft {
+  background: #fff0db;
+  color: #914900;
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.list-actions button {
+  padding: 9px 13px;
+  font-size: 13px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 12px;
+}
+
+.list-header h2 {
+  margin: 0;
+}
+
+#count {
+  background: var(--navy);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.empty {
+  padding: 25px;
+  text-align: center;
+  background: white;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: #617589;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 14px;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .list-actions {
+    width: 100%;
+  }
+
+  .list-actions button {
+    flex: 1 1 40%;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+  <div class="topbar">
+    <div class="brand">
+      <img src="images/logo.webp" alt="T-MechaTrucks logo">
+      <span>T-MechaTrucks &amp; Parts Ltd</span>
+    </div>
+
+    <a class="back-link" href="admin-dashboard.html">
+      ← Admin Dashboard
+    </a>
+  </div>
+
+  <h1>Manage Announcements</h1>
+
+  <p class="subtitle">
+    Create, publish and manage company news and announcements.
+  </p>
+
+  <p id="status">Checking access…</p>
+
+  <section id="panel" hidden>
+
+    <form id="form">
+
+      <h2 id="heading">New announcement</h2>
+
+      <label>
+        Category
+        <select id="category">
+          <option>Company News</option>
+          <option>New Arrivals</option>
+          <option>Special Offers</option>
+          <option>Job Vacancies</option>
+          <option>Internships</option>
+          <option>Public Notices</option>
+          <option>Events</option>
+          <option>Technical Tips</option>
+        </select>
+      </label>
+
+      <div id="translations"></div>
+
+      <div class="upload-box">
+        <label>
+          Upload Images &amp; Documents
+
+          <input
+            type="file"
+            id="files"
+            multiple
+            accept="image/jpeg,image/png,image/webp,application/pdf"
+          >
+        </label>
+
+        <div class="help">
+          JPG, JPEG, PNG, WebP — maximum 5 MB per image.
+          <br>
+          PDF — maximum 20 MB per document.
+        </div>
+
+        <div id="attachments"></div>
+      </div>
+
+      <label>
+        <input type="checkbox" id="homepage" checked>
+        Show on homepage
+      </label>
+
+      <label>
+        <input type="checkbox" id="pinned">
+        Pin important announcement
+      </label>
+
+      <div class="actions">
+
+        <button type="submit" value="draft">
+          Save Draft
+        </button>
+
+        <button type="submit" value="publish">
+          Publish Announcement
+        </button>
+
+        <button type="button" id="resetBtn">
+          New / Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+    <div id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="list-header">
+      <h2>Saved announcements</h2>
+      <span id="count">0</span>
+    </div>
+
+    <div id="list"></div>
+
+  </section>
+</main>
+
+<script>
+const db = supabase.createClient(
+  'https://ivyzjzbtdlphjaeywtxa.supabase.co',
+  'sb_publishable_8uDL-s41xR7B7KHlfWCovA_v7ixrNAP'
+);
+
+const $ = id => document.getElementById(id);
+
+const langs = ['en', 'rw', 'fr', 'sw', 'zh'];
+
+const languageNames = {
+  en: 'EN — English',
+  rw: 'RW — Kinyarwanda',
+  fr: 'FR — Français',
+  sw: 'SW — Kiswahili',
+  zh: 'ZH — 中文'
+};
+
+let current = null;
+let attachments = [];
+let busy = false;
+let pendingId = null;
+
+const uuid = () => {
+  const b = crypto.getRandomValues(new Uint8Array(16));
+
+  b[6] = (b[6] & 15) | 64;
+  b[8] = (b[8] & 63) | 128;
+
+  const h = Array.from(
+    b,
+    x => x.toString(16).padStart(2, '0')
+  ).join('');
+
+  return h.slice(0, 8) + '-' +
+         h.slice(8, 12) + '-' +
+         h.slice(12, 16) + '-' +
+         h.slice(16, 20) + '-' +
+         h.slice(20);
+};
+
+function msg(message, type = 'info') {
+  $('feedback').textContent = message;
+
+  $('feedback').classList.toggle(
+    'error',
+    type === 'error'
+  );
+
+  $('feedback').classList.toggle(
+    'success',
+    type === 'success'
+  );
+
+  if ($('panel').hidden) {
+    $('status').textContent = message;
+  }
+}
+
+function check(result) {
+  if (result.error) {
+    throw result.error;
+  }
+
+  return result.data;
+}
+
+function setBusy(value) {
+  busy = value;
+
+  document.querySelectorAll(
+    '#form button, #form input, #form textarea, #form select, #list button'
+  ).forEach(element => {
+    element.disabled = value;
+  });
+}
+
+for (const l of langs) {
+  const details = document.createElement('details');
+
+  details.open = l === 'en';
+
+  details.innerHTML = `
+    <summary>${languageNames[l]}</summary>
+
+    <label>
+      Title
+      <input id="title-${l}">
+    </label>
+
+    <label>
+      Description
+      <textarea id="body-${l}"></textarea>
+    </label>
+  `;
+
+  $('translations').append(details);
+}
+
+function drawFiles() {
+  $('attachments').replaceChildren();
+
+  attachments.forEach((file, index) => {
+    const row = document.createElement('div');
+
+    const name = document.createElement('span');
+    name.textContent = file.name;
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.textContent = 'Remove';
+    button.className = 'btn-delete';
+    button.disabled = busy;
+
+    button.onclick = () => {
+      if (busy) return;
+
+      attachments.splice(index, 1);
+      drawFiles();
+    };
+
+    row.append(name, button);
+    $('attachments').append(row);
+  });
+}
+
+function edit(a, scroll = true) {
+  current = a;
+  pendingId = null;
+
+  // Safe form reset: avoids conflicts with element names.
+  HTMLFormElement.prototype.reset.call($('form'));
+
+  for (const l of langs) {
+    $('title-' + l).value =
+      a?.translations?.[l]?.title || '';
+
+    $('body-' + l).value =
+      a?.translations?.[l]?.body || '';
+  }
+
+  attachments = [...(a?.attachments || [])];
+
+  $('category').value =
+    a?.category || 'Company News';
+
+  $('homepage').checked =
+    a?.homepage ?? true;
+
+  $('pinned').checked =
+    a?.pinned ?? false;
+
+  $('heading').textContent =
+    a ? 'Edit announcement' : 'New announcement';
+
+  drawFiles();
+
+  if (scroll) {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+}
+
+$('resetBtn').onclick = () => {
+  if (busy) return;
+
+  edit(null);
+  msg('');
+};
+
+async function refreshAfterSave(message) {
+  try {
+    await load();
+    msg(message, 'success');
+  } catch (error) {
+    msg(
+      message +
+      ' However, the list could not refresh. Reload this page.',
+      'info'
+    );
+  }
+}
+
+async function load() {
+  const rows = check(
+    await db
+      .from('announcements')
+      .select('*')
+      .order('created_at', {
+        ascending: false
+      })
+  );
+
+  $('list').replaceChildren();
+  $('count').textContent = rows.length;
+
+  if (!rows.length) {
+    const empty = document.createElement('div');
+
+    empty.className = 'empty';
+    empty.textContent = 'No saved announcements yet.';
+
+    $('list').append(empty);
+    return;
+  }
+
+  for (const a of rows) {
+    const article = document.createElement('article');
+
+    const info = document.createElement('div');
+    info.className = 'announcement-info';
+
+    const title = document.createElement('strong');
+
+    title.textContent =
+      a.translations?.en?.title ||
+      Object.values(a.translations || {})[0]?.title ||
+      'Untitled';
+
+    const badge = document.createElement('span');
+
+    badge.className = a.published
+      ? 'badge badge-published'
+      : 'badge badge-draft';
+
+    badge.textContent = a.published
+      ? 'Published'
+      : 'Draft';
+
+    const metadata = document.createElement('p');
+    metadata.className = 'help';
+
+    metadata.textContent =
+      a.category + ' · ' +
+      (a.attachments?.length || 0) + ' attachment(s)';
+
+    info.append(title, badge, metadata);
+
+    const actions = document.createElement('div');
+    actions.className = 'list-actions';
+
+    const buttons = [
+      [
+        'Edit',
+        '',
+        () => edit(a)
+      ],
+
+      [
+        'Preview',
+        'btn-preview',
+        () => {
+          if (!a.published) {
+            edit(a);
+
+            msg(
+              'Draft: ' +
+              (a.translations?.en?.title ||
+              Object.values(a.translations || {})[0]?.title ||
+              'Untitled')
+            );
+
+            return;
+          }
+
+          location.href =
+            'announcements.html#' + a.id;
+        }
+      ]
+    ];
+
+    if (a.published) {
+      buttons.push([
+        'Unpublish',
+        'btn-unpublish',
+        async () => {
+          check(
+            await db
+              .from('announcements')
+              .update({
+                published: false,
+                published_at: null
+              })
+              .eq('id', a.id)
+              .select('id')
+              .single()
+          );
+
+          edit(null, false);
+
+          await refreshAfterSave(
+            'Announcement unpublished successfully.'
+          );
+        }
+      ]);
+    }
+
+    buttons.push([
+      'Delete',
+      'btn-delete',
+      async () => {
+        if (!confirm(
+          'Are you sure you want to delete this announcement?'
+        )) {
+          return;
+        }
+
+        check(
+          await db
+            .from('announcements')
+            .delete()
+            .eq('id', a.id)
+            .select('id')
+            .single()
+        );
+
+        if (current?.id === a.id) {
+          edit(null, false);
+        }
+
+        await refreshAfterSave(
+          'Announcement deleted successfully.'
+        );
+      }
+    ]);
+
+    for (const [name, className, action] of buttons) {
+      const button = document.createElement('button');
+
+      button.type = 'button';
+      button.textContent = name;
+      button.className = className;
+      button.disabled = busy;
+
+      button.onclick = async () => {
+        if (busy) return;
+
+        setBusy(true);
+
+        try {
+          await action();
+        } catch (error) {
+          msg(error.message, 'error');
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      actions.append(button);
+    }
+
+    article.append(info, actions);
+    $('list').append(article);
+  }
+}
+
+$('form').onsubmit = async event => {
+  event.preventDefault();
+
+  if (busy) return;
+
+  const submitter = event.submitter;
+
+  const published =
+    submitter?.value === 'publish';
+
+  const originalText =
+    submitter?.textContent;
+
+  let uploaded = [];
+  let saved = false;
+  let writeStarted = false;
+
+  setBusy(true);
+
+  if (submitter) {
+    submitter.textContent = published
+      ? 'Publishing…'
+      : 'Saving draft…';
+  }
+
+  msg(
+    published
+      ? 'Publishing announcement…'
+      : 'Saving draft…'
+  );
+
+  try {
+    const translations = {};
+
+    for (const l of langs) {
+      const title =
+        $('title-' + l).value.trim();
+
+      const body =
+        $('body-' + l).value.trim();
+
+      if (title || body) {
+        if (!title) {
+          throw new Error(
+            'Title required for ' + languageNames[l]
+          );
+        }
+
+        translations[l] = {
+          title,
+          body
+        };
+      }
+    }
+
+    if (!Object.keys(translations).length) {
+      throw new Error(
+        'Please enter at least one announcement title.'
+      );
+    }
+
+    const files = [...$('files').files];
+
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'application/pdf'
+    ];
+
+    for (const file of files) {
+      const maxSize =
+        (file.type === 'application/pdf' ? 20 : 5)
+        * 1024 * 1024;
+
+      if (
+        !allowedTypes.includes(file.type) ||
+        file.size > maxSize
+      ) {
+        throw new Error(
+          'Invalid file type or size: ' + file.name
+        );
+      }
+    }
+
+    // Reuse the same ID when retrying a failed save.
+    const id = current?.id || pendingId || uuid();
+
+    pendingId = id;
+
+    for (const file of files) {
+      const path = id + '/' + uuid();
+
+      check(
+        await db.storage
+          .from('announcement-files')
+          .upload(path, file, {
+            contentType: file.type
+          })
+      );
+
+      uploaded.push({
+        path,
+        name: file.name,
+        type: file.type
+      });
+    }
+
+    const row = {
+      id,
+      translations,
+      category: $('category').value,
+      attachments: [
+        ...attachments,
+        ...uploaded
+      ],
+      homepage: $('homepage').checked,
+      pinned: $('pinned').checked,
+      published,
+      published_at: published
+        ? (
+            current?.published_at ||
+            new Date().toISOString()
+          )
+        : null
+    };
+
+    writeStarted = true;
+
+    const savedRow = check(
+      await db
+        .from('announcements')
+        .upsert(row)
+        .select('*')
+        .single()
+    );
+
+    saved = true;
+    uploaded = [];
+
+    // Keep the saved ID until the form resets successfully.
+    current = savedRow;
+
+    edit(null, false);
+
+    await refreshAfterSave(
+      published
+        ? 'Announcement published successfully.'
+        : 'Draft saved successfully.'
+    );
+
+  } catch (error) {
+
+    if (!saved && uploaded.length) {
+
+      // Only remove uploads when no database write was attempted.
+      // A network error can leave the write outcome uncertain.
+      if (!writeStarted) {
+        try {
+          await db.storage
+            .from('announcement-files')
+            .remove(uploaded.map(file => file.path));
+        } catch (cleanupError) {
+          console.error(cleanupError);
+        }
+      }
+    }
+
+    if (saved) {
+      msg(
+        'Announcement saved. Please reload the page to refresh the form.',
+        'info'
+      );
+    } else if (writeStarted) {
+      msg(
+        'Save could not be confirmed. Reload the page and check Saved announcements before retrying. ' +
+        error.message,
+        'error'
+      );
+    } else {
+      msg(error.message, 'error');
+    }
+
+  } finally {
+    setBusy(false);
+
+    if (submitter) {
+      submitter.textContent = originalText;
+    }
+  }
+};
+
+(async () => {
+  const authData = check(
+    await db.auth.getUser()
+  );
+
+  const user = authData.user;
+
+  if (!user) {
+    location.replace('login.html');
+    return;
+  }
+
+  const roles = check(
+    await db
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id)
+  );
+
+  if (!roles.some(role => role.role === 'admin')) {
+    throw new Error('Admin access required.');
+  }
+
+  $('panel').hidden = false;
+
+  $('status').textContent =
+    'Signed in as ' + user.email;
+
+  await load();
+
+})().catch(error => {
+  msg(error.message, 'error');
+});
+</script>
+
+</body>
+</html>
