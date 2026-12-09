@@ -327,7 +327,7 @@ th{font-size:12px;color:var(--muted)}
       <button data-page="activity">◷ Activity</button>
       <a href="Messages.html" target="_blank" rel="noopener">✉ Messages ↗</a>
       <a href="admin-announcements.html" id="announcementAdmin" hidden>▣ Announcements</a>
-      <button data-page="testimonials">★ Testimonials</button>
+      <button data-page="testimonials">★ Customer Reviews</button>
     </nav>
   </aside>
 
@@ -867,7 +867,7 @@ function setPage(page) {
     stock:'Stock Management',
     reports:'Reports',
     activity:'Activity History',
-    testimonials:'Testimonials'
+    testimonials:'Customer Reviews'
   })[page];
 
   if (page === 'stock') renderStock();
@@ -1600,7 +1600,7 @@ async function loadTestimonials() {
     .limit(500);
 
   if (error) {
-    notice('Testimonials: ' + error.message, true);
+    notice('Customer Reviews: ' + error.message, true);
     return;
   }
 
