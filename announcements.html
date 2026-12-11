@@ -1361,7 +1361,7 @@ body{min-height:100vh;display:flex;flex-direction:column;background:var(--light)
 </style><style id="header-spacing-fix">@media(min-width:1400px){.tm-header-inner,.np-header .np-header-inner{width:min(1400px,96%)!important;max-width:1400px!important;justify-content:space-between!important;gap:12px!important;}.tm-nav,.np-header .np-nav{margin-left:auto!important;justify-content:flex-end!important;flex:0 0 auto!important;}.tm-header-controls,.tm-header-actions,.np-header .np-header-tools{margin-left:0!important;flex:0 0 auto!important;}}</style>
 
 
-<link rel="stylesheet" href="css/shared-header.css">
+<link rel="stylesheet" href="css/shared-header.css?v=20261211-03">
 </head><body><header class="tm-header tm-shared">
 <div class="tm-header-inner shared-inner">
 <a aria-label="T-MechaTrucks Home" class="tm-brand shared-brand" href="index.html">
@@ -1423,5 +1423,5 @@ body{min-height:100vh;display:flex;flex-direction:column;background:var(--light)
 </div>
 </footer><script>
 const l=document.getElementById('languageSelect');const nav=document.getElementById('mainNav');const menu=document.getElementById('menuToggle');menu.onclick=()=>{const open=nav.classList.toggle('tm-nav-open');menu.setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('tm-nav-open');menu.setAttribute('aria-expanded','false')}});nav.addEventListener('click',()=>{nav.classList.remove('tm-nav-open');menu.setAttribute('aria-expanded','false')});try{l.value=localStorage.getItem('tmecha-language')||'en'}catch{}if(!l.value)l.value='en';const labels={en:['Home','New Spare Parts','Quality Used Spare Parts','Our Services','About Us','Contact Us','Customer Reviews'],rw:['Ahabanza','Piyese nshya','Piyese zakoreshejwe','Serivisi zacu','Abo turi bo','Twandikire','Ibitekerezo by’abakiriya'],fr:['Accueil','Pièces neuves','Pièces d’occasion','Nos services','À propos','Contact','Avis clients'],sw:['Mwanzo','Vipuri vipya','Vipuri vilivyotumika','Huduma zetu','Kuhusu sisi','Wasiliana nasi','Maoni ya wateja'],zh:['首页','新配件','二手配件','我们的服务','关于我们','联系我们','客户评价']};function update(){document.documentElement.lang=l.value;labels[l.value].forEach((v,i)=>nav.children[i].textContent=v)}l.onchange=()=>{try{localStorage.setItem('tmecha-language',l.value)}catch{}update()};update();
-</script><script defer="" src="announcements.js"></script><script src="js/shared-header.js"></script>
+</script><script defer="" src="announcements.js"></script><script src="js/shared-header.js?v=20261211-03"></script>
 </body></html>
