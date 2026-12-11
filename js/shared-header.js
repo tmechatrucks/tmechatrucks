@@ -206,7 +206,7 @@
         if (e.key === 'Escape') close();
     });
 
-    window.addEventListener('resize',close);
+    mobile.addEventListener('change',close);
 
     s.addEventListener('change',() => queueMicrotask(sync));
 
@@ -228,3 +228,4 @@
     close();
     sync();
 })();
+
