@@ -565,6 +565,180 @@ html[lang="zh"] .tm-header .tm-language{background-image:url("data:image/svg+xml
 </style>
 
 <link rel="stylesheet" href="css/shared-header.css?v=20261211-07">
+<style id="training-responsive-v2">
+html,body{
+    max-width:100%;
+}
+main .container{
+    box-sizing:border-box;
+    min-width:0;
+}
+main .training-card{
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+#apply{
+    position:fixed;
+    inset:0;
+    width:min(760px,94vw);
+    max-width:94vw;
+    max-height:92dvh;
+    margin:auto;
+    padding:0;
+    border:0;
+    border-top:4px solid #c49a32;
+    border-radius:16px;
+    background:#fff;
+    color:#082b50;
+    box-shadow:0 15px 60px #04162855;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    box-sizing:border-box;
+}
+#apply:not([open]){
+    display:none!important;
+}
+#apply::backdrop{
+    background:rgba(4,22,40,.72);
+}
+#apply .apply-panel{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:25px!important;
+    box-sizing:border-box;
+}
+#trainingClose{
+    position:sticky;
+    top:0;
+    float:right;
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    background:#edf2f7;
+    color:#082b50;
+    font-size:28px;
+    cursor:pointer;
+    z-index:10;
+}
+#trainingForm{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+#trainingForm label{
+    min-width:0;
+}
+#trainingForm .wide{
+    grid-column:1/-1;
+}
+#trainingForm input:not([type="checkbox"]),
+#trainingForm select,
+#trainingForm textarea{
+    width:100%!important;
+    min-width:0;
+    min-height:46px;
+    box-sizing:border-box;
+    font-size:16px!important;
+}
+#trainingForm textarea{
+    min-height:95px;
+    resize:vertical;
+}
+#trainingForm .consent{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+}
+#trainingForm .consent input{
+    width:20px;
+    height:20px;
+    flex-shrink:0;
+}
+#trainingForm button[type="submit"]{
+    min-height:48px;
+}
+body.training-form-open{
+    overflow:hidden!important;
+}
+@media(max-width:1024px){
+    main .training-grid,
+    main .info-grid{
+        display:grid!important;
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        gap:14px!important;
+    }
+    main .hero-grid{
+        grid-template-columns:minmax(0,1fr)!important;
+    }
+    main .container{
+        width:calc(100% - 32px)!important;
+    }
+    main .training-hero h1{
+        font-size:clamp(28px,5vw,44px)!important;
+        line-height:1.18!important;
+    }
+}
+@media(max-width:600px){
+    main .container{
+        width:calc(100% - 24px)!important;
+    }
+    main .training-hero{
+        padding:36px 0!important;
+        min-height:0!important;
+    }
+    main .section{
+        padding:30px 0!important;
+    }
+    main .training-grid,
+    main .info-grid,
+    main .path-grid{
+        grid-template-columns:minmax(0,1fr)!important;
+        gap:12px!important;
+    }
+    main .trust-grid{
+        display:grid!important;
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        gap:10px!important;
+    }
+    main .trust-item{
+        min-width:0;
+        padding:12px 6px!important;
+        overflow-wrap:anywhere;
+    }
+    main .trust-item strong{
+        font-size:20px!important;
+    }
+    main .training-card{
+        padding:18px!important;
+    }
+    main .section-heading h2{
+        font-size:25px!important;
+    }
+    main .training-hero p{
+        font-size:15px!important;
+        line-height:1.65;
+    }
+    main .training-hero .btn{
+        width:100%;
+        box-sizing:border-box;
+        text-align:center;
+        min-height:46px;
+    }
+    #apply{
+        width:94vw;
+        max-height:92dvh;
+    }
+    #apply .apply-panel{
+        padding:18px!important;
+    }
+    #trainingForm{
+        grid-template-columns:minmax(0,1fr);
+        gap:13px;
+    }
+}
+</style>
 </head><body><header class="tm-header tm-shared">
 <div class="tm-header-inner shared-inner">
 <a aria-label="T-MechaTrucks Home" class="tm-brand shared-brand" href="index.html">
@@ -592,7 +766,7 @@ html[lang="zh"] .tm-header .tm-language{background-image:url("data:image/svg+xml
 </button>
 </div>
 </div>
-</header><main><section class="training-hero"><div class="container hero-grid"><div><div class="section-kicker"><span data-i18n="k">TECHNICAL TRAINING · RWANDA</span></div><h1><span data-i18n="h">Learn today. Master your trade. Build your future.</span></h1><p><span data-i18n="intro">Practical truck technical training and professional internships for Rwandan and international applicants in a working truck workshop.</span></p><a class="btn btn-primary" href="#apply"><span data-i18n="apply">Apply for training</span></a></div></div></section><section class="trust-strip"><div class="container trust-grid"><div class="trust-item"><strong>40</strong><span data-i18n="stat0">Trainees trained</span></div><div class="trust-item"><strong>6 / 12 / 24</strong><span data-i18n="stat1">Months</span></div><div class="trust-item"><strong data-i18n="statLocal">Local + Global</strong><span data-i18n="stat2">Applicants</span></div><div class="trust-item"><strong data-i18n="statPractical">Practical</strong><span data-i18n="stat3">Workshop learning</span></div></div></section><section class="section section-light"><div class="container"><div class="section-heading"><h2><span data-i18n="program">Training areas</span></h2></div><div class="training-grid"><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h13v9M16 10h3l3 4v2h-6M3 16h19M7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></div><h3><span data-i18n="p0">Truck mechanics</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM1 20h22M8 9l2 2-2 2m5 0h3"/></svg></div><h3><span data-i18n="p1">Computerized diagnostics</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></div><h3><span data-i18n="p2">Auto electricity</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v12H6zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg></div><h3><span data-i18n="p3">ECU & key programming</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5 5l14 14M19 5 5 19M8 8h8v8H8z"/></svg></div><h3><span data-i18n="p4">Gearbox & transmission</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0zM12 14l4-5"/></svg></div><h3><span data-i18n="p5">Pneumatic & brake systems</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c2 6-5 7-5 12a5 5 0 0 0 10 0c0-3-2-5-3-6 0 3-2 4-2 4"/></svg></div><h3><span data-i18n="p6">Welding & fabrication</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 4V2h6v2M8 12l3 3 5-6"/></svg></div><h3><span data-i18n="p7">Preventive maintenance</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></div><h3><span data-i18n="p8">Spare parts management</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v6c0 5-9 10-9 10S3 17 3 12V6zM8 12l3 3 5-6"/></svg></div><h3><span data-i18n="p9">Workshop safety</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h12v6H3zM15 7h4v6h-7v8h-3v-9"/></svg></div><h3><span data-i18n="p10">Panel beating &amp; spray painting</span></h3></article></div></div></section><section class="section"><div class="container"><div class="section-heading"><h2><span data-i18n="duration">Training pathways</span></h2><p><span data-i18n="durationNote">Duration depends on your existing skills and learning goals.</span></p></div><div class="path-grid"><article class="training-card"><strong class="months">6</strong><h3><span data-i18n="path0">Skills enhancement</span></h3></article><article class="training-card"><strong class="months">12</strong><h3><span data-i18n="path1">Professional development</span></h3></article><article class="training-card"><strong class="months">24</strong><h3><span data-i18n="path2">Comprehensive training</span></h3></article></div></div></section><section class="section section-light"><div class="container info-grid"><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 4V2h6v2M8 12l3 3 5-6"/></svg></div><h3><span data-i18n="ih0">Who can apply?</span></h3><p><span data-i18n="ip0">Students referred by schools, independent learners and international applicants are welcome.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></div><h3><span data-i18n="ih1">Affordable fees</span></h3><p><span data-i18n="ip1">Training is paid at affordable rates. Contact us for the fee applicable to your program.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h13v9M16 10h3l3 4v2h-6M3 16h19M7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></div><h3><span data-i18n="ih2">Employment opportunities</span></h3><p><span data-i18n="ip2">Many trainees who reach a strong skill level have been offered jobs in our company. Employment depends on performance and available positions.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 4V2h6v2M8 12l3 3 5-6"/></svg></div><h3><span data-i18n="ih3">School collaboration</span></h3><p><span data-i18n="ip3">We receive students referred by educational institutions for practical internships.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h13v9M16 10h3l3 4v2h-6M3 16h19M7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></div><h3><span data-i18n="ih4">International applicants</span></h3><p><span data-i18n="ip4">Applicants arrange and pay for their own accommodation, meals, travel, living expenses and required immigration documents.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v6c0 5-9 10-9 10S3 17 3 12V6zM8 12l3 3 5-6"/></svg></div><h3><span data-i18n="ih5">Certification & 2027 plans</span></h3><p><span data-i18n="ip5">We are not currently an accredited training school and do not issue certificates. We plan to pursue formal recognition and certification in 2027, subject to regulatory approval.</span></p></article></div></section><section id="apply" class="section"><div class="container apply-panel"><h2><span data-i18n="applyHead">Start your training enquiry</span></h2><p><span data-i18n="applyNote">Tell us your name, country, current skill level, preferred training area and duration. Our team will discuss admission and fees with you.</span></p><form id="trainingForm"><label class=""><span data-i18n="f_full_name">Full name</span><input name="full_name" maxlength="150" required type="text"></label><label class=""><span data-i18n="f_nationality">Nationality</span><input name="nationality" maxlength="100" required type="text"></label><label class=""><span data-i18n="f_country">Country of residence</span><input name="country" maxlength="100" required type="text"></label><label class=""><span data-i18n="f_phone">Phone / WhatsApp</span><input name="phone" maxlength="40" required type="tel"></label><label class=""><span data-i18n="f_email">Email</span><input name="email" maxlength="254" type="email"></label><label><span data-i18n="f_application_type">Application type</span><select name="application_type" required><option value="training" data-i18n="o_application_typetraining">Technical training</option><option value="internship" data-i18n="o_application_typeinternship">Student internship</option></select></label><label class=""><span data-i18n="f_education">Education level</span><input name="education" maxlength="150" type="text"></label><label class=""><span data-i18n="f_school">School / institution</span><input name="school" maxlength="200" type="text"></label><label class=""><span data-i18n="f_training_area">Preferred training area</span><input name="training_area" maxlength="150" required type="text"></label><label><span data-i18n="f_duration">Preferred duration</span><select name="duration" required><option value="6" data-i18n="o_duration6">6 months</option><option value="12" data-i18n="o_duration12">12 months</option><option value="24" data-i18n="o_duration24">24 months</option><option value="undecided" data-i18n="o_durationundecided">Not decided</option></select></label><label class="wide"><span data-i18n="f_experience">Previous experience</span><textarea name="experience" maxlength="2000"></textarea></label><label class="wide"><span data-i18n="f_motivation">Motivation</span><textarea name="motivation" maxlength="2000"></textarea></label><label class="wide consent"><input type="checkbox" name="consent" required><span data-i18n="f_consent">I agree to the use of my information to process this application.</span></label><button class="btn btn-primary wide" data-i18n="f_submit" type="submit">Submit application</button><p class="wide" id="trainingResult" role="status" aria-live="polite"></p></form></div></section></main><footer class="site-footer">
+</header><main><section class="training-hero"><div class="container hero-grid"><div><div class="section-kicker"><span data-i18n="k">TECHNICAL TRAINING · RWANDA</span></div><h1><span data-i18n="h">Learn today. Master your trade. Build your future.</span></h1><p><span data-i18n="intro">Practical truck technical training and professional internships for Rwandan and international applicants in a working truck workshop.</span></p><a class="btn btn-primary" href="#apply"><span data-i18n="apply">Apply for training</span></a></div></div></section><section class="trust-strip"><div class="container trust-grid"><div class="trust-item"><strong>40</strong><span data-i18n="stat0">Trainees trained</span></div><div class="trust-item"><strong>6 / 12 / 24</strong><span data-i18n="stat1">Months</span></div><div class="trust-item"><strong data-i18n="statLocal">Local + Global</strong><span data-i18n="stat2">Applicants</span></div><div class="trust-item"><strong data-i18n="statPractical">Practical</strong><span data-i18n="stat3">Workshop learning</span></div></div></section><section class="section section-light"><div class="container"><div class="section-heading"><h2><span data-i18n="program">Training areas</span></h2></div><div class="training-grid"><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h13v9M16 10h3l3 4v2h-6M3 16h19M7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></div><h3><span data-i18n="p0">Truck mechanics</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM1 20h22M8 9l2 2-2 2m5 0h3"/></svg></div><h3><span data-i18n="p1">Computerized diagnostics</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></div><h3><span data-i18n="p2">Auto electricity</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v12H6zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg></div><h3><span data-i18n="p3">ECU & key programming</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5 5l14 14M19 5 5 19M8 8h8v8H8z"/></svg></div><h3><span data-i18n="p4">Gearbox & transmission</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0zM12 14l4-5"/></svg></div><h3><span data-i18n="p5">Pneumatic & brake systems</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c2 6-5 7-5 12a5 5 0 0 0 10 0c0-3-2-5-3-6 0 3-2 4-2 4"/></svg></div><h3><span data-i18n="p6">Welding & fabrication</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 4V2h6v2M8 12l3 3 5-6"/></svg></div><h3><span data-i18n="p7">Preventive maintenance</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></div><h3><span data-i18n="p8">Spare parts management</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v6c0 5-9 10-9 10S3 17 3 12V6zM8 12l3 3 5-6"/></svg></div><h3><span data-i18n="p9">Workshop safety</span></h3></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h12v6H3zM15 7h4v6h-7v8h-3v-9"/></svg></div><h3><span data-i18n="p10">Panel beating &amp; spray painting</span></h3></article></div></div></section><section class="section"><div class="container"><div class="section-heading"><h2><span data-i18n="duration">Training pathways</span></h2><p><span data-i18n="durationNote">Duration depends on your existing skills and learning goals.</span></p></div><div class="path-grid"><article class="training-card"><strong class="months">6</strong><h3><span data-i18n="path0">Skills enhancement</span></h3></article><article class="training-card"><strong class="months">12</strong><h3><span data-i18n="path1">Professional development</span></h3></article><article class="training-card"><strong class="months">24</strong><h3><span data-i18n="path2">Comprehensive training</span></h3></article></div></div></section><section class="section section-light"><div class="container info-grid"><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 4V2h6v2M8 12l3 3 5-6"/></svg></div><h3><span data-i18n="ih0">Who can apply?</span></h3><p><span data-i18n="ip0">Students referred by schools, independent learners and international applicants are welcome.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></div><h3><span data-i18n="ih1">Affordable fees</span></h3><p><span data-i18n="ip1">Training is paid at affordable rates. Contact us for the fee applicable to your program.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h13v9M16 10h3l3 4v2h-6M3 16h19M7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></div><h3><span data-i18n="ih2">Employment opportunities</span></h3><p><span data-i18n="ip2">Many trainees who reach a strong skill level have been offered jobs in our company. Employment depends on performance and available positions.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 4V2h6v2M8 12l3 3 5-6"/></svg></div><h3><span data-i18n="ih3">School collaboration</span></h3><p><span data-i18n="ip3">We receive students referred by educational institutions for practical internships.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7h13v9M16 10h3l3 4v2h-6M3 16h19M7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></div><h3><span data-i18n="ih4">International applicants</span></h3><p><span data-i18n="ip4">Applicants arrange and pay for their own accommodation, meals, travel, living expenses and required immigration documents.</span></p></article><article class="training-card"><div class="training-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v6c0 5-9 10-9 10S3 17 3 12V6zM8 12l3 3 5-6"/></svg></div><h3><span data-i18n="ih5">Certification & 2027 plans</span></h3><p><span data-i18n="ip5">We are not currently an accredited training school and do not issue certificates. We plan to pursue formal recognition and certification in 2027, subject to regulatory approval.</span></p></article></div></section><dialog id="apply" aria-labelledby="trainingApplyTitle"><div class="container apply-panel"><button type="button" id="trainingClose" aria-label="Close">&times;</button><h2 id="trainingApplyTitle"><span data-i18n="applyHead">Start your training enquiry</span></h2><p><span data-i18n="applyNote">Tell us your name, country, current skill level, preferred training area and duration. Our team will discuss admission and fees with you.</span></p><form id="trainingForm"><label class=""><span data-i18n="f_full_name">Full name</span><input name="full_name" maxlength="150" required type="text"></label><label class=""><span data-i18n="f_nationality">Nationality</span><input name="nationality" maxlength="100" required type="text"></label><label class=""><span data-i18n="f_country">Country of residence</span><input name="country" maxlength="100" required type="text"></label><label class=""><span data-i18n="f_phone">Phone / WhatsApp</span><input name="phone" maxlength="40" required type="tel" autocomplete="tel" placeholder="+ Country code / Phone number"></label><label><span data-i18n="f_application_type">Application type</span><select name="application_type" required><option value="training" data-i18n="o_application_typetraining">Technical training</option><option value="internship" data-i18n="o_application_typeinternship">Student internship</option></select></label><label class=""><span data-i18n="f_education">Education level</span><input name="education" maxlength="150" type="text"></label><label class=""><span data-i18n="f_school">School / institution</span><input name="school" maxlength="200" type="text"></label><label class=""><span data-i18n="f_training_area">Preferred training area</span><input name="training_area" maxlength="150" required type="text"></label><label><span data-i18n="f_duration">Preferred duration</span><select name="duration" required><option value="6" data-i18n="o_duration6">6 months</option><option value="12" data-i18n="o_duration12">12 months</option><option value="24" data-i18n="o_duration24">24 months</option><option value="undecided" data-i18n="o_durationundecided">Not decided</option></select></label><label class="wide"><span data-i18n="f_experience">Previous experience</span><textarea name="experience" maxlength="2000"></textarea></label><label class="wide"><span data-i18n="f_motivation">Motivation</span><textarea name="motivation" maxlength="2000"></textarea></label><label class="wide consent"><input type="checkbox" name="consent" required><span data-i18n="f_consent">I agree to the use of my information to process this application.</span></label><button class="btn btn-primary wide" data-i18n="f_submit" type="submit">Submit application</button><p class="wide" id="trainingResult" role="status" aria-live="polite"></p></form></div></dialog></main><footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
 <div>
@@ -1385,4 +1559,53 @@ html[lang="zh"] .tm-header .tm-language{background-image:url("data:image/svg+xml
   }
 };
 const trainingTranslations = {"k": ["TECHNICAL TRAINING · RWANDA", "AMAHUGURWA Y’UMWUGA · U RWANDA", "FORMATION TECHNIQUE · RWANDA", "MAFUNZO YA UFUNDI · RWANDA", "技术培训 · 卢旺达"], "h": ["Learn today. Master your trade. Build your future.", "Iga uyu munsi. Ba umuhanga mu mwuga wawe. Wubake ejo hazaza.", "Apprenez aujourd’hui. Maîtrisez votre métier. Construisez votre avenir.", "Jifunze leo. Bobea katika ufundi. Jenga maisha yako ya baadaye.", "今日学习，精通技能，成就未来。"], "intro": ["Practical truck technical training and professional internships for Rwandan and international applicants in a working truck workshop.", "Amahugurwa ngiro n’imenyerezamwuga mu makamyo ku Banyarwanda n’abanyamahanga, mu kazi nyako.", "Formation pratique et stages professionnels en mécanique poids lourds pour les candidats rwandais et internationaux.", "Mafunzo ya vitendo na mafunzo kazini ya malori kwa waombaji wa Rwanda na kimataifa.", "面向卢旺达及国际申请者的卡车维修实训与专业实习。"], "apply": ["Apply for training", "Saba amahugurwa", "Postuler", "Omba mafunzo", "申请培训"], "stat0": ["Trainees trained", "Abamaze guhugurwa", "Personnes formées", "Waliofunzwa", "已培训人数"], "stat1": ["Months", "Amezi", "Mois", "Miezi", "月"], "stat2": ["Applicants", "Abasaba", "Candidats", "Waombaji", "申请者"], "stat3": ["Workshop learning", "Kwiga ukora", "Apprentissage pratique", "Mafunzo kwa vitendo", "实践学习"], "program": ["Training areas", "Amashami y’amahugurwa", "Domaines de formation", "Maeneo ya mafunzo", "培训领域"], "p0": ["Truck mechanics", "Ubukanishi bw’amakamyo", "Mécanique poids lourds", "Ufundi wa malori", "卡车维修"], "p1": ["Computerized diagnostics", "Gusuzuma amakamyo na mudasobwa", "Diagnostic informatisé", "Uchunguzi wa kompyuta", "电脑故障诊断"], "p2": ["Auto electricity", "Amashanyarazi y’amakamyo", "Électricité automobile", "Umeme wa magari", "汽车电气"], "p3": ["ECU & key programming", "ECU no gukora porogaramu z’imfunguzo", "Programmation ECU et clés", "Upangaji ECU na funguo", "ECU与钥匙编程"], "p4": ["Gearbox & transmission", "Gearbox na transmission", "Boîte de vitesses et transmission", "Sanduku la gia na mfumo wa uendeshaji", "变速箱与传动"], "p5": ["Pneumatic & brake systems", "Sisitemu z’umwuka na feri", "Systèmes pneumatiques et freinage", "Mifumo ya hewa na breki", "气动与制动系统"], "p6": ["Welding & fabrication", "Gusudira no gutunganya ibyuma", "Soudage et fabrication", "Ulehemu na utengenezaji", "焊接与金属加工"], "p7": ["Preventive maintenance", "Kubungabunga amakamyo", "Maintenance préventive", "Matengenezo ya kinga", "预防性维护"], "p8": ["Spare parts management", "Imicungire y’ibyuma bisimbura", "Gestion des pièces détachées", "Usimamizi wa vipuri", "备件管理"], "p9": ["Workshop safety", "Umutekano mu kazi", "Sécurité en atelier", "Usalama wa karakana", "车间安全"], "duration": ["Training pathways", "Ibyiciro by’amahugurwa", "Parcours de formation", "Njia za mafunzo", "培训路径"], "durationNote": ["Duration depends on your existing skills and learning goals.", "Igihe giterwa n’ubumenyi usanganywe n’intego zawe.", "La durée dépend de vos compétences et objectifs.", "Muda hutegemea ujuzi na malengo yako.", "培训时长取决于现有技能与学习目标。"], "path0": ["Skills enhancement", "Kongera ubumenyi", "Perfectionnement", "Kuongeza ujuzi", "技能提升"], "path1": ["Professional development", "Kunoza umwuga", "Développement professionnel", "Maendeleo ya kitaaluma", "职业技能发展"], "path2": ["Comprehensive training", "Amahugurwa arambuye", "Formation approfondie", "Mafunzo ya kina", "综合培训"], "ih0": ["Who can apply?", "Ni nde wasaba?", "Qui peut postuler ?", "Nani anaweza kuomba?", "谁可以申请？"], "ip0": ["Everyone is welcome: girls, boys, women and men, young people and adults of all ages, whether students or independent learners, Rwandan or international. No one is excluded on the basis of age or gender. Participation is subject to applicable safety and legal requirements.", "Twakira bose: abakobwa, abahungu, abagore, abagabo, urubyiruko n’abantu b’imyaka yose, baba abanyeshuri cyangwa abiga ku giti cyabo, Abanyarwanda cyangwa abanyamahanga. Ntawe uhezwa kubera imyaka cyangwa igitsina. Kwitabira bigengwa n’amabwiriza y’umutekano n’amategeko.", "Tout le monde est bienvenu : filles, garçons, femmes et hommes, jeunes et adultes de tous âges, étudiants ou apprenants indépendants, rwandais ou étrangers. Aucune exclusion liée à l’âge ou au sexe, sous réserve des exigences légales et de sécurité.", "Wote wanakaribishwa: wasichana, wavulana, wanawake na wanaume, vijana na watu wa umri wote, wanafunzi au wanaojifunza binafsi, Wanyarwanda au wageni. Hakuna anayebaguliwa kwa umri au jinsia, kwa kuzingatia sheria na usalama.", "欢迎所有人：女孩、男孩、女性、男性、青年及各年龄段人士，无论是学生还是自主学习者、卢旺达人还是外国人。不得因年龄或性别受到排斥，但须遵守法律及安全要求。"], "ih1": ["Affordable fees", "Ibiciro byoroheje", "Frais abordables", "Ada nafuu", "实惠学费"], "ip1": ["Training is paid at affordable rates. Contact us for the fee applicable to your program.", "Amahugurwa arishyurwa ku giciro cyoroheje. Twandikire umenye igiciro cya gahunda yawe.", "La formation est payante à tarif abordable. Contactez-nous pour connaître les frais.", "Mafunzo yana ada nafuu. Wasiliana nasi kujua ada ya programu yako.", "培训收费实惠，请联系我们了解具体费用。"], "ih2": ["Employment opportunities", "Amahirwe y’akazi", "Perspectives d’emploi", "Fursa za ajira", "就业机会"], "ip2": ["Many trainees who reach a strong skill level have been offered jobs in our company. Employment depends on performance and available positions.", "Benshi mu bahugurwa bageze ku rwego rwiza bahawe akazi mu kigo. Akazi gaterwa n’ubushobozi n’imyanya ihari.", "De nombreux stagiaires compétents ont reçu des offres d’emploi dans notre entreprise, selon leurs résultats et les postes disponibles.", "Wengi waliofikia kiwango kizuri wamepewa ajira katika kampuni yetu, kulingana na uwezo na nafasi zilizopo.", "许多技能优秀的学员获得了公司工作机会，具体取决于表现及岗位空缺。"], "ih3": ["School collaboration", "Imikoranire n’amashuri", "Collaboration avec les écoles", "Ushirikiano na shule", "学校合作"], "ip3": ["We receive students referred by educational institutions for practical internships.", "Twakira abanyeshuri boherezwa n’amashuri mu imenyerezamwuga.", "Nous accueillons des étudiants envoyés par des établissements pour des stages pratiques.", "Tunapokea wanafunzi wanaotumwa na taasisi za elimu kwa mafunzo kazini.", "我们接收教育机构推荐的学生参加实践实习。"], "ih4": ["Living arrangements for all trainees", "Imibereho y’abahugurwa bose", "Conditions de vie de tous les apprenants", "Mahitaji ya maisha ya washiriki wote", "所有学员的生活安排"], "ip4": ["We currently provide practical training only. All trainees, local and international, arrange and pay for their own accommodation, meals, transport, living expenses and any required documents. We are exploring solutions to help trainees with these needs in the future.", "Ubu dutanga ubumenyi ngiro gusa. Abahugurwa bose, Abanyarwanda n’abanyamahanga, bishakira kandi biyishyurira amacumbi, amafunguro, ingendo, ibindi bikenerwa mu mibereho n’ibyangombwa bisabwa. Turimo gushakisha ibisubizo byazadufasha kuborohereza muri ibyo mu gihe kizaza.", "Nous assurons actuellement uniquement la formation pratique. Tous les apprenants, rwandais et étrangers, organisent et financent leur logement, repas, transport, frais de vie et documents requis. Nous recherchons des solutions pour les accompagner à l’avenir.", "Kwa sasa tunatoa mafunzo ya vitendo pekee. Washiriki wote, wenyeji na wageni, hujipangia na kujilipia malazi, chakula, usafiri, gharama za maisha na nyaraka zinazohitajika. Tunatafuta suluhisho za kuwasaidia katika mahitaji haya siku zijazo.", "目前我们仅提供实践技能培训。所有本地及外国学员均自行安排并承担住宿、餐饮、交通、生活费用及所需证件。我们正在探索未来为学员提供这些方面支持的解决方案。"], "ih5": ["Certification & 2027 plans", "Impamyabushobozi n’icyerekezo cya 2027", "Certification et projets 2027", "Vyeti na mipango ya 2027", "证书与2027年计划"], "ip5": ["We are not currently an accredited training school and do not issue certificates. We plan to pursue formal recognition and certification in 2027, subject to regulatory approval.", "Kugeza ubu ntituri ishuri ryemewe kandi ntidutanga impamyabushobozi. Duteganya gukurikirana iyemerwa n’impamyabushobozi mu 2027, bitewe n’uburenganzira bw’inzego zibishinzwe.", "Nous ne sommes pas actuellement une école agréée et ne délivrons pas de certificats. Nous prévoyons de solliciter une reconnaissance et une certification en 2027, sous réserve des autorisations.", "Kwa sasa sisi si shule iliyoidhinishwa na hatutoi vyeti. Tunapanga kufuatilia utambuzi rasmi na vyeti mwaka 2027, kwa idhini ya mamlaka.", "目前我们并非获认可的培训学校，也不颁发证书。计划于2027年申请正式认可及认证，须经主管部门批准。"], "applyHead": ["Start your training enquiry", "Tangira gusaba amahugurwa", "Commencez votre demande", "Anza ombi lako", "开始培训咨询"], "applyNote": ["Tell us your name, country, current skill level, preferred training area and duration. Our team will discuss admission and fees with you.", "Tumenyeshe amazina, igihugu, ubumenyi usanganywe, ishami n’igihe wifuza. Tuzaganira ku kwakirwa n’igiciro.", "Indiquez votre nom, pays, niveau, domaine et durée souhaités. Nous discuterons des conditions et frais.", "Taja jina, nchi, kiwango cha ujuzi, eneo na muda unaotaka. Tutajadili masharti na ada.", "请提供姓名、国家、技能水平、培训方向及时长。我们将与您讨论入学条件和费用。"], "p10": ["Panel beating & spray painting", "Gutunganya umubiri w’ikamyo no gutera amarangi", "Tôlerie et peinture au pistolet", "Ukarabati wa bodi na upakaji rangi kwa kunyunyizia", "钣金修复与喷漆"], "statLocal": ["Local + Global", "Ab’imbere n’ab’amahanga", "Locaux et étrangers", "Wenyeji na wageni", "本地与国际"], "statPractical": ["Practical", "Ubumenyi ngiro", "Pratique", "Vitendo", "实践"], "navUsedParts": ["Quality Used Spare Parts", "Ibice byakoreshejwe byizewe", "Pièces d’occasion de qualité", "Vipuri bora vilivyotumika", "优质二手配件"], "navNewParts": ["New Spare Parts", "Ibice bishya bisimbura", "Pièces neuves", "Vipuri vipya", "全新配件"], "navAbout": ["About Us", "Abo turi bo", "À propos", "Kuhusu sisi", "关于我们"]}; const langs=['en','rw','fr','sw','zh']; const sel=document.getElementById('languageSelect'); function applyLanguage(lang){if(!langs.includes(lang))lang='en';document.documentElement.lang=lang;sel.value=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const v=trainingTranslations[k]?.[langs.indexOf(lang)]||translations[lang]?.[k];if(v)el.textContent=v;});document.querySelector('[data-i18n="footerMap"]').textContent='Rusororo, Gasabo, Kigali, Rwanda';try{localStorage.setItem('tmecha-language',lang)}catch(e){}};trainingTranslations.navTraining=['Training','Amahugurwa','Formation','Mafunzo','培训'];Object.assign(trainingTranslations,{"f_full_name": ["Full name", "Amazina yose", "Nom complet", "Jina kamili", "姓名"], "f_nationality": ["Nationality", "Ubwenegihugu", "Nationalité", "Uraia", "国籍"], "f_country": ["Country of residence", "Igihugu utuyemo", "Pays de résidence", "Nchi unayoishi", "居住国家"], "f_phone": ["Phone / WhatsApp", "Telefoni / WhatsApp", "Téléphone / WhatsApp", "Simu / WhatsApp", "电话 / WhatsApp"], "f_email": ["Email", "Imeyili", "E-mail", "Barua pepe", "电子邮件"], "f_education": ["Education level", "Amashuri wize", "Niveau scolaire", "Kiwango cha elimu", "学历"], "f_school": ["School / institution", "Ikigo cy’amashuri", "Établissement", "Shule / taasisi", "学校 / 机构"], "f_training_area": ["Preferred training area", "Ishami wifuza", "Domaine souhaité", "Eneo la mafunzo", "培训方向"], "f_experience": ["Previous experience", "Uburambe usanganywe", "Expérience antérieure", "Uzoefu wa awali", "既往经验"], "f_motivation": ["Motivation", "Impamvu usaba", "Motivation", "Sababu za kuomba", "申请动机"], "f_application_type": ["Application type", "Ubwoko bw’ubusabe", "Type de candidature", "Aina ya ombi", "申请类型"], "o_application_typetraining": ["Technical training", "Amahugurwa", "Formation technique", "Mafunzo ya ufundi", "技术培训"], "o_application_typeinternship": ["Student internship", "Stage y’abanyeshuri", "Stage étudiant", "Mafunzo ya mwanafunzi", "学生实习"], "f_duration": ["Preferred duration", "Igihe wifuza", "Durée souhaitée", "Muda unaotaka", "培训时长"], "o_duration6": ["6 months", "Amezi 6", "6 mois", "Miezi 6", "6个月"], "o_duration12": ["12 months", "Amezi 12", "12 mois", "Miezi 12", "12个月"], "o_duration24": ["24 months", "Amezi 24", "24 mois", "Miezi 24", "24个月"], "o_durationundecided": ["Not decided", "Ntarahitamo", "Indécis", "Sijaamua", "未决定"], "applyHead": ["Apply for training", "Saba amahugurwa", "Postuler à la formation", "Omba mafunzo", "申请培训"], "applyNote": ["Complete the form. We will contact you about admission and fees.", "Uzuza form. Tuzakuvugisha ku kwakirwa n’igiciro.", "Remplissez le formulaire. Nous vous contacterons pour les conditions et frais.", "Jaza fomu. Tutawasiliana kuhusu kujiunga na ada.", "填写表格，我们将联系您讨论入学和费用。"], "f_consent": ["I agree to the use of my information to process this application.", "Nemeye ko amakuru yanjye akoreshwa mu gusuzuma ubusabe.", "J’accepte l’utilisation de mes données pour traiter ma candidature.", "Nakubali taarifa zangu zitumike kushughulikia ombi.", "我同意使用我的信息处理申请。"], "f_submit": ["Submit application", "Ohereza ubusabe", "Envoyer la candidature", "Tuma ombi", "提交申请"], "navAnnouncements": ["Announcements", "Amatangazo", "Annonces", "Matangazo", "公告"]});let lang='en';try{lang=localStorage.getItem('tmecha-language')||'en'}catch(e){}applyLanguage(lang);sel.addEventListener('change',()=>applyLanguage(sel.value));const toggle=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('tm-nav-open');toggle.setAttribute('aria-expanded',String(open));});document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('tm-nav-open');toggle.setAttribute('aria-expanded','false')}});const loc=document.getElementById('tmLocationFloat');loc.classList.add('is-visible');</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.10/dist/umd/supabase.min.js"></script><script>(()=>{const db=window.supabase?.createClient('https://ivyzjzbtdlphjaeywtxa.supabase.co','sb_publishable_8uDL-s41xR7B7KHlfWCovA_v7ixrNAP',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});const f=document.getElementById('trainingForm'),r=document.getElementById('trainingResult');f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;try{const data=Object.fromEntries(new FormData(f));data.consent=true;const {error}=await db.from('training_applications').insert(data);if(error)throw error;f.reset();r.textContent=['Application received. We will contact you.','Ubusabe bwakiriwe. Tuzakuvugisha.','Candidature reçue. Nous vous contacterons.','Ombi limepokelewa. Tutawasiliana nawe.','申请已收到，我们将联系您。'][langs.indexOf(sel.value)];}catch(e){r.textContent=['Submission failed. Please try again.','Ubusabe ntibwoherejwe. Ongera ugerageze.','Échec de l’envoi. Réessayez.','Imeshindwa kutuma. Jaribu tena.','提交失败，请重试。'][langs.indexOf(sel.value)];}finally{b.disabled=false;}});})();</script><script src="js/shared-header.js?v=20261211-03"></script>
+<script id="training-popup-v2">
+(()=>{
+    const dialog=document.getElementById('apply');
+    const close=document.getElementById('trainingClose');
+    let trigger=null;
+
+    function openForm(){
+        if(dialog.open)return;
+        dialog.showModal();
+        document.body.classList.add('training-form-open');
+        dialog.scrollTop=0;
+    }
+
+    document.querySelectorAll('a[href="#apply"]').forEach(a=>{
+        a.setAttribute('aria-haspopup','dialog');
+        a.addEventListener('click',e=>{
+            e.preventDefault();
+            trigger=a;
+            openForm();
+        });
+    });
+
+    close.addEventListener('click',()=>dialog.close());
+
+    dialog.addEventListener('click',e=>{
+        if(e.target===dialog){
+            const r=dialog.getBoundingClientRect();
+            if(e.clientX<r.left||e.clientX>r.right||
+               e.clientY<r.top||e.clientY>r.bottom){
+                dialog.close();
+            }
+        }
+    });
+
+    dialog.addEventListener('close',()=>{
+        document.body.classList.remove('training-form-open');
+        if(location.hash==='#apply'){
+            history.replaceState(null,'',location.pathname+location.search);
+        }
+        trigger?.focus();
+    });
+
+    if(location.hash==='#apply')openForm();
+
+    window.addEventListener('hashchange',()=>{
+        if(location.hash==='#apply')openForm();
+    });
+})();
+</script>
 </body></html>
