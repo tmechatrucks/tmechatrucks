@@ -284,3 +284,73 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
     }
 }
 
+
+/* Smooth vertical dropdown menus */
+@media (max-width:1499px) {
+
+    body > .tm-drawer {
+        bottom: auto !important;
+        height: auto !important;
+        max-height: calc(100dvh - var(--tm-header-bottom,72px) - 12px) !important;
+
+        border-radius: 0 0 0 16px !important;
+        box-shadow: 0 10px 28px rgba(4,22,40,.18) !important;
+
+        transform: none !important;
+        clip-path: inset(0 0 100% 0);
+        opacity: 0;
+        visibility: hidden !important;
+        pointer-events: none;
+
+        transition:
+            clip-path 800ms cubic-bezier(.25,.46,.45,.94),
+            opacity 800ms ease,
+            visibility 0s linear 800ms !important;
+    }
+
+    body > .tm-drawer.open {
+        transform: none !important;
+        clip-path: inset(0 0 0 0 round 0 0 0 16px);
+        opacity: 1;
+        visibility: visible !important;
+        pointer-events: auto;
+
+        transition:
+            clip-path 800ms cubic-bezier(.25,.46,.45,.94),
+            opacity 800ms ease,
+            visibility 0s linear 0s !important;
+    }
+
+    body > .tm-menu-drawer {
+        width: 60vw !important;
+    }
+
+    body > .tm-language-drawer {
+        width: 40vw !important;
+    }
+
+    body > .tm-menu-drawer > a:last-child,
+    body > .tm-language-drawer > button:last-child {
+        border-bottom: 0 !important;
+    }
+
+    body > .tm-drawer-overlay {
+        transition: opacity 800ms ease,
+                    visibility 0s linear 800ms !important;
+    }
+
+    body > .tm-drawer-overlay.open {
+        transition: opacity 800ms ease,
+                    visibility 0s linear 0s !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body > .tm-drawer,
+    body > .tm-drawer.open,
+    body > .tm-drawer-overlay,
+    body > .tm-drawer-overlay.open {
+        transition: none !important;
+    }
+}
+
