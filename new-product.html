@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082b50">
@@ -1733,34 +1734,40 @@ body.np-cart-lock {overflow:hidden;}
 .np-cart-summary .np-price-row strong {color:#087443;font-size:24px!important;}
 @media(max-width:600px){.np-card-price-panel{padding:9px 6px;border-left-width:3px}.np-card .np-price{font-size:clamp(19px,5.3vw,25px)!important;letter-spacing:-.5px}.np-card .np-old-price{font-size:15px!important}.np-discount-badge{font-size:11px;padding:3px 6px}}
 
+/* header-spacing-fix */
+@media(min-width:1400px){.np-header .np-header-inner{width:min(1400px,96%)!important;max-width:1400px!important;justify-content:space-between!important;gap:12px!important;}.tm-nav,.np-header .np-nav{margin-left:auto!important;justify-content:flex-end!important;flex:0 0 auto!important;}.tm-header-controls,.tm-header-actions,.np-header .np-header-tools{margin-left:0!important;flex:0 0 auto!important;}}
 </style>
+<link rel="stylesheet" href="css/shared-header.css">
 
 
-<header class="np-header">
-  <div class="np-header-inner">
-    <a class="np-brand" href="index.html" aria-label="T-MechaTrucks Home">
-      <img src="images/logo.webp" alt="T-MechaTrucks logo">
-      <span class="np-brand-text"><strong class="np-brand-name">T-MechaTrucks &amp; Parts Ltd</strong><span class="np-brand-sub">TRUCKS · PARTS · SERVICE</span></span>
-    </a>
-    <nav class="np-nav" id="npHeaderActions" aria-label="Main navigation">
-      <a href="index.html" data-i18n="Home">Home</a>
-      <a href="new-product.html" class="active" data-i18n="New spare parts" aria-current="page">New Spare Parts</a>
-      <a href="used-product.html" data-i18n="Quality used parts">Used Spare Parts</a>
-      <a href="services.html" data-i18n="Our services">Our Services</a>
-      <a href="about.html" data-i18n="About us">About Us</a>
-      <a href="contact.html" data-i18n="Contact us">Contact</a>
-      <a href="testimonials.html" data-i18n="Customer Reviews">Customer Reviews</a>
-    </nav>
-    <div class="np-header-tools">
-      <select id="npLanguage" class="np-language" aria-label="Select language">
-        <option value="en">🇬🇧 EN</option><option value="rw">🇷🇼 RW</option><option value="fr">🇫🇷 FR</option><option value="sw">🇹🇿 SW</option><option value="zh">🇨🇳 ZH</option>
-      </select>
-      <button type="button" class="np-menu-toggle" id="npMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="npHeaderActions">
-        <svg class="np-icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <svg class="np-icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-    </div>
-  </div>
+
+<header class="np-header tm-shared">
+<div class="np-header-inner shared-inner">
+<a aria-label="T-MechaTrucks Home" class="np-brand shared-brand" href="index.html">
+<img alt="T-MechaTrucks logo" src="images/logo.webp"/>
+<span class="np-brand-text"><strong class="np-brand-name shared-name">T-MechaTrucks &amp; Parts Ltd</strong><span class="np-brand-sub shared-tag">TRUCKS · PARTS · SERVICE</span></span>
+</a>
+<nav aria-label="Main navigation" class="np-nav shared-nav" id="npHeaderActions">
+<a data-i18n="Home" href="index.html">Home</a>
+<a aria-current="page" class="active" data-i18n="New spare parts" href="new-product.html">New Spare Parts</a>
+<a data-i18n="Quality used parts" href="used-product.html">Quality Used Spare Parts</a>
+<a data-i18n="Our services" href="services.html">Our Services</a>
+<a href="training.html">Training</a>
+<a data-i18n="About us" href="about.html">About Us</a>
+<a data-i18n="Contact us" href="contact.html">Contact</a>
+<a data-i18n="Customer Reviews" href="testimonials.html">Customer Reviews</a>
+<a href="announcements.html">Announcements</a>
+</nav>
+<div class="np-header-tools shared-tools">
+<select aria-label="Select language" class="np-language shared-language" data-flag="en" id="npLanguage">
+<option value="en">EN</option><option value="rw">RW</option><option value="fr">FR</option><option value="sw">SW</option><option value="zh">ZH</option>
+</select>
+<button aria-controls="npHeaderActions" aria-expanded="false" aria-label="Open navigation menu" class="np-menu-toggle shared-toggle" id="npMenuToggle" type="button">
+<svg aria-hidden="true" class="np-icon-menu" fill="none" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+<svg aria-hidden="true" class="np-icon-close" fill="none" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+</button>
+</div>
+</div>
 </header>
 
 <a class="np-location-float" href="https://share.google/nYQdTx6pXrrND3oRh" target="_blank" rel="noopener noreferrer" aria-label="Find T-MechaTrucks on Google Maps" title="Google Maps Location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
@@ -3041,5 +3048,6 @@ body.np-cart-lock {overflow:hidden;}
 })();
 </script>
 <script src="announcements.js" defer></script>
+<script src="js/shared-header.js"></script>
 </body>
 </html> 

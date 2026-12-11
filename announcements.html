@@ -1358,26 +1358,32 @@ body{min-height:100vh;display:flex;flex-direction:column;background:var(--light)
 .announcement-hero small{color:#ffd18a;font-size:12px;font-weight:800;letter-spacing:1.8px}.announcement-hero h1{margin:6px 0 0;font-size:clamp(27px,4vw,42px);line-height:1.2}
 #announcement-list{width:min(1180px,92%);margin:24px auto 36px;flex:1;min-width:0}.ann-card{border-radius:var(--radius)!important;border-color:var(--border)!important;border-top-color:var(--orange)!important;box-shadow:var(--shadow)!important}.tm-nav a[aria-current=page]{color:var(--orange)}
 @media(max-width:560px){.announcement-hero{padding:24px 5%;margin-top:12px}.ann-card{padding:16px!important}.ann-card button,.ann-card a{font-size:12px}.ann-file{overflow-wrap:anywhere}}
-</style></head><body><header class="tm-header">
-<div class="tm-header-inner">
-<a aria-label="T-MechaTrucks Home" class="tm-brand" href="index.html">
+</style><style id="header-spacing-fix">@media(min-width:1400px){.tm-header-inner,.np-header .np-header-inner{width:min(1400px,96%)!important;max-width:1400px!important;justify-content:space-between!important;gap:12px!important;}.tm-nav,.np-header .np-nav{margin-left:auto!important;justify-content:flex-end!important;flex:0 0 auto!important;}.tm-header-controls,.tm-header-actions,.np-header .np-header-tools{margin-left:0!important;flex:0 0 auto!important;}}</style>
+
+
+<link rel="stylesheet" href="css/shared-header.css">
+</head><body><header class="tm-header tm-shared">
+<div class="tm-header-inner shared-inner">
+<a aria-label="T-MechaTrucks Home" class="tm-brand shared-brand" href="index.html">
 <img alt="T-MechaTrucks logo" src="images/logo.webp"/>
-<span class="tm-brand-text"><strong class="tm-brand-name">T-MechaTrucks &amp; Parts Ltd</strong><span class="tm-brand-tagline">TRUCKS · PARTS · SERVICE</span></span>
+<span class="tm-brand-text"><strong class="tm-brand-name shared-name">T-MechaTrucks &amp; Parts Ltd</strong><span class="tm-brand-tagline shared-tag">TRUCKS · PARTS · SERVICE</span></span>
 </a>
-<nav aria-label="Main navigation" class="tm-nav" id="mainNav">
+<nav aria-label="Main navigation" class="tm-nav shared-nav" id="mainNav">
 <a href="index.html">Home</a>
 <a href="new-product.html">New Spare Parts</a>
-<a href="used-product.html">Used Spare Parts</a>
+<a href="used-product.html">Quality Used Spare Parts</a>
 <a href="services.html">Our Services</a>
+<a href="training.html">Training</a>
 <a href="about.html">About Us</a>
 <a href="contact.html">Contact</a>
 <a href="testimonials.html">Customer Reviews</a>
-<a aria-current="page" class="active" href="announcements.html">Announcements</a></nav>
-<div class="tm-header-controls">
-<select aria-label="Select language" class="tm-language" id="languageSelect">
-<option value="en">🇬🇧 EN</option><option value="rw">🇷🇼 RW</option><option value="fr">🇫🇷 FR</option><option value="sw">🇹🇿 SW</option><option value="zh">🇨🇳 ZH</option>
+<a aria-current="page" class="active" href="announcements.html">Announcements</a>
+</nav>
+<div class="tm-header-controls shared-tools">
+<select aria-label="Select language" class="tm-language shared-language" data-flag="en" id="languageSelect">
+<option value="en">EN</option><option value="rw">RW</option><option value="fr">FR</option><option value="sw">SW</option><option value="zh">ZH</option>
 </select>
-<button aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" class="tm-menu-toggle" id="menuToggle" type="button">
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" class="tm-menu-toggle shared-toggle" id="menuToggle" type="button">
 <svg aria-hidden="true" class="icon-menu" fill="none" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
 <svg aria-hidden="true" class="icon-close" fill="none" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"></path></svg>
 </button>
@@ -1417,4 +1423,5 @@ body{min-height:100vh;display:flex;flex-direction:column;background:var(--light)
 </div>
 </footer><script>
 const l=document.getElementById('languageSelect');const nav=document.getElementById('mainNav');const menu=document.getElementById('menuToggle');menu.onclick=()=>{const open=nav.classList.toggle('tm-nav-open');menu.setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('tm-nav-open');menu.setAttribute('aria-expanded','false')}});nav.addEventListener('click',()=>{nav.classList.remove('tm-nav-open');menu.setAttribute('aria-expanded','false')});try{l.value=localStorage.getItem('tmecha-language')||'en'}catch{}if(!l.value)l.value='en';const labels={en:['Home','New Spare Parts','Quality Used Spare Parts','Our Services','About Us','Contact Us','Customer Reviews'],rw:['Ahabanza','Piyese nshya','Piyese zakoreshejwe','Serivisi zacu','Abo turi bo','Twandikire','Ibitekerezo by’abakiriya'],fr:['Accueil','Pièces neuves','Pièces d’occasion','Nos services','À propos','Contact','Avis clients'],sw:['Mwanzo','Vipuri vipya','Vipuri vilivyotumika','Huduma zetu','Kuhusu sisi','Wasiliana nasi','Maoni ya wateja'],zh:['首页','新配件','二手配件','我们的服务','关于我们','联系我们','客户评价']};function update(){document.documentElement.lang=l.value;labels[l.value].forEach((v,i)=>nav.children[i].textContent=v)}l.onchange=()=>{try{localStorage.setItem('tmecha-language',l.value)}catch{}update()};update();
-</script><script defer="" src="announcements.js"></script></body></html>
+</script><script defer="" src="announcements.js"></script><script src="js/shared-header.js"></script>
+</body></html>

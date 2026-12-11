@@ -1093,68 +1093,47 @@ html, body {max-width:100%;overflow-x:clip;}
 @media(max-width:560px){.tm-floating{right:12px;bottom:13px}.tm-float-button{width:45px;height:45px}}
 </style>
 
+
+
+<link rel="stylesheet" href="css/shared-header.css">
 </head>
 
 <body>
 
-  <header class="header">
-
-    <div class="header-inner">
-
-      <a class="brand" href="index.html" aria-label="T-MechaTrucks Home">
-
-        <img src="images/logo.webp" alt="T-MechaTrucks logo">
-
-        <span class="brand-name">
+  <header class="header tm-shared">
+<div class="header-inner shared-inner">
+<a aria-label="T-MechaTrucks Home" class="brand shared-brand" href="index.html">
+<img alt="T-MechaTrucks logo" src="images/logo.webp"/>
+<span class="brand-name shared-name">
 
           T-MechaTrucks &amp; Parts Ltd
 
-          <span class="brand-tagline" data-i18n="tagline">TRUCKS · PARTS · SERVICE</span>
-
-        </span>
-
-      </a>
-
-      <div class="header-actions">
-<select id="languageSelect" class="language" aria-label="Select language">
-
-        <option value="en">🇬🇧 EN</option>
-
-        <option value="rw">🇷🇼 RW</option>
-
-        <option value="fr">🇫🇷 FR</option>
-
-        <option value="sw">🇹🇿 SW</option>
-
-        <option value="zh">🇨🇳 ZH</option>
-
-      </select>
-<button class="menu-toggle" id="menuToggle"
-
-        type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+          <span class="brand-tagline shared-tag" data-i18n="tagline">TRUCKS · PARTS · SERVICE</span>
+</span>
+</a>
+<div class="header-actions shared-tools">
+<select aria-label="Select language" class="language shared-language" data-flag="en" id="languageSelect">
+<option value="en">EN</option>
+<option value="rw">RW</option>
+<option value="fr">FR</option>
+<option value="sw">SW</option>
+<option value="zh">ZH</option>
+</select>
+<button aria-expanded="false" aria-label="Open menu" class="menu-toggle shared-toggle" id="menuToggle" type="button">☰</button>
 </div>
-
-      <nav class="nav" id="mainNav" aria-label="Main navigation">
-
-        <a href="index.html" data-i18n="navHome">Home</a>
-
-        <a href="new-product.html" data-i18n="navNew">New spare parts</a>
-
-        <a href="used-product.html" data-i18n="navUsed">Quality used parts</a>
-
-        <a href="services.html" data-i18n="navServices">Our services</a>
-
-        <a href="about.html" data-i18n="navAbout">About us</a>
-
-        <a href="contact.html" data-i18n="navContact">Contact us</a>
-
-        <a href="testimonials.html" class="active" data-i18n="navReviews">Customer Reviews</a>
-
-      </nav>
-
-    </div>
-
-  </header>
+<nav aria-label="Main navigation" class="nav shared-nav" id="mainNav">
+<a data-i18n="navHome" href="index.html">Home</a>
+<a data-i18n="navNew" href="new-product.html">New spare parts</a>
+<a data-i18n="navUsed" href="used-product.html">Quality Used Spare Parts</a>
+<a data-i18n="navServices" href="services.html">Our services</a>
+<a href="training.html">Training</a>
+<a data-i18n="navAbout" href="about.html">About us</a>
+<a data-i18n="navContact" href="contact.html">Contact us</a>
+<a class="active" data-i18n="navReviews" href="testimonials.html">Customer Reviews</a>
+<a href="announcements.html">Announcements</a>
+</nav>
+</div>
+</header>
 
   <main>
 
@@ -2896,6 +2875,7 @@ applyLanguage(getSavedLanguage());
 </script>
 
 <script src="announcements.js" defer></script>
+<script src="js/shared-header.js"></script>
 </body>
 
 </html>

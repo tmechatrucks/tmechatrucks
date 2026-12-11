@@ -777,34 +777,40 @@
 .tm-nav a[aria-current="page"]{color:var(--orange)}
 
 </style>
+<style id="header-spacing-fix">@media(min-width:1400px){.tm-header-inner,.np-header .np-header-inner{width:min(1400px,96%)!important;max-width:1400px!important;justify-content:space-between!important;gap:12px!important;}.tm-nav,.np-header .np-nav{margin-left:auto!important;justify-content:flex-end!important;flex:0 0 auto!important;}.tm-header-controls,.tm-header-actions,.np-header .np-header-tools{margin-left:0!important;flex:0 0 auto!important;}}</style>
+
+
+<link rel="stylesheet" href="css/shared-header.css">
 </head>
 
 <body>
-<header class="tm-header">
-  <div class="tm-header-inner">
-    <a class="tm-brand" href="index.html" aria-label="T-MechaTrucks Home">
-      <img src="images/logo.webp" alt="T-MechaTrucks &amp; Parts Ltd logo">
-      <span class="tm-brand-text"><strong class="tm-brand-name">T-MechaTrucks &amp; Parts Ltd</strong><span class="tm-brand-tagline" data-i18n="tagline">TRUCKS · PARTS · SERVICE</span></span>
-    </a>
-    <nav class="tm-nav" id="mainNav" aria-label="Main navigation">
-        <a href="index.html" data-i18n="navHome">Home</a>
-        <a href="new-product.html" data-i18n="navNew">New spare parts</a>
-        <a href="used-product.html" data-i18n="navUsed">Quality used spare parts</a>
-        <a href="services.html" data-i18n="navServices">Our services</a>
-        <a href="about.html" class="active" aria-current="page" data-i18n="navAbout">About us</a>
-        <a href="contact.html" data-i18n="navContact">Contact us</a>
-        <a href="testimonials.html" data-i18n="navReviews">Customer Reviews</a>
-      </nav>
-    <div class="tm-header-controls">
-      <select id="languageSelect" class="tm-language" aria-label="Select language">
-        <option value="en">🇬🇧 EN</option><option value="rw">🇷🇼 RW</option><option value="fr">🇫🇷 FR</option><option value="sw">🇹🇿 SW</option><option value="zh">🇨🇳 ZH</option>
-      </select>
-      <button class="tm-menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
-        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-    </div>
-  </div>
+<header class="tm-header tm-shared">
+<div class="tm-header-inner shared-inner">
+<a aria-label="T-MechaTrucks Home" class="tm-brand shared-brand" href="index.html">
+<img alt="T-MechaTrucks &amp; Parts Ltd logo" src="images/logo.webp"/>
+<span class="tm-brand-text"><strong class="tm-brand-name shared-name">T-MechaTrucks &amp; Parts Ltd</strong><span class="tm-brand-tagline shared-tag" data-i18n="tagline">TRUCKS · PARTS · SERVICE</span></span>
+</a>
+<nav aria-label="Main navigation" class="tm-nav shared-nav" id="mainNav">
+<a data-i18n="navHome" href="index.html">Home</a>
+<a data-i18n="navNew" href="new-product.html">New spare parts</a>
+<a data-i18n="navUsed" href="used-product.html">Quality Used Spare Parts</a>
+<a data-i18n="navServices" href="services.html">Our services</a>
+<a href="training.html">Training</a>
+<a aria-current="page" class="active" data-i18n="navAbout" href="about.html">About us</a>
+<a data-i18n="navContact" href="contact.html">Contact us</a>
+<a data-i18n="navReviews" href="testimonials.html">Customer Reviews</a>
+<a href="announcements.html">Announcements</a>
+</nav>
+<div class="tm-header-controls shared-tools">
+<select aria-label="Select language" class="tm-language shared-language" data-flag="en" id="languageSelect">
+<option value="en">EN</option><option value="rw">RW</option><option value="fr">FR</option><option value="sw">SW</option><option value="zh">ZH</option>
+</select>
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" class="tm-menu-toggle shared-toggle" id="menuToggle" type="button">
+<svg aria-hidden="true" class="icon-menu" fill="none" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+<svg aria-hidden="true" class="icon-close" fill="none" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+</button>
+</div>
+</div>
 </header>
 
 <main>
@@ -1486,5 +1492,6 @@
 </script>
 
 <script src="announcements.js" defer></script>
+<script src="js/shared-header.js"></script>
 </body>
 </html>
