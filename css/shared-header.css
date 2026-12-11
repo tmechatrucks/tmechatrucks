@@ -355,3 +355,42 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
 }
 
 
+
+/* Slow vertical menu animation */
+@media (max-width:1499px) {
+
+    body > .tm-drawer {
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+
+        transform-origin: top center !important;
+        transform: scaleY(0) !important;
+
+        opacity: 1 !important;
+        visibility: hidden !important;
+
+        transition:
+            transform 2500ms linear,
+            visibility 0s linear 2500ms !important;
+    }
+
+    body > .tm-drawer.open {
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+
+        transform: scaleY(1) !important;
+        visibility: visible !important;
+
+        transition:
+            transform 2500ms linear,
+            visibility 0s linear 0s !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body > .tm-drawer,
+    body > .tm-drawer.open {
+        transition: none !important;
+    }
+}
+
