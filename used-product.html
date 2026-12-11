@@ -337,6 +337,96 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 <link rel="stylesheet" href="css/shared-header.css?v=20261211-07">
+<style id="used-cart-final-fix">
+#usedCartToast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:200010;
+    background:#082b50;
+    color:#fff;
+    padding:13px 18px;
+    border-radius:10px;
+    max-width:90vw;
+    text-align:center;
+    box-shadow:0 5px 20px #0003;
+}
+.used-cart-quantity{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:9px;
+}
+.used-cart-quantity button{
+    width:32px;
+    height:32px;
+    background:#edf2f7;
+    color:#082b50;
+    font-weight:800;
+}
+#detailOverlay{
+    z-index:200020!important;
+}
+@media(max-width:850px){
+    #cartOverlay{
+        display:flex!important;
+        position:fixed!important;
+        inset:0!important;
+        z-index:200000!important;
+        padding:0!important;
+        justify-content:flex-end!important;
+        align-items:stretch!important;
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+        transition:opacity .45s ease,visibility .45s;
+    }
+    #cartOverlay.open{
+        opacity:1;
+        visibility:visible;
+        pointer-events:auto;
+    }
+    #cartOverlay .modal{
+        width:70vw!important;
+        max-width:70vw!important;
+        height:100dvh!important;
+        max-height:100dvh!important;
+        padding:24px 15px!important;
+        border-radius:12px 0 0 12px!important;
+        overflow-y:auto!important;
+        overscroll-behavior:contain;
+        transform:translateX(100%);
+        transition:transform .45s ease;
+    }
+    #cartOverlay.open .modal{
+        transform:translateX(0);
+    }
+    #cartOverlay .close{
+        display:block!important;
+        position:sticky!important;
+        top:0!important;
+        float:right;
+        z-index:5;
+    }
+    #cartOverlay .cart-item{
+        display:block!important;
+        overflow-wrap:anywhere;
+    }
+    #cartOverlay .btn{
+        min-height:44px;
+        white-space:normal;
+    }
+}
+@media(min-width:851px){
+    #usedContinueShopping{display:none!important;}
+}
+@media(prefers-reduced-motion:reduce){
+    #cartOverlay,#cartOverlay .modal{
+        transition:none!important;
+    }
+}
+</style>
 </head><body>
 
   
@@ -378,7 +468,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <section class="hero"><div class="hero-content"><span class="eyebrow" data-t="eyebrow">TRUSTED PARTS · EAST AFRICA</span><h1 data-t="heroTitle">Quality Used Spare Parts</h1><p data-t="heroText">Explore carefully selected used truck spare parts. View product details and send your request to our team for availability confirmation.</p><a class="btn btn-orange" href="#catalogue" data-t="explore">Explore Used Parts ↓</a></div></section>
 
-<main class="catalogue" id="catalogue"><div class="container"><div class="section-head"><div><span class="section-kicker" data-t="catalogueKicker">OUR CATALOGUE</span><h2 data-t="catalogueTitle">Available Used Parts</h2><p data-t="catalogueText">Browse our used parts and send a request. Our team will confirm availability.</p></div></div><div class="catalogue-layout"><div class="catalogue-main"><div class="results" id="results" aria-live="polite"></div><div class="products" id="products"><div class="status" data-t="loading">Loading available parts…</div></div></div><aside class="catalogue-sidebar"><label class="search">⌕ <input id="search" type="search" data-placeholder="search" placeholder="Search by part name or SKU" autocomplete="off"></label><div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal" style="max-width:540px"><button class="close" data-close="cartOverlay" aria-label="Close">×</button><h2 id="cartTitle" data-t="yourCart">Your Used Parts Cart</h2><div class="cart-list" id="cartList"></div><div class="cart-total" id="cartTotal"></div><button class="btn btn-orange" id="sendRequest" data-t="send">Send Request on WhatsApp</button><p style="font-size:12px;color:var(--muted)" data-t="requestNote">This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.</p></div></div></aside></div></div></main>
+<main class="catalogue" id="catalogue"><div class="container"><div class="section-head"><div><span class="section-kicker" data-t="catalogueKicker">OUR CATALOGUE</span><h2 data-t="catalogueTitle">Available Used Parts</h2><p data-t="catalogueText">Browse our used parts and send a request. Our team will confirm availability.</p></div></div><div class="catalogue-layout"><div class="catalogue-main"><div class="results" id="results" aria-live="polite"></div><div class="products" id="products"><div class="status" data-t="loading">Loading available parts…</div></div></div><aside class="catalogue-sidebar"><label class="search">⌕ <input id="search" type="search" data-placeholder="search" placeholder="Search by part name or SKU" autocomplete="off"></label><div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal" style="max-width:540px"><button class="close" data-close="cartOverlay" aria-label="Close">×</button><h2 id="cartTitle" data-t="yourCart">Your Used Parts Cart</h2><div class="cart-list" id="cartList"></div><div class="cart-total" id="cartTotal"></div><button type="button" class="btn btn-outline" id="usedContinueShopping" data-close="cartOverlay" style="margin-bottom:9px">Continue Shopping</button><button class="btn btn-orange" id="sendRequest" data-t="send">Send Request on WhatsApp</button><p style="font-size:12px;color:var(--muted)" data-t="requestNote">This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.</p></div></div></aside></div></div></main>
 
 <button class="cart-fab" id="cartFab" aria-label="Open cart">🛒<span class="count" id="cartCount">0</span></button>  <div class="floating-contact">
 
@@ -437,13 +527,42 @@ function translate(){document.documentElement.lang=lang;$('#languageSelect').val
 function stockLabel(p){const n=p.stock_qty==null?null:Number(p.stock_qty);if(n===null||!Number.isFinite(n))return '';return `<div class="stock-qty ${n>0?'available':'unavailable'}">${esc(n>0?t('stock'):t('outstock'))}: ${Math.max(0,n)} ${esc(p.unit_of_measure||'PCS')}</div>`}
 function renderProducts(){const q=$('#search').value.trim().toLocaleLowerCase();const filtered=products.filter(p=>String(p.name||'').toLocaleLowerCase().includes(q)||String(p.sku||'').toLocaleLowerCase().includes(q));$('#results').textContent=`${filtered.length} ${t('found')}`;$('#products').innerHTML=filtered.length?filtered.map(p=>`<article class="product"><div class="product-img"><button type="button" class="photo-open" data-photo="${esc(p.id)}" aria-label="${esc(p.name)} — photos"><img loading="lazy" src="${esc(imagesOf(p)[0]||'images/logo.webp')}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='images/logo.webp'"></button></div><div class="product-body"><h3>${esc(p.name)}</h3><div class="sku">SKU: ${esc(p.sku||'—')}</div><div class="price">${money(exc(p))}</div><div class="price-note">${esc(t('exvat'))}</div>${stockLabel(p)}<div class="actions"><button class="btn btn-orange" data-detail="${esc(p.id)}">${esc(t('view'))}</button><button class="btn btn-blue" data-add="${esc(p.id)}">${esc(t('add'))}</button></div></div></article>`).join(''):`<div class="status">${esc(t('none'))}</div>`}
 
-function showDetail(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;selected=p;const photos=imagesOf(p);const first=photos[0]||'images/logo.webp';const thumbs=photos.length>1?`<div class="gallery-thumbs" aria-label="Product photos">${photos.map((url,i)=>`<button type="button" class="gallery-thumb" data-gallery-index="${i}" aria-pressed="${i===0}" aria-label="Show photo ${i+1}"><img src="${esc(url)}" alt="Photo ${i+1}" loading="lazy"></button>`).join('')}</div>`:'';$('#detailContent').innerHTML=`<div class="detail-grid"><div><img id="galleryMain" class="gallery-main" tabindex="0" role="button" aria-label="Open full image" src="${esc(first)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='images/logo.webp'">${thumbs}</div><div><div class="sku">SKU: ${esc(p.sku||'—')}</div><h2 id="detailTitle">${esc(p.name)}</h2>${stockLabel(p)}<p class="detail-description">${esc(p.description||'—')}</p><table class="breakdown"><tr><td>${esc(t('exvat'))}</td><td>${money(exc(p))}</td></tr><tr><td>${esc(t('vat'))} (${vat(p)}%)</td><td>${money(inc(p)-exc(p))}</td></tr><tr><td><strong>${esc(t('incvat'))}</strong></td><td>${money(inc(p))}</td></tr></table><label class="qty">${esc(t('quantity'))}: <input id="detailQty" type="number" min="1" value="1"></label><button class="btn btn-blue" id="detailAdd">${esc(t('add'))}</button></div></div>`;document.querySelectorAll('[data-gallery-index]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.galleryIndex);$('#galleryMain').src=photos[i];document.querySelectorAll('[data-gallery-index]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));open('detailOverlay')}function add(id,quantity=1){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const existing=cart.find(x=>String(x.id)===String(id));const n=Math.floor(Number(quantity));if(!Number.isFinite(n)||n<1){alert(t('limit'));return}if(existing)existing.quantity+=n;else cart.push({id:p.id,quantity:n});save();renderCart();alert(t('added'))}
+function showDetail(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;selected=p;const photos=imagesOf(p);const first=photos[0]||'images/logo.webp';const thumbs=photos.length>1?`<div class="gallery-thumbs" aria-label="Product photos">${photos.map((url,i)=>`<button type="button" class="gallery-thumb" data-gallery-index="${i}" aria-pressed="${i===0}" aria-label="Show photo ${i+1}"><img src="${esc(url)}" alt="Photo ${i+1}" loading="lazy"></button>`).join('')}</div>`:'';$('#detailContent').innerHTML=`<div class="detail-grid"><div><img id="galleryMain" class="gallery-main" tabindex="0" role="button" aria-label="Open full image" src="${esc(first)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='images/logo.webp'">${thumbs}</div><div><div class="sku">SKU: ${esc(p.sku||'—')}</div><h2 id="detailTitle">${esc(p.name)}</h2>${stockLabel(p)}<p class="detail-description">${esc(p.description||'—')}</p><table class="breakdown"><tr><td>${esc(t('exvat'))}</td><td>${money(exc(p))}</td></tr><tr><td>${esc(t('vat'))} (${vat(p)}%)</td><td>${money(inc(p)-exc(p))}</td></tr><tr><td><strong>${esc(t('incvat'))}</strong></td><td>${money(inc(p))}</td></tr></table><label class="qty">${esc(t('quantity'))}: <input id="detailQty" type="number" min="1" value="1"></label><button class="btn btn-blue" id="detailAdd">${esc(t('add'))}</button></div></div>`;document.querySelectorAll('[data-gallery-index]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.galleryIndex);$('#galleryMain').src=photos[i];document.querySelectorAll('[data-gallery-index]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));open('detailOverlay')}let usedToastTimer;
+function showUsedToast(message){
+    let el=document.getElementById('usedCartToast');
+    if(!el){
+        el=document.createElement('div');
+        el.id='usedCartToast';
+        el.setAttribute('role','status');
+        el.setAttribute('aria-live','polite');
+        document.body.appendChild(el);
+    }
+    el.textContent=message;
+    el.hidden=false;
+    clearTimeout(usedToastTimer);
+    usedToastTimer=setTimeout(()=>el.hidden=true,2000);
+}
+function add(id,quantity=1){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const existing=cart.find(x=>String(x.id)===String(id));const n=Math.floor(Number(quantity));if(!Number.isFinite(n)||n<1){alert(t('limit'));return}if(existing)existing.quantity+=n;else cart.push({id:p.id,quantity:n});save();renderCart();showUsedToast(t('added'))}
 
-function renderCart(){cart=cart.filter(c=>products.some(p=>String(p.id)===String(c.id)));cart.forEach(c=>{c.quantity=Math.max(1,Math.floor(Number(c.quantity))||1)});save();$('#cartCount').textContent=cart.reduce((s,c)=>s+c.quantity,0);$('#cartList').innerHTML=cart.length?cart.map(c=>{const p=products.find(x=>String(x.id)===String(c.id));return `<div class="cart-item"><div><strong>${esc(p.name)}</strong><div class="sku">SKU: ${esc(p.sku||'—')} · ${c.quantity} × ${money(inc(p))}</div></div><button data-remove="${esc(c.id)}">${esc(t('remove'))}</button></div>`}).join(''):`<p>${esc(t('empty'))}</p>`;$('#cartTotal').textContent=t('total')+': '+money(cart.reduce((s,c)=>s+c.quantity*inc(products.find(p=>String(p.id)===String(c.id))),0));$('#sendRequest').disabled=!cart.length}
+function renderCart(){cart=cart.filter(c=>products.some(p=>String(p.id)===String(c.id)));cart.forEach(c=>{c.quantity=Math.max(1,Math.floor(Number(c.quantity))||1)});save();$('#cartCount').textContent=cart.reduce((s,c)=>s+c.quantity,0);$('#cartList').innerHTML=cart.length?cart.map(c=>{const p=products.find(x=>String(x.id)===String(c.id));return `<div class="cart-item"><div><strong>${esc(p.name)}</strong><div class="sku">SKU: ${esc(p.sku||'—')} · ${c.quantity} × ${money(inc(p))}</div></div><div class="used-cart-quantity">
+<button type="button" data-used-minus="${esc(c.id)}" aria-label="Decrease quantity">-</button>
+<strong>${c.quantity}</strong>
+<button type="button" data-used-plus="${esc(c.id)}" aria-label="Increase quantity">+</button>
+</div><button data-remove="${esc(c.id)}">${esc(t('remove'))}</button></div>`}).join(''):`<p>${esc(t('empty'))}</p>`;$('#cartTotal').textContent=t('total')+': '+money(cart.reduce((s,c)=>s+c.quantity*inc(products.find(p=>String(p.id)===String(c.id))),0));$('#sendRequest').disabled=!cart.length}
 
 function open(id){$('#'+id).classList.add('open');document.body.style.overflow='hidden'}function close(id){$('#'+id).classList.remove('open');document.body.style.overflow=''}
 
 $('#menuToggle').onclick=()=>{const m=$('#mainNav');const v=m.classList.toggle('tm-nav-open');$('#menuToggle').setAttribute('aria-expanded',String(v))};document.querySelectorAll('.tm-nav a').forEach(a=>a.onclick=()=>{$('#mainNav').classList.remove('tm-nav-open');$('#menuToggle').setAttribute('aria-expanded','false')});$('#languageSelect').onchange=e=>{lang=T[e.target.value]?e.target.value:'en';try{localStorage.setItem(LANG_KEY,lang)}catch{}translate()};$('#search').oninput=renderProducts;$('#cartFab').onclick=()=>open('cartOverlay');document.addEventListener('click',e=>{const d=e.target.closest('[data-detail]'),a=e.target.closest('[data-add]'),r=e.target.closest('[data-remove]'),c=e.target.closest('[data-close]');if(d)showDetail(d.dataset.detail);if(a)add(a.dataset.add);if(r){cart=cart.filter(x=>String(x.id)!==r.dataset.remove);save();renderCart()}if(c)close(c.dataset.close);if(e.target.classList.contains('overlay'))close(e.target.id)});document.addEventListener('click',e=>{if(e.target.id==='detailAdd'&&selected){const q=Number($('#detailQty').value);add(selected.id,q);close('detailOverlay')}});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(x=>close(x.id))});$('#sendRequest').onclick=()=>{if(!cart.length)return;const lines=['Hello T-MechaTrucks & Parts Ltd,','I would like to request these QUALITY USED SPARE PARTS:',''];for(const c of cart){const p=products.find(x=>String(x.id)===String(c.id));if(p)lines.push(`${p.name} | SKU: ${p.sku||'—'} | Qty: ${c.quantity} | Unit incl. VAT: ${money(inc(p))} | Subtotal: ${money(inc(p)*c.quantity)}`)}lines.push('',`${t('total')}: ${money(cart.reduce((s,c)=>s+c.quantity*inc(products.find(p=>String(p.id)===String(c.id))),0))}`,'',t('note'));window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer')};
+document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-used-minus],[data-used-plus]');
+    if(!b)return;
+    const id=b.dataset.usedMinus||b.dataset.usedPlus;
+    const item=cart.find(x=>String(x.id)===id);
+    if(!item)return;
+    item.quantity=Math.max(1,item.quantity+(b.hasAttribute('data-used-plus')?1:-1));
+    save();
+    renderCart();
+});
 let viewerPhotos=[],viewerIndex=0,viewerName='',viewerFocus=null;
 const viewer=$('#photoViewer');
 function paintViewer(){const img=$('#photoFull');img.src=viewerPhotos[viewerIndex];img.alt=viewerName;$('#photoStage').classList.remove('zoomed');$('#photoCount').textContent=`${viewerIndex+1} / ${viewerPhotos.length}`;$('#photoPrev').disabled=$('#photoNext').disabled=viewerPhotos.length<2;$('#photoThumbs').innerHTML=viewerPhotos.length>1?viewerPhotos.map((url,i)=>`<button type="button" data-viewer-index="${i}" aria-label="Photo ${i+1}" aria-pressed="${i===viewerIndex}"><img src="${esc(url)}" alt=""></button>`).join(''):'';}
