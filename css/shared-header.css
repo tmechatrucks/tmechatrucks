@@ -1,4 +1,4 @@
-/* Shared public header */
+﻿/* Shared public header */
 header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!important;}
 .tm-shared .shared-inner {display:flex!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box!important;width:100%!important;max-width:1600px!important;min-height:84px!important;margin:0 auto!important;padding:10px 24px!important;gap:16px!important;position:relative!important;}
 .tm-shared .shared-brand {display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;text-decoration:none!important;}
@@ -303,9 +303,9 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
         pointer-events: none;
 
         transition:
-            clip-path 800ms cubic-bezier(.25,.46,.45,.94),
-            opacity 800ms ease,
-            visibility 0s linear 800ms !important;
+            clip-path 2000ms linear,
+            opacity 2000ms ease,
+            visibility 0s linear 2000ms !important;
     }
 
     body > .tm-drawer.open {
@@ -316,8 +316,8 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
         pointer-events: auto;
 
         transition:
-            clip-path 800ms cubic-bezier(.25,.46,.45,.94),
-            opacity 800ms ease,
+            clip-path 2000ms linear,
+            opacity 2000ms ease,
             visibility 0s linear 0s !important;
     }
 
@@ -335,12 +335,12 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
     }
 
     body > .tm-drawer-overlay {
-        transition: opacity 800ms ease,
-                    visibility 0s linear 800ms !important;
+        transition: opacity 2000ms ease,
+                    visibility 0s linear 2000ms !important;
     }
 
     body > .tm-drawer-overlay.open {
-        transition: opacity 800ms ease,
+        transition: opacity 2000ms ease,
                     visibility 0s linear 0s !important;
     }
 }
@@ -353,4 +353,5 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
         transition: none !important;
     }
 }
+
 
