@@ -394,3 +394,14 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
     }
 }
 
+
+/* GLOBAL WEBSITE HEADINGS - UPPERCASE */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-transform: uppercase !important;
+    font-style: normal !important;
+}
