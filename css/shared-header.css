@@ -520,3 +520,8 @@ header.tm-shared .shared-tools {
         font-size: 9px !important;
     }
 }
+
+/* COMPANY NAME UPPERCASE */
+header.tm-shared .shared-name {
+    text-transform: uppercase !important;
+}
