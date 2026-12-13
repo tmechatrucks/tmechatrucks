@@ -219,3 +219,36 @@ footer.tm-unified-footer {
         padding: 18px 0;
     }
 }
+/* SOCIAL MEDIA BRAND ICONS */
+.tm-uf-social a {
+    border: none !important;
+    background: transparent !important;
+    width: 46px;
+    height: 46px;
+}
+
+.tm-uf-social a svg {
+    display: none !important;
+}
+
+.tm-uf-social a::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 38px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.tm-uf-social a[href*="youtube.com"]::before {
+    background-image: url("https://cdn.simpleicons.org/youtube/FF0000");
+}
+
+.tm-uf-social a[href*="whatsapp.com"]::before {
+    background-image: url("https://cdn.simpleicons.org/whatsapp/25D366");
+}
+
+.tm-uf-social a:hover {
+    transform: translateY(-3px);
+}
