@@ -1,0 +1,106 @@
+.tm-sf-location,
+.tm-sf-button {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #082b50;
+    color: #fff;
+    box-shadow: 0 5px 18px rgba(4,22,40,.25);
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: transform .2s ease;
+}
+
+.tm-sf-location {
+    position: fixed;
+    left: 18px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 1100;
+    animation: tm-sf-wiggle 5s infinite;
+}
+
+.tm-sf-contact {
+    position: fixed;
+    right: 18px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tm-sf-whatsapp {
+    background: #25D366;
+}
+
+.tm-sf-location svg,
+.tm-sf-button svg {
+    width: 25px;
+    height: 25px;
+    fill: currentColor;
+}
+
+.tm-sf-location svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tm-sf-location:hover,
+.tm-sf-button:hover {
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.tm-sf-location:focus-visible,
+.tm-sf-button:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 3px;
+}
+
+@keyframes tm-sf-wiggle {
+    0%, 80%, 100% { transform: rotate(0); }
+    84%, 92% { transform: rotate(-10deg); }
+    88%, 96% { transform: rotate(10deg); }
+}
+
+@media(max-width:600px) {
+    .tm-sf-location {
+        left: 10px;
+        bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .tm-sf-contact {
+        right: 12px;
+        bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+        gap: 9px;
+    }
+
+    .tm-sf-location,
+    .tm-sf-button {
+        width: 45px;
+        height: 45px;
+    }
+
+    .tm-sf-location svg,
+    .tm-sf-button svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .tm-sf-location {
+        animation: none;
+    }
+
+    .tm-sf-button {
+        transition: none;
+    }
+}

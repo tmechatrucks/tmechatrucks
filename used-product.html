@@ -427,6 +427,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     }
 }
 </style>
+<link rel="stylesheet" href="css/shared-footer.css?v=20261211-01">
+<link rel="stylesheet" href="css/shared-floating.css?v=20261211-01">
 </head><body>
 
   
@@ -470,27 +472,76 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <main class="catalogue" id="catalogue"><div class="container"><div class="section-head"><div><span class="section-kicker" data-t="catalogueKicker">OUR CATALOGUE</span><h2 data-t="catalogueTitle">Available Used Parts</h2><p data-t="catalogueText">Browse our used parts and send a request. Our team will confirm availability.</p></div></div><div class="catalogue-layout"><div class="catalogue-main"><div class="results" id="results" aria-live="polite"></div><div class="products" id="products"><div class="status" data-t="loading">Loading available parts…</div></div></div><aside class="catalogue-sidebar"><label class="search">⌕ <input id="search" type="search" data-placeholder="search" placeholder="Search by part name or SKU" autocomplete="off"></label><div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal" style="max-width:540px"><button class="close" data-close="cartOverlay" aria-label="Close">×</button><h2 id="cartTitle" data-t="yourCart">Your Used Parts Cart</h2><div class="cart-list" id="cartList"></div><div class="cart-total" id="cartTotal"></div><button type="button" class="btn btn-outline" id="usedContinueShopping" data-close="cartOverlay" style="margin-bottom:9px">Continue Shopping</button><button class="btn btn-orange" id="sendRequest" data-t="send">Send Request on WhatsApp</button><p style="font-size:12px;color:var(--muted)" data-t="requestNote">This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.</p></div></div></aside></div></div></main>
 
-<button class="cart-fab" id="cartFab" aria-label="Open cart">🛒<span class="count" id="cartCount">0</span></button>  <div class="floating-contact">
-
-    <a class="float-btn float-call" href="tel:+250799908714" aria-label="Call T-MechaTrucks" title="Call">
-
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.25 1.02l-2.19 2.2z"/></svg>
-
-    </a>
-
-    <a class="float-btn float-whatsapp" href="https://wa.me/250799908714?text=Hello%20T-MechaTrucks%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with T-MechaTrucks on WhatsApp" title="WhatsApp">
-
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.85 11.85 0 0012.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.15 1.6 5.96L.04 24l6.25-1.64a11.94 11.94 0 005.79 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.42zM12.09 21.8a9.88 9.88 0 01-5.03-1.37l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.18-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
-
-    </a>
-
-  </div>
+<button class="cart-fab" id="cartFab" aria-label="Open cart">🛒<span class="count" id="cartCount">0</span></button>
 
 
 
 <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal"><button class="close" data-close="detailOverlay" aria-label="Close">×</button><div id="detailContent"></div></div></div>
 
-<dialog id="photoViewer" aria-label="Product photos"><div class="viewer-controls"><button type="button" id="photoPrev" aria-label="Previous photo">❮</button><span id="photoCount" aria-live="polite"></span><button type="button" id="photoNext" aria-label="Next photo">❯</button><button type="button" id="photoZoom" aria-label="Zoom">＋ / −</button><button type="button" id="photoClose" aria-label="Close">×</button></div><div class="viewer-stage" id="photoStage"><img id="photoFull" alt=""></div><div class="viewer-thumbs" id="photoThumbs"></div></dialog><footer class="footer"><div class="container"><strong>T-MechaTrucks &amp; Parts Ltd</strong> · Kigali, Rwanda<br><a href="tel:+250799908714">+250 799 908 714</a> · <a href="mailto:tmechatrucks@gmail.com">tmechatrucks@gmail.com</a><br>© <span id="year"></span> T-MechaTrucks &amp; Parts Ltd</div></footer>
+<dialog id="photoViewer" aria-label="Product photos"><div class="viewer-controls"><button type="button" id="photoPrev" aria-label="Previous photo">❮</button><span id="photoCount" aria-live="polite"></span><button type="button" id="photoNext" aria-label="Next photo">❯</button><button type="button" id="photoZoom" aria-label="Zoom">＋ / −</button><button type="button" id="photoClose" aria-label="Close">×</button></div><div class="viewer-stage" id="photoStage"><img id="photoFull" alt=""></div><div class="viewer-thumbs" id="photoThumbs"></div></dialog><footer class="tm-unified-footer">
+    <div class="tm-uf-container">
+        <div class="tm-uf-grid">
+
+            <div class="tm-uf-company">
+                <div class="tm-uf-brand">
+                    T-MechaTrucks &amp; Parts Ltd
+                </div>
+                <p data-uf="0">Your trusted truck partner in East Africa for trucks, spare parts, repairs and technical services.</p>
+            </div>
+
+            <div>
+                <h4 data-uf="1">Quick Links</h4>
+
+                <div class="tm-uf-links">
+                    <a href="index.html" data-uf="3">Home</a>
+                    <a href="about.html" data-uf="4">About Us</a>
+                    <a href="new-product.html" data-uf="5">New Spare Parts</a>
+                    <a href="used-product.html" data-uf="6">Quality Used Spare Parts</a>
+                    <a href="services.html" data-uf="7">Our Services</a>
+                    <a href="testimonials.html" data-uf="8">Customer Reviews</a>
+                    <a href="training.html" data-uf="9">Training</a>
+                    <a href="announcements.html" data-uf="10">Announcements</a>
+                    <a href="contact.html" data-uf="11">Contact Us</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 data-uf="2">Contact Details</h4>
+
+                <div class="tm-uf-links">
+                    <a href="tel:+250799908714">+250 799 908 714</a>
+
+                    <a href="mailto:tmechatrucks@gmail.com">tmechatrucks@gmail.com</a>
+
+                    <a href="https://share.google/nYQdTx6pXrrND3oRh"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Rusororo, Gasabo, Kigali, Rwanda
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tm-uf-bottom">
+            &copy; <span id="currentYear" data-uf-year>2026</span>
+            <span id="year" data-uf-year hidden>2026</span>
+            T-MechaTrucks &amp; Parts Ltd
+        </div>
+    </div>
+</footer>
+<a class="tm-sf-location" id="tmLocationFloat" href="https://share.google/nYQdTx6pXrrND3oRh" target="_blank" rel="noopener noreferrer" aria-label="Find T-MechaTrucks on Google Maps" title="Google Maps Location">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+  </a>
+<div class="tm-sf-contact">
+    <a class="tm-sf-button tm-sf-call" href="tel:+250799908714" aria-label="Call T-MechaTrucks" title="Call">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.25 1.02l-2.19 2.2z"/></svg>
+    </a>
+    <a class="tm-sf-button tm-sf-whatsapp" href="https://wa.me/250799908714?text=Hello%20T-MechaTrucks%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with T-MechaTrucks on WhatsApp" title="WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.85 11.85 0 0012.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.15 1.6 5.96L.04 24l6.25-1.64a11.94 11.94 0 005.79 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.51-8.42zM12.09 21.8a9.88 9.88 0 01-5.03-1.37l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.18-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
+    </a>
+  </div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script>
 
@@ -577,4 +628,5 @@ $('#year').textContent=new Date().getFullYear();translate();
 
 </script><script src="announcements.js" defer></script>
 <script src="js/shared-header.js?v=20261211-03"></script>
+<script src="js/shared-footer.js?v=20261211-01"></script>
 </body></html>
