@@ -303,9 +303,9 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
         pointer-events: none;
 
         transition:
-            clip-path 1200ms linear,
-            opacity 1200ms ease,
-            visibility 0s linear 1200ms !important;
+            clip-path 150ms linear,
+            opacity 150ms ease,
+            visibility 0s linear 150ms !important;
     }
 
     body > .tm-drawer.open {
@@ -316,8 +316,8 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
         pointer-events: auto;
 
         transition:
-            clip-path 1200ms linear,
-            opacity 1200ms ease,
+            clip-path 150ms linear,
+            opacity 150ms ease,
             visibility 0s linear 0s !important;
     }
 
@@ -335,12 +335,12 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
     }
 
     body > .tm-drawer-overlay {
-        transition: opacity 1200ms ease,
-                    visibility 0s linear 1200ms !important;
+        transition: opacity 150ms ease,
+                    visibility 0s linear 150ms !important;
     }
 
     body > .tm-drawer-overlay.open {
-        transition: opacity 1200ms ease,
+        transition: opacity 150ms ease,
                     visibility 0s linear 0s !important;
     }
 }
@@ -370,8 +370,8 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
         visibility: hidden !important;
 
         transition:
-            transform 1200ms linear,
-            visibility 0s linear 1200ms !important;
+            transform 150ms linear,
+            visibility 0s linear 150ms !important;
     }
 
     body > .tm-drawer.open {
@@ -382,7 +382,7 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
         visibility: visible !important;
 
         transition:
-            transform 1200ms linear,
+            transform 150ms linear,
             visibility 0s linear 0s !important;
     }
 }
