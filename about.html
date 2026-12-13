@@ -784,6 +784,60 @@
 <link rel="stylesheet" href="css/shared-footer.css?v=20261211-01">
 <link rel="stylesheet" href="css/shared-floating.css?v=20261211-01">
 <link rel="stylesheet" href="css/shared-hero.css?v=20261213-02">
+<style id="about-reverse-lighting">
+
+/* ABOUT US: reverse hero lighting */
+
+section.tm-hero.tm-shared-hero::before {
+    background: linear-gradient(
+        270deg,
+        rgba(4,22,40,.76) 0%,
+        rgba(4,22,40,.36) 45%,
+        rgba(4,22,40,.08) 75%,
+        rgba(4,22,40,0) 100%
+    ) !important;
+}
+
+/* Keep hero text readable */
+
+.tm-hero h1,
+.tm-hero p {
+    text-shadow: 0 2px 6px rgba(0,0,0,.85);
+}
+
+/* OUR STORY: reverse photo lighting */
+
+img.tm-photo-openable[src="images/combo14.webp"] {
+    mask-image: none;
+}
+
+.about-story-photo-shade {
+    position: relative;
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.about-story-photo-shade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        270deg,
+        rgba(4,22,40,.76) 0%,
+        rgba(4,22,40,.36) 45%,
+        rgba(4,22,40,.08) 75%,
+        rgba(4,22,40,0) 100%
+    );
+    pointer-events: none;
+}
+
+.about-story-photo-shade img {
+    display: block;
+    width: 100%;
+}
+
+</style>
 </head>
 
 <body>
@@ -840,7 +894,7 @@
       </div>
 
       <div class="tm-story-image">
-        <img class="tm-photo-openable" tabindex="0" role="button" src="images/combo14.webp" alt="T-MechaTrucks truck and parts services" title="Open photo">
+        <div class="about-story-photo-shade"><img class="tm-photo-openable" tabindex="0" role="button" src="images/combo14.webp" alt="T-MechaTrucks truck and parts services" title="Open photo"></div>
         <div class="tm-image-caption">
           <strong data-i18n="captionTitle">Built through real-world experience</strong>
           <span data-i18n="captionText">From hands-on truck repairs to broader transport support.</span>
