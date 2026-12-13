@@ -161,8 +161,12 @@ footer.tm-unified-footer {
 
 .tm-uf-rights {
     display: block;
-    margin-top: 5px;
-    font-size: 12px;
+    margin-top: 8px;
+    color: #ff9800;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 @media (max-width: 900px) {
