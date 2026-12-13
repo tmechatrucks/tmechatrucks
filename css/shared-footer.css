@@ -1,7 +1,7 @@
 footer.tm-unified-footer {
     background: #10243b;
     color: #e5eaf0;
-    padding: 42px 20px 18px;
+    padding: 40px 24px 24px;
     margin-top: auto;
     font-family: inherit;
     font-size: 14px;
@@ -22,22 +22,36 @@ footer.tm-unified-footer {
 
 .tm-uf-grid {
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    gap: 35px;
+    grid-template-columns: 1.1fr 1.4fr 1.1fr;
+    gap: 36px;
+}
+
+.tm-uf-grid > div {
+    min-width: 0;
 }
 
 .tm-unified-footer .tm-uf-brand {
     color: #ff9800;
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 800;
-    margin: 0 0 12px;
+    line-height: 1.35;
+    margin: 0 0 6px;
+}
+
+.tm-unified-footer .tm-uf-tagline {
+    color: #ff9800;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 18px;
 }
 
 .tm-unified-footer h4 {
-    color: #ffffff;
+    color: #ff9800;
     font-size: 16px;
-    font-weight: 700;
-    margin: 0 0 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 0 18px;
 }
 
 .tm-unified-footer p {
@@ -45,18 +59,12 @@ footer.tm-unified-footer {
     margin: 0 0 10px;
 }
 
-.tm-uf-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-}
-
 .tm-unified-footer a {
     color: #e5eaf0;
     text-decoration: none;
     font-size: 14px;
     overflow-wrap: anywhere;
+    transition: color .2s ease;
 }
 
 .tm-unified-footer a:hover,
@@ -64,32 +72,146 @@ footer.tm-unified-footer {
     color: #ff9800;
 }
 
-.tm-uf-bottom {
-    border-top: 1px solid rgba(255,255,255,.18);
-    margin-top: 28px;
-    padding-top: 16px;
-    text-align: center;
-    font-size: 13px;
+.tm-unified-footer a:focus-visible {
+    outline: 2px solid #ff9800;
+    outline-offset: 4px;
 }
 
-@media (max-width: 800px) {
+.tm-uf-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+}
+
+.tm-uf-links a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 28px;
+}
+
+.tm-uf-links a::before {
+    content: "\203A";
+    color: #ff9800;
+    font-size: 19px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.tm-uf-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tm-uf-contact a {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 28px;
+}
+
+.tm-uf-contact svg {
+    width: 19px;
+    height: 19px;
+    color: #ff9800;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.tm-uf-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    border-top: 1px solid rgba(255,255,255,.16);
+    margin-top: 28px;
+    padding: 20px 0;
+}
+
+.tm-uf-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.tm-uf-social a:hover {
+    background: #ff9800;
+    border-color: #ff9800;
+    color: #10243b;
+}
+
+.tm-uf-social svg {
+    width: 22px;
+    height: 22px;
+}
+
+.tm-uf-bottom {
+    border-top: 1px solid rgba(255,255,255,.16);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #c1cbd8;
+}
+
+.tm-uf-rights {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
     .tm-uf-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 26px;
     }
 
     .tm-uf-company {
         grid-column: 1 / -1;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(255,255,255,.16);
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     footer.tm-unified-footer {
-        padding: 28px 20px 85px;
+        padding: 28px 20px 105px;
     }
 
     .tm-uf-grid {
         grid-template-columns: 1fr;
-        gap: 22px;
+        gap: 24px;
+    }
+
+    .tm-uf-grid > div:not(:last-child) {
+        border-bottom: 1px solid rgba(255,255,255,.16);
+        padding-bottom: 24px;
+    }
+
+    .tm-unified-footer .tm-uf-brand {
+        font-size: 20px;
+    }
+
+    .tm-unified-footer a {
+        font-size: 14px;
+    }
+
+    .tm-uf-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 14px;
+    }
+
+    .tm-uf-links a {
+        min-height: 36px;
+    }
+
+    .tm-uf-social {
+        margin-top: 24px;
+        padding: 18px 0;
     }
 }

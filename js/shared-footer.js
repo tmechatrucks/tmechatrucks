@@ -17,7 +17,8 @@
             'Customer Reviews',
             'Training',
             'Announcements',
-            'Contact Us'
+            'Contact Us',
+            "All Rights Reserved."
         ],
         rw: [
             'Umufatanyabikorwa wizewe muri Afurika y\'Iburasirazuba mu makamyo, piyese, gusana no gutanga serivisi za tekiniki.',
@@ -31,7 +32,8 @@
             'Ubuhamya bw\'abakiriya',
             'Amahugurwa',
             'Amatangazo',
-            'Twandikire'
+            'Twandikire',
+            "Uburenganzira bwose burabitswe."
         ],
         fr: [
             'Votre partenaire de confiance en Afrique de l’Est pour les camions, les pièces détachées, les réparations et les services techniques.',
@@ -45,7 +47,8 @@
             'Avis clients',
             'Formation',
             'Annonces',
-            'Contact'
+            'Contact',
+            "Tous droits réservés."
         ],
         sw: [
             'Mshirika wako wa kuaminika Afrika Mashariki kwa malori, vipuri, matengenezo na huduma za kiufundi.',
@@ -59,7 +62,8 @@
             'Maoni ya wateja',
             'Mafunzo',
             'Matangazo',
-            'Wasiliana nasi'
+            'Wasiliana nasi',
+            "Haki zote zimehifadhiwa."
         ],
         zh: [
             '您在东非值得信赖的卡车、零配件、维修及技术服务合作伙伴。',
@@ -73,7 +77,8 @@
             '客户评价',
             '培训',
             '公告',
-            '联系我们'
+            '联系我们',
+            "保留所有权利。"
         ]
     };
 
