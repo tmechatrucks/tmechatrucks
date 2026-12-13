@@ -37,3 +37,29 @@ section.tm-shared-hero {
         min-height: 400px !important;
     }
 }
+
+/* SHARED HERO LIGHTING */
+
+section.tm-shared-hero {
+    --hero-gradient: linear-gradient(
+        90deg,
+        rgba(4,22,40,.76) 0%,
+        rgba(4,22,40,.36) 45%,
+        rgba(4,22,40,.08) 75%,
+        rgba(4,22,40,0) 100%
+    );
+}
+
+/* New Spare Parts */
+section.np-hero.tm-shared-hero {
+    background-image:
+        var(--hero-gradient),
+        url("../images/hero-new-products.webp") !important;
+}
+
+/* Used Spare Parts, Services and About */
+section.hero.tm-shared-hero::before,
+section.services-hero.tm-shared-hero::before,
+section.tm-hero.tm-shared-hero::before {
+    background: var(--hero-gradient) !important;
+}
