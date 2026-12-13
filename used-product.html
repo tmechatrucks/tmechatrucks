@@ -430,6 +430,93 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <link rel="stylesheet" href="css/shared-footer.css?v=20261213-04">
 <link rel="stylesheet" href="css/shared-floating.css?v=20261211-01">
 <link rel="stylesheet" href="css/shared-hero.css?v=20261213-02">
+<style id="used-hero-refinement">
+
+section.hero.tm-shared-hero {
+    align-items: flex-start !important;
+    justify-content: center !important;
+}
+
+section.hero.tm-shared-hero .hero-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 !important;
+    padding: 45px 5% !important;
+    text-align: left;
+}
+
+section.hero.tm-shared-hero h1 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.15;
+    margin: 14px 0;
+    color: #fff;
+    text-shadow: 0 2px 6px #0006;
+}
+
+section.hero.tm-shared-hero .hero-slogan {
+    color: #ff9800;
+    font-size: clamp(18px, 2vw, 27px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 12px 0;
+    text-shadow: 0 2px 5px #0008;
+}
+
+section.hero.tm-shared-hero p {
+    max-width: 620px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #fff;
+    text-shadow: 0 1px 4px #0009;
+}
+
+section.hero.tm-shared-hero .btn {
+    margin-top: 16px;
+}
+
+@media (max-width: 850px) {
+    section.hero.tm-shared-hero .hero-content {
+        padding: 30px 6% !important;
+    }
+}
+
+@media (max-width: 560px) {
+
+    section.hero.tm-shared-hero .hero-content {
+        padding: 24px 6% !important;
+    }
+
+    section.hero.tm-shared-hero .eyebrow {
+        font-size: 10px;
+        line-height: 1.5;
+        letter-spacing: 1px;
+    }
+
+    section.hero.tm-shared-hero h1 {
+        font-size: clamp(24px, 6vw, 32px);
+        margin: 12px 0;
+    }
+
+    section.hero.tm-shared-hero .hero-slogan {
+        font-size: 18px;
+    }
+
+    section.hero.tm-shared-hero p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    section.hero.tm-shared-hero .btn {
+        display: flex !important;
+        width: fit-content;
+        margin: 18px auto 0 !important;
+        padding: 12px 18px;
+        font-size: 13px;
+    }
+}
+
+</style>
 </head><body>
 
   
@@ -469,7 +556,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 
-<section class="hero tm-shared-hero"><div class="hero-content"><span class="eyebrow" data-t="eyebrow">TRUSTED PARTS · EAST AFRICA</span><h1 data-t="heroTitle">Quality Used Spare Parts</h1><p data-t="heroText">Explore carefully selected used truck spare parts. View product details and send your request to our team for availability confirmation.</p><a class="btn btn-orange" href="#catalogue" data-t="explore">Explore Used Parts ↓</a></div></section>
+<section class="hero tm-shared-hero">
+    <div class="hero-content">
+        <span class="eyebrow" data-t="eyebrow">QUALITY · RELIABILITY · AFFORDABILITY</span>
+
+        <h1 data-t="heroTitle">Quality Used Truck Spare Parts</h1>
+
+        <div class="hero-slogan" data-t="heroSlogan">Reliable Parts. Smarter Savings.</div>
+
+        <p data-t="heroText">Discover carefully selected used spare parts for trucks and trailers. Keep your vehicles running reliably while reducing maintenance costs.</p>
+
+        <a class="btn btn-orange" href="#catalogue" data-t="explore">Explore Used Parts ↓</a>
+    </div>
+</section>
 
 <main class="catalogue" id="catalogue"><div class="container"><div class="section-head"><div><span class="section-kicker" data-t="catalogueKicker">OUR CATALOGUE</span><h2 data-t="catalogueTitle">Available Used Parts</h2><p data-t="catalogueText">Browse our used parts and send a request. Our team will confirm availability.</p></div></div><div class="catalogue-layout"><div class="catalogue-main"><div class="results" id="results" aria-live="polite"></div><div class="products" id="products"><div class="status" data-t="loading">Loading available parts…</div></div></div><aside class="catalogue-sidebar"><label class="search">⌕ <input id="search" type="search" data-placeholder="search" placeholder="Search by part name or SKU" autocomplete="off"></label><div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal" style="max-width:540px"><button class="close" data-close="cartOverlay" aria-label="Close">×</button><h2 id="cartTitle" data-t="yourCart">Your Used Parts Cart</h2><div class="cart-list" id="cartList"></div><div class="cart-total" id="cartTotal"></div><button type="button" class="btn btn-outline" id="usedContinueShopping" data-close="cartOverlay" style="margin-bottom:9px">Continue Shopping</button><button class="btn btn-orange" id="sendRequest" data-t="send">Send Request on WhatsApp</button><p style="font-size:12px;color:var(--muted)" data-t="requestNote">This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.</p></div></div></aside></div></div></main>
 
@@ -617,15 +716,15 @@ const TABLE='used_products';const LANG_KEY='tmecha-language';const CART_KEY='tme
 
 const T={
 
-en:{home:'Home',used:'Quality Used Spare Parts',services:'Our Services',about:'About Us',contact:'Contact Us',testimonials:'Customer Reviews',eyebrow:'TRUSTED PARTS · EAST AFRICA',heroTitle:'Quality Used Spare Parts',heroText:'Explore carefully selected used truck spare parts. View product details and send your request to our team for availability confirmation.',explore:'Explore Used Parts ↓',catalogueKicker:'OUR CATALOGUE',catalogueTitle:'Available Used Parts',catalogueText:'Browse our used parts and send a request. Our team will confirm availability.',search:'Search by part name or SKU',loading:'Loading available parts…',none:'No used parts are currently available.',error:'Unable to load used parts. The public used-products catalogue may not be configured yet.',found:'parts listed',stock:'In stock',outstock:'Out of stock',exvat:'Price excluding VAT',view:'View Details',add:'Add to Cart',description:'Description',vat:'VAT',incvat:'Price including VAT',quantity:'Quantity',yourCart:'Your Used Parts Cart',empty:'Your cart is empty.',remove:'Remove',send:'Send Request on WhatsApp',requestNote:'This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.',limit:'Quantity exceeds available stock.',added:'Added to cart.',total:'Estimated total (incl. VAT)',note:'Request only — please confirm availability and final order.',close:'Close'},
+en:{home:'Home',used:'Quality Used Spare Parts',services:'Our Services',about:'About Us',contact:'Contact Us',testimonials:'Customer Reviews',eyebrow:"QUALITY · RELIABILITY · AFFORDABILITY",heroTitle:"Quality Used Truck Spare Parts",heroSlogan:"Reliable Parts. Smarter Savings.",heroText:"Discover carefully selected used spare parts for trucks and trailers. Keep your vehicles running reliably while reducing maintenance costs.",explore:"Explore Used Parts ↓",catalogueKicker:'OUR CATALOGUE',catalogueTitle:'Available Used Parts',catalogueText:'Browse our used parts and send a request. Our team will confirm availability.',search:'Search by part name or SKU',loading:'Loading available parts…',none:'No used parts are currently available.',error:'Unable to load used parts. The public used-products catalogue may not be configured yet.',found:'parts listed',stock:'In stock',outstock:'Out of stock',exvat:'Price excluding VAT',view:'View Details',add:'Add to Cart',description:'Description',vat:'VAT',incvat:'Price including VAT',quantity:'Quantity',yourCart:'Your Used Parts Cart',empty:'Your cart is empty.',remove:'Remove',send:'Send Request on WhatsApp',requestNote:'This is a request only. Our team confirms availability and the final order on WhatsApp. Stock is not deducted automatically.',limit:'Quantity exceeds available stock.',added:'Added to cart.',total:'Estimated total (incl. VAT)',note:'Request only — please confirm availability and final order.',close:'Close'},
 
-rw:{home:'Ahabanza',used:'Ibikoresho byakoreshejwe',services:'Serivisi zacu',about:'Abo turi bo',contact:'Twandikire',testimonials:'Ubuhamya',eyebrow:'IBIKORESHO BYIZEWE · AFRIKA Y’IBURASIRAZUBA',heroTitle:'Ibikoresho byakoreshejwe bifite ubuziranenge',heroText:'Reba ibikoresho by’amakamyo byakoreshejwe, umubare uhari, ibisobanuro n’ibiciro, wohereze ubusabe ku bakozi bacu.',explore:'Reba ibikoresho ↓',catalogueKicker:'URUTONDE RW’IBICURUZWA',catalogueTitle:'Ibikoresho bihari',catalogueText:'Reba ibikoresho byakoreshejwe wohereze ubusabe. Abakozi bacu bazemeza ko bihari.',search:'Shakisha izina cyangwa SKU',loading:'Turimo kuzana ibikoresho…',none:'Nta bikoresho bihari ubu.',error:'Ntitwashoboye kuzana ibikoresho. Catalogue ishobora kuba itarategurwa.',found:'ibikoresho ku rutonde',stock:'Bihari',outstock:'Nta bihari',exvat:'Igiciro hatarimo VAT',view:'Reba ibisobanuro',add:'Shyira mu gaseke',description:'Ibisobanuro',vat:'VAT',incvat:'Igiciro kirimo VAT',quantity:'Umubare',yourCart:'Agaseke k’ibikoresho',empty:'Nta kintu kiri mu gaseke.',remove:'Kuraho',send:'Ohereza ubusabe kuri WhatsApp',requestNote:'Ubu ni ubusabe gusa. Abakozi bemeza ko bihari n’itumizwa kuri WhatsApp. Stock ntigabanuka ako kanya.',limit:'Umubare urenze ibihari.',added:'Byashyizwe mu gaseke.',total:'Igiteranyo kirimo VAT',note:'Ubusabe gusa — mwemeze stock n’itumizwa.',close:'Funga'},
+rw:{home:'Ahabanza',used:'Ibikoresho byakoreshejwe',services:'Serivisi zacu',about:'Abo turi bo',contact:'Twandikire',testimonials:'Ubuhamya',eyebrow:"UBUZIRANENGE · KWIZERWA · IBICIRO BIBONEYE",heroTitle:"Piyese z’amakamyo zakoreshejwe zikimeze neza",heroSlogan:"Piyese zizewe, zigufasha kugabanya ikiguzi.",heroText:"Menya piyese z’amakamyo na za trailer zakoreshejwe, zatoranyijwe neza. Komeza gukoresha ibinyabiziga byawe mu buryo bwizewe, unagabanye ikiguzi cyo kubibungabunga.",explore:"Reba piyese ↓",catalogueKicker:'URUTONDE RW’IBICURUZWA',catalogueTitle:'Ibikoresho bihari',catalogueText:'Reba ibikoresho byakoreshejwe wohereze ubusabe. Abakozi bacu bazemeza ko bihari.',search:'Shakisha izina cyangwa SKU',loading:'Turimo kuzana ibikoresho…',none:'Nta bikoresho bihari ubu.',error:'Ntitwashoboye kuzana ibikoresho. Catalogue ishobora kuba itarategurwa.',found:'ibikoresho ku rutonde',stock:'Bihari',outstock:'Nta bihari',exvat:'Igiciro hatarimo VAT',view:'Reba ibisobanuro',add:'Shyira mu gaseke',description:'Ibisobanuro',vat:'VAT',incvat:'Igiciro kirimo VAT',quantity:'Umubare',yourCart:'Agaseke k’ibikoresho',empty:'Nta kintu kiri mu gaseke.',remove:'Kuraho',send:'Ohereza ubusabe kuri WhatsApp',requestNote:'Ubu ni ubusabe gusa. Abakozi bemeza ko bihari n’itumizwa kuri WhatsApp. Stock ntigabanuka ako kanya.',limit:'Umubare urenze ibihari.',added:'Byashyizwe mu gaseke.',total:'Igiteranyo kirimo VAT',note:'Ubusabe gusa — mwemeze stock n’itumizwa.',close:'Funga'},
 
-fr:{home:'Accueil',used:'Pièces d’occasion',services:'Services',about:'À propos',contact:'Contact',testimonials:'Témoignages',eyebrow:'PIÈCES FIABLES · AFRIQUE DE L’EST',heroTitle:'Pièces détachées d’occasion de qualité',heroText:'Découvrez les pièces disponibles, les stocks, les détails et envoyez votre demande à notre équipe.',explore:'Voir les pièces ↓',catalogueKicker:'NOTRE CATALOGUE',catalogueTitle:'Pièces disponibles',catalogueText:'Consultez nos pièces et demandez confirmation de disponibilité.',search:'Rechercher par nom ou SKU',loading:'Chargement des pièces…',none:'Aucune pièce disponible.',error:'Impossible de charger le catalogue.',found:'pièces au catalogue',stock:'En stock',outstock:'Rupture de stock',exvat:'Prix hors TVA',view:'Voir détails',add:'Ajouter au panier',description:'Description',vat:'TVA',incvat:'Prix TTC',quantity:'Quantité',yourCart:'Votre panier',empty:'Votre panier est vide.',remove:'Retirer',send:'Envoyer sur WhatsApp',requestNote:'Demande uniquement. Notre équipe confirme la disponibilité et la commande. Aucun stock n’est déduit automatiquement.',limit:'Quantité supérieure au stock.',added:'Ajouté au panier.',total:'Total estimé TTC',note:'Demande uniquement — confirmer la disponibilité.',close:'Fermer'},
+fr:{home:'Accueil',used:'Pièces d’occasion',services:'Services',about:'À propos',contact:'Contact',testimonials:'Témoignages',eyebrow:"QUALITÉ · FIABILITÉ · PRIX ABORDABLES",heroTitle:"Pièces détachées d’occasion de qualité pour camions",heroSlogan:"Des pièces fiables. Des économies intelligentes.",heroText:"Découvrez nos pièces d’occasion soigneusement sélectionnées pour camions et remorques. Maintenez vos véhicules en bon état de fonctionnement tout en réduisant vos coûts d’entretien.",explore:"Voir les pièces ↓",catalogueKicker:'NOTRE CATALOGUE',catalogueTitle:'Pièces disponibles',catalogueText:'Consultez nos pièces et demandez confirmation de disponibilité.',search:'Rechercher par nom ou SKU',loading:'Chargement des pièces…',none:'Aucune pièce disponible.',error:'Impossible de charger le catalogue.',found:'pièces au catalogue',stock:'En stock',outstock:'Rupture de stock',exvat:'Prix hors TVA',view:'Voir détails',add:'Ajouter au panier',description:'Description',vat:'TVA',incvat:'Prix TTC',quantity:'Quantité',yourCart:'Votre panier',empty:'Votre panier est vide.',remove:'Retirer',send:'Envoyer sur WhatsApp',requestNote:'Demande uniquement. Notre équipe confirme la disponibilité et la commande. Aucun stock n’est déduit automatiquement.',limit:'Quantité supérieure au stock.',added:'Ajouté au panier.',total:'Total estimé TTC',note:'Demande uniquement — confirmer la disponibilité.',close:'Fermer'},
 
-sw:{home:'Nyumbani',used:'Vipuri vilivyotumika',services:'Huduma zetu',about:'Kutuhusu',contact:'Wasiliana nasi',testimonials:'Ushuhuda',eyebrow:'VIPURI VYA KUAMINIKA · AFRIKA MASHARIKI',heroTitle:'Vipuri bora vya malori vilivyotumika',heroText:'Angalia vipuri vilivyopo, idadi, maelezo na bei kisha tuma ombi kwa timu yetu.',explore:'Angalia vipuri ↓',catalogueKicker:'ORODHA YA BIDHAA',catalogueTitle:'Vipuri vilivyopo',catalogueText:'Tazama vipuri na utume ombi. Timu itathibitisha upatikanaji.',search:'Tafuta jina au SKU',loading:'Inapakia vipuri…',none:'Hakuna vipuri vilivyopo sasa.',error:'Imeshindikana kupakia orodha.',found:'vipuri kwenye orodha',stock:'Stoo',outstock:'Hakuna stoo',exvat:'Bei bila VAT',view:'Maelezo zaidi',add:'Weka kwenye kikapu',description:'Maelezo',vat:'VAT',incvat:'Bei pamoja na VAT',quantity:'Idadi',yourCart:'Kikapu chako',empty:'Kikapu ni tupu.',remove:'Ondoa',send:'Tuma ombi WhatsApp',requestNote:'Hili ni ombi tu. Timu itathibitisha upatikanaji na oda. Stoo haipunguzwi moja kwa moja.',limit:'Idadi inazidi stoo.',added:'Imeongezwa kikapuni.',total:'Jumla pamoja na VAT',note:'Ombi tu — thibitisha upatikanaji.',close:'Funga'},
+sw:{home:'Nyumbani',used:'Vipuri vilivyotumika',services:'Huduma zetu',about:'Kutuhusu',contact:'Wasiliana nasi',testimonials:'Ushuhuda',eyebrow:"UBORA · UAMINIFU · BEI NAFUU",heroTitle:"Vipuri bora vya malori vilivyotumika",heroSlogan:"Vipuri vya kuaminika. Akiba zaidi.",heroText:"Gundua vipuri vilivyotumika vilivyochaguliwa kwa uangalifu kwa ajili ya malori na trela. Endelea kutumia magari yako kwa uhakika huku ukipunguza gharama za matengenezo.",explore:"Angalia vipuri ↓",catalogueKicker:'ORODHA YA BIDHAA',catalogueTitle:'Vipuri vilivyopo',catalogueText:'Tazama vipuri na utume ombi. Timu itathibitisha upatikanaji.',search:'Tafuta jina au SKU',loading:'Inapakia vipuri…',none:'Hakuna vipuri vilivyopo sasa.',error:'Imeshindikana kupakia orodha.',found:'vipuri kwenye orodha',stock:'Stoo',outstock:'Hakuna stoo',exvat:'Bei bila VAT',view:'Maelezo zaidi',add:'Weka kwenye kikapu',description:'Maelezo',vat:'VAT',incvat:'Bei pamoja na VAT',quantity:'Idadi',yourCart:'Kikapu chako',empty:'Kikapu ni tupu.',remove:'Ondoa',send:'Tuma ombi WhatsApp',requestNote:'Hili ni ombi tu. Timu itathibitisha upatikanaji na oda. Stoo haipunguzwi moja kwa moja.',limit:'Idadi inazidi stoo.',added:'Imeongezwa kikapuni.',total:'Jumla pamoja na VAT',note:'Ombi tu — thibitisha upatikanaji.',close:'Funga'},
 
-zh:{home:'首页',used:'优质二手配件',services:'我们的服务',about:'关于我们',contact:'联系我们',testimonials:'客户评价',eyebrow:'可靠配件 · 东非',heroTitle:'优质二手卡车配件',heroText:'查看现有库存、产品详情和价格，并通过 WhatsApp 向我们咨询。',explore:'浏览二手配件 ↓',catalogueKicker:'产品目录',catalogueTitle:'现货二手配件',catalogueText:'浏览二手配件并发送询价，我们的团队将确认供货情况。',search:'按名称或 SKU 搜索',loading:'正在加载配件…',none:'目前没有可用配件。',error:'无法加载二手配件目录。',found:'件产品',stock:'库存',outstock:'缺货',exvat:'未含增值税价格',view:'查看详情',add:'加入购物车',description:'描述',vat:'增值税',incvat:'含税价格',quantity:'数量',yourCart:'二手配件购物车',empty:'购物车为空。',remove:'移除',send:'通过 WhatsApp 发送询价',requestNote:'这只是询价。工作人员将确认库存及订单，库存不会自动扣减。',limit:'数量超过库存。',added:'已加入购物车。',total:'含税预计总额',note:'仅为询价，请确认库存及最终订单。',close:'关闭'}};
+zh:{home:'首页',used:'优质二手配件',services:'我们的服务',about:'关于我们',contact:'联系我们',testimonials:'客户评价',eyebrow:"优质 · 可靠 · 实惠",heroTitle:"优质二手卡车配件",heroSlogan:"可靠配件，明智节省。",heroText:"探索我们精心挑选的卡车和挂车二手配件。在降低维护成本的同时，让您的车辆保持可靠运行。",explore:"浏览二手配件 ↓",catalogueKicker:'产品目录',catalogueTitle:'现货二手配件',catalogueText:'浏览二手配件并发送询价，我们的团队将确认供货情况。',search:'按名称或 SKU 搜索',loading:'正在加载配件…',none:'目前没有可用配件。',error:'无法加载二手配件目录。',found:'件产品',stock:'库存',outstock:'缺货',exvat:'未含增值税价格',view:'查看详情',add:'加入购物车',description:'描述',vat:'增值税',incvat:'含税价格',quantity:'数量',yourCart:'二手配件购物车',empty:'购物车为空。',remove:'移除',send:'通过 WhatsApp 发送询价',requestNote:'这只是询价。工作人员将确认库存及订单，库存不会自动扣减。',limit:'数量超过库存。',added:'已加入购物车。',total:'含税预计总额',note:'仅为询价，请确认库存及最终订单。',close:'关闭'}};
 
 const $=s=>document.querySelector(s);let lang='en',products=[],cart=[],selected=null;try{lang=T[localStorage.getItem(LANG_KEY)]?localStorage.getItem(LANG_KEY):'en';cart=JSON.parse(localStorage.getItem(CART_KEY)||'[]');if(!Array.isArray(cart))cart=[]}catch{cart=[]}const t=k=>T[lang][k]||T.en[k]||k;const money=n=>new Intl.NumberFormat('en-RW',{maximumFractionDigits:0}).format(n)+' RWF';const vat=p=>{const r=Number(p.vat_rate);return Number.isFinite(r)&&r>=0?r:18};const inc=p=>Math.max(0,Number(p.unit_price_incl_vat)||0);const exc=p=>inc(p)/(1+vat(p)/100);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const safeUrl=u=>{const s=String(u||'');return /^https?:\/\/[^\s"'<>]+$/i.test(s)?s:'images/logo.webp'};const imagesOf=p=>{const arr=Array.isArray(p.image_urls)?p.image_urls:typeof p.image_urls==='string'?(()=>{try{const a=JSON.parse(p.image_urls);return Array.isArray(a)?a:[]}catch{return []}})():[];return [...new Set([...arr,p.image_url].filter(Boolean))].map(safeUrl)};const save=()=>{try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch{}};
 
