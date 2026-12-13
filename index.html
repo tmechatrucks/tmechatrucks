@@ -1440,6 +1440,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <link rel="stylesheet" href="css/shared-header.css?v=20261213-01">
 <link rel="stylesheet" href="css/shared-footer.css?v=20261213-03">
 <link rel="stylesheet" href="css/shared-floating.css?v=20261211-01">
+<style id="home-photo-button-alignment">
+
+/* Equal service photographs */
+#services .service-photo {
+    height: clamp(170px, 17vw, 215px) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+#services .service-photo img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* Mobile hero buttons */
+@media (max-width: 560px) {
+
+    .button-row:has([data-i18n="heroServices"]) {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    .button-row:has([data-i18n="heroServices"]) > div {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .button-row [data-i18n="heroServices"],
+    .button-row [data-i18n="heroNewParts"] {
+        margin: 0 !important;
+        text-align: center !important;
+        justify-content: center !important;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
