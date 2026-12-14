@@ -1381,110 +1381,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <link rel="stylesheet" href="css/shared-footer.css?v=20261213-04">
 <link rel="stylesheet" href="css/shared-floating.css?v=20261211-01">
 <link rel="stylesheet" href="css/shared-hero.css?v=20261213-02">
-<style id="business-hours-style">
 
-.business-hours .hours-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #ff9800;
-    text-transform: uppercase;
-    font-size: 20px;
-}
-
-.hours-title svg,
-.emergency-call svg {
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-}
-
-.hours-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 14px 0 20px;
-    color: #10243b;
-    font-size: 15px;
-    border-top: 1px solid #e0e8f0;
-}
-
-.hours-row strong:last-child {
-    white-space: nowrap;
-}
-
-.emergency-panel {
-    background: #10243b;
-    color: white;
-    border-radius: 14px;
-    padding: 24px 18px;
-    text-align: center;
-}
-
-.emergency-panel h4 {
-    color: #fff;
-    font-size: 18px;
-    line-height: 1.5;
-    text-transform: uppercase;
-    margin: 0 0 12px;
-}
-
-.emergency-availability {
-    color: #ff9800;
-    font-size: clamp(25px, 4vw, 34px);
-    font-weight: 900;
-    text-transform: uppercase;
-    line-height: 1.2;
-    margin: 12px 0;
-}
-
-.emergency-panel p {
-    color: #e1eaf3 !important;
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 12px 0 20px;
-}
-
-.emergency-call {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: #ff9800;
-    color: #10243b !important;
-    border-radius: 10px;
-    padding: 14px 10px;
-    font-size: 16px;
-    font-weight: 800;
-    text-decoration: none;
-}
-
-.emergency-call:hover {
-    background: #ffb340;
-}
-
-@media (max-width: 560px) {
-    .emergency-panel {
-        padding: 20px 14px;
-    }
-
-    .emergency-panel h4 {
-        font-size: 16px;
-    }
-
-    .hours-row {
-        font-size: 14px;
-    }
-}
-
-</style>
 
 
 <style id="contact-hero-photo">
@@ -1593,6 +1490,322 @@ section.contact-banner.tm-shared-hero > .container {
 }
 
 </style>
+<style id="contact-pro-style">
+
+#contact.contact-pro {
+    padding: 48px 0 55px;
+}
+
+.contact-pro > .container {
+    width: min(1320px,94%) !important;
+    max-width: 1320px !important;
+    margin: auto;
+}
+
+.contact-pro h2,
+.contact-pro h3 {
+    color: #10243b;
+    text-transform: uppercase;
+}
+
+.pro-intro {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.pro-intro h2 {
+    font-size: clamp(25px,3vw,36px);
+    margin-bottom: 15px;
+}
+
+.pro-intro p,
+.pro-partnership p,
+.pro-social > p {
+    color: #526579;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.pro-support-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.pro-support-grid article {
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-top: 3px solid #ff9800;
+    border-radius: 12px;
+    padding: 24px 18px;
+    text-align: center;
+}
+
+.pro-support-grid svg {
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: #e58a00;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pro-support-grid h3 {
+    font-size: 15px;
+    margin: 15px 0 10px;
+}
+
+.pro-support-grid p {
+    font-size: 13px;
+    color: #526579;
+    line-height: 1.6;
+}
+
+#contact.contact-pro .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.contact-pro .contact-info,
+.contact-pro .contact-form {
+    box-sizing: border-box;
+    padding: clamp(22px,3vw,36px);
+    border: 1px solid #dce5ee;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px #10243b08;
+}
+
+.contact-pro .contact-item {
+    padding: 17px 0;
+}
+
+.contact-pro .contact-item a,
+.contact-pro .contact-item span {
+    font-size: 14px;
+}
+
+.contact-pro .contact-item strong {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.pro-hours {
+    border-top: 1px solid #dce5ee;
+    margin-top: 15px;
+    padding-top: 22px;
+}
+
+.pro-hours h3 {
+    color: #e58a00 !important;
+    font-size: 18px !important;
+    margin: 0 0 16px !important;
+}
+
+.pro-hours-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    color: #10243b;
+    font-size: 14px;
+}
+
+.contact-pro .form-intro {
+    line-height: 1.7;
+    font-size: 14px;
+    margin: 0 0 24px;
+}
+
+.contact-pro .form-group {
+    margin-bottom: 18px;
+}
+
+.contact-pro .form-group input,
+.contact-pro .form-group select,
+.contact-pro .form-group textarea {
+    box-sizing: border-box;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.contact-pro textarea {
+    min-height: 130px;
+}
+
+.contact-pro .contact-form .btn {
+    min-height: 48px;
+    border-radius: 9px;
+}
+
+.pro-emergency {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+    background: #10243b;
+    color: #fff;
+    border-left: 5px solid #ff9800;
+    border-radius: 14px;
+    padding: 30px;
+    margin: 28px 0;
+}
+
+.pro-emergency-status span {
+    display: block;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 15px;
+}
+
+.pro-emergency-status strong {
+    display: block;
+    color: #ff9800;
+    font-size: clamp(26px,3vw,40px);
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.pro-emergency p {
+    color: #e1eaf3;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.pro-partnership {
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.pro-partnership h2,
+.pro-social h2 {
+    font-size: clamp(22px,2.5vw,28px);
+    margin: 0 0 15px;
+}
+
+.pro-social {
+    text-align: center;
+}
+
+.pro-social-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.pro-social-grid a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-radius: 12px;
+    text-align: left;
+    text-decoration: none;
+    transition: transform .2s,border-color .2s;
+}
+
+.pro-social-grid a:hover {
+    border-color: #ff9800;
+    transform: translateY(-3px);
+}
+
+.pro-social-grid img {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.pro-social-grid a div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pro-social-grid strong {
+    color: #10243b;
+    display: block;
+    font-size: 15px;
+}
+
+.pro-social-grid small,
+.pro-social-grid p {
+    display: block;
+    font-size: 12px;
+    color: #526579;
+    margin: 5px 0;
+}
+
+.pro-social-grid a > span {
+    color: #e58a00;
+}
+
+@media(max-width:1024px) {
+    .pro-support-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .pro-social-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:850px) {
+    #contact.contact-pro .contact-grid,
+    .pro-emergency {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .pro-emergency {
+        text-align: center;
+    }
+}
+
+@media(max-width:560px) {
+    #contact.contact-pro {
+        padding: 28px 0;
+    }
+
+    .pro-support-grid {
+        gap: 10px;
+    }
+
+    .pro-support-grid article {
+        padding: 18px 10px;
+    }
+
+    .pro-support-grid h3 {
+        font-size: 12px;
+    }
+
+    .pro-support-grid p {
+        font-size: 12px;
+    }
+
+    .pro-partnership,
+    .pro-emergency {
+        padding: 22px;
+    }
+
+    .pro-partnership h2,
+    .contact-pro .contact-form h3,
+    .contact-pro .contact-info > h3 {
+        text-align: center;
+    }
+}
+
+</style>
 </head>
 
 <body><header class="tm-header tm-shared">
@@ -1622,55 +1835,58 @@ section.contact-banner.tm-shared-hero > .container {
 </button>
 </div>
 </div>
-</header><main><section class="contact-banner tm-shared-hero"><div class="container"><span class="section-kicker" data-i18n="contactKicker">Get in touch</span><h1 data-i18n="contactTitle">We are here to help you.</h1><p data-i18n="contactDescription">Contact our team for trucks, spare parts, technical services and business partnerships.</p><div class="contact-hero-emergency"><span>24/7</span> &middot; <span data-i18n="emergencyTitle">Emergency &amp; Roadside Assistance</span></div></div></section><section id="contact" class="section"><div class="container"><div class="contact-grid"><div class="contact-side"><div class="contact-info">
+</header><main><section class="contact-banner tm-shared-hero"><div class="container"><span class="section-kicker" data-i18n="contactKicker">Get in touch</span><h1 data-i18n="contactTitle">We are here to help you.</h1><p data-i18n="contactDescription">Contact our team for trucks, spare parts, technical services and business partnerships.</p></div></section><section id="contact" class="section contact-pro">
+<div class="container">
+
+    <div class="pro-intro">
+        <h2 data-i18n="supportTitle">How can we assist you?</h2>
+        <p data-i18n="supportText">Reliable transportation is essential to your business.</p>
+    </div>
+
+    <div class="pro-support-grid">
+
+        <article>
+            <svg viewBox="0 0 24 24"><path d="M2 4h13v13H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            <h3 data-i18n="supportTruck">Truck Sales &amp; Sourcing</h3>
+            <p data-i18n="supportTruckText">Find suitable trucks and trailers for your operations.</p>
+        </article>
+
+        <article>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+            <h3 data-i18n="supportParts">Spare Parts</h3>
+            <p data-i18n="supportPartsText">New and quality used truck spare parts.</p>
+        </article>
+
+        <article>
+            <svg viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-7 6L2 17l5 5 5-6a5 5 0 0 0 6-7l-4 4-3-3z"/></svg>
+            <h3 data-i18n="supportTechnical">Technical Services</h3>
+            <p data-i18n="supportTechnicalText">Repairs, diagnostics and maintenance support.</p>
+        </article>
+
+        <article>
+            <svg viewBox="0 0 24 24"><path d="M2 7l5-3 5 3 5-3 5 3-4 11-6 3-6-3zM7 4l3 7 4-2 4 5"/></svg>
+            <h3 data-i18n="partnerTitle">Business &amp; Partnerships</h3>
+            <p data-i18n="supportPartnerText">Explore opportunities to work with our company.</p>
+        </article>
+
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-info">
             <h3 data-i18n="contactDetails">Contact Details</h3>
             <div class="contact-item"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 2-2 2-3 2C9 20 4 15 3 6c0-2 0-3 2-3Z"/></svg></div><div><strong data-i18n="phoneLabel">Phone / WhatsApp</strong><a href="tel:+250799908714">+250 799 908 714</a></div></div>
             <div class="contact-item"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></div><div><strong data-i18n="emailLabel">Email</strong><a href="mailto:tmechatrucks@gmail.com">tmechatrucks@gmail.com</a></div></div>
             <div class="contact-item"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><strong data-i18n="addressLabel">Location</strong><span>Rusororo, Gasabo District, Kigali, Rwanda</span></div></div>
             <h3 data-i18n="visitTitle">Visit our workshop</h3><p data-i18n="visitText">Use Google Maps for directions to our premises in Rusororo. Contact us before travelling to confirm availability.</p><a class="map-link" href="https://share.google/nYQdTx6pXrrND3oRh" target="_blank" rel="noopener" data-i18n="mapLink">View Our Location on Google Maps</a>
             
-          </div>
-
-          <section class="contact-info business-hours" id="business-hours">
-
-    <h3 class="hours-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 6v6l4 2"/>
-        </svg>
-        <span data-i18n="businessHours">Business Hours</span>
-    </h3>
-
-    <div class="hours-row">
-        <strong data-i18n="workingDays">Monday – Sunday</strong>
-        <strong>07:00 – 18:00</strong>
+          <div class="pro-hours">
+    <h3 data-i18n="businessHours">Business Hours</h3>
+    <div class="pro-hours-row">
+        <span data-i18n="workingDays">Monday - Sunday</span>
+        <strong>07:00 - 18:00</strong>
     </div>
-
-    <div class="emergency-panel">
-
-        <h4 data-i18n="emergencyTitle">
-            Emergency &amp; Roadside Assistance
-        </h4>
-
-        <div class="emergency-availability"
-             data-i18n="emergencyAvailability">
-            Available 24/7
-        </div>
-
-        <p data-i18n="emergencyText">
-            Day or night, we are ready to assist you.
-        </p>
-
-        <a class="emergency-call" href="tel:+250799908714">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 2-2 2-3 2C9 20 4 15 3 6c0-2 0-3 2-3Z"/>
-            </svg>
-            +250 799 908 714
-        </a>
-
-    </div>
-</section>
-<article class="partner-panel"><h3 data-i18n="partnerTitle">Business & partnerships</h3><p data-i18n="partnerText">Suppliers, fleet operators and prospective partners are welcome to introduce their company and proposals by email or through the enquiry form.</p></article></div><form class="contact-form" id="contactForm">
+</div></div>
+        <form class="contact-form" id="contactForm">
             <h3 data-i18n="formTitle">Send an Enquiry</h3>
             <p class="form-intro" data-i18n="formDescription">Complete the form and continue to WhatsApp to send your enquiry.</p>
 
@@ -1713,9 +1929,63 @@ section.contact-banner.tm-shared-hero > .container {
 
             <button type="submit" class="btn btn-primary" data-i18n="sendWhatsApp">Continue to WhatsApp →</button>
           </form>
+    </div>
+
+    <section class="pro-emergency">
+        <div class="pro-emergency-status">
+            <span data-i18n="emergencyTitle">Emergency &amp; Roadside Assistance</span>
+            <strong data-i18n="emergencyAvailability">Available 24/7</strong>
         </div>
-      </div>
-    </section><section class="social-section container"><h2 data-i18n="socialTitle">Connect with us</h2><p data-i18n="socialText">Follow our official channels for company updates and technical content.</p><div class="social-grid"><a class="social-card" href="https://www.youtube.com/@T-Mechatrucks" target="_blank" rel="noopener noreferrer"><span class="social-icon yt"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4Z" fill="white"/></svg></span><div><strong>YouTube</strong><small>T-MechaTrucks Official</small><p data-i18n="ytText">Truck tips and technical videos</p></div><span aria-hidden="true">↗</span></a><a class="social-card" href="https://whatsapp.com/channel/0029Vb92iUr77qVPsQqHXg3b" target="_blank" rel="noopener noreferrer"><span class="social-icon wa"><svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-13 8l-5 2 1-5a9 9 0 1 1 17-5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7c-3 4 5 11 8 8l1-2-4-2-1 2-3-3 1-1-2-2Z" fill="currentColor"/></svg></span><div><strong>WhatsApp Channel</strong><small>T-MechaTrucks</small><p data-i18n="waText">Company news and product updates</p></div><span aria-hidden="true">↗</span></a></div></section></main><footer class="tm-unified-footer">
+        <p data-i18n="emergencyText">Provide your location, vehicle details and a description of the problem.</p>
+    </section>
+
+    <article class="pro-partnership">
+        <h2 data-i18n="partnerTitle">Business &amp; Partnerships</h2>
+        <p data-i18n="partnerText"></p>
+        <p data-i18n="partnerValues"></p>
+    </article>
+
+    <section class="pro-social">
+        <h2 data-i18n="socialTitle">Connect with us</h2>
+        <p data-i18n="socialText"></p>
+
+        <div class="pro-social-grid">
+
+            <a href="https://www.youtube.com/@T-Mechatrucks" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/youtube/FF0000" alt="" loading="lazy">
+                <div>
+                    <strong>YouTube</strong>
+                    <small>@T-Mechatrucks</small>
+                    <p data-i18n="ytText">Truck tips and technical videos</p>
+                </div>
+                <span aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a href="https://whatsapp.com/channel/0029Vb92iUr77qVPsQqHXg3b" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" loading="lazy">
+                <div>
+                    <strong>WhatsApp Channel</strong>
+                    <small>T-MechaTrucks</small>
+                    <p data-i18n="waText">Company news and product updates</p>
+                </div>
+                <span aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@tmechatrucks" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/tiktok/111111" alt="" loading="lazy">
+                <div>
+                    <strong>TikTok</strong>
+                    <small>@tmechatrucks</small>
+                    <p data-i18n="ttText">Workshop activities and truck videos</p>
+                </div>
+                <span aria-hidden="true">&#8599;</span>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+</section></main><footer class="tm-unified-footer">
     <div class="tm-uf-container">
         <div class="tm-uf-grid">
 
@@ -2611,6 +2881,11 @@ section.contact-banner.tm-shared-hero > .container {
 };
 
 const contactCopy = {"en": {"contactTitle": "Contact T-MechaTrucks & Parts Ltd", "contactDescription": "Whether you need truck parts, a commercial vehicle, technical assistance or a business partnership, this page helps you reach our team and explain your needs.", "visitTitle": "Visit our workshop", "visitText": "Use Google Maps for directions to our premises in Rusororo. Contact us before travelling to confirm availability.", "partnerTitle": "Business & partnerships", "partnerText": "Suppliers, fleet operators and prospective partners are welcome to introduce their company and proposals by email or through the enquiry form.", "socialTitle": "Connect with us", "socialText": "Follow our official channels for company updates and technical content.", "ytText": "Truck tips and technical videos", "waText": "Company news and product updates", "partnerOption": "Business partnership / supplier", "generalOption": "General enquiry", "formDescription": "Complete the form to prepare your enquiry. WhatsApp will open with your message; review it and press Send."}, "rw": {"contactTitle": "Vugana na T-MechaTrucks & Parts Ltd", "contactDescription": "Waba ukeneye ibice by’amakamyo, ikamyo, ubufasha bwa tekiniki cyangwa ubufatanye mu bucuruzi, uru rupapuro rugufasha kutugeraho no kutubwira icyo ukeneye.", "visitTitle": "Sura aho dukorera", "visitText": "Koresha Google Maps umenye inzira igana aho dukorera i Rusororo. Tubaze mbere yo kuza.", "partnerTitle": "Ubucuruzi n’ubufatanye", "partnerText": "Abatanga ibicuruzwa, abacunga amakamyo n’abifuza ubufatanye bashobora kutugezaho amakuru y’ibigo byabo n’ibitekerezo kuri email cyangwa muri form.", "socialTitle": "Dukurikire", "socialText": "Dukurikire ku mbuga zacu zemewe ubone amakuru y’ikigo n’inyigisho za tekiniki.", "ytText": "Inama n’amashusho ya tekiniki", "waText": "Amakuru y’ikigo n’ibicuruzwa", "partnerOption": "Ubufatanye / utanga ibicuruzwa", "generalOption": "Andi makuru", "formDescription": "Uzuza form. WhatsApp irafunguka irimo ubutumwa bwawe; bugenzure maze ubohereze."}, "fr": {"contactTitle": "Contactez T-MechaTrucks & Parts Ltd", "contactDescription": "Que vous recherchiez des pièces, un camion, une assistance technique ou un partenariat commercial, cette page vous permet de joindre notre équipe et de préciser vos besoins.", "visitTitle": "Visitez notre atelier", "visitText": "Utilisez Google Maps pour rejoindre notre site à Rusororo. Contactez-nous avant votre déplacement.", "partnerTitle": "Affaires et partenariats", "partnerText": "Les fournisseurs, gestionnaires de flottes et partenaires potentiels peuvent présenter leur entreprise et leurs propositions par e-mail ou via le formulaire.", "socialTitle": "Suivez-nous", "socialText": "Suivez nos canaux officiels pour nos actualités et contenus techniques.", "ytText": "Conseils et vidéos techniques", "waText": "Actualités et produits", "partnerOption": "Partenariat / fournisseur", "generalOption": "Demande générale", "formDescription": "Remplissez le formulaire. WhatsApp ouvrira votre message ; vérifiez-le puis envoyez-le."}, "sw": {"contactTitle": "Wasiliana na T-MechaTrucks & Parts Ltd", "contactDescription": "Iwe unahitaji vipuri, lori, msaada wa kiufundi au ushirikiano wa biashara, ukurasa huu unakusaidia kuwasiliana nasi na kueleza mahitaji yako.", "visitTitle": "Tembelea karakana yetu", "visitText": "Tumia Google Maps kupata njia ya kufika Rusororo. Wasiliana nasi kabla ya safari.", "partnerTitle": "Biashara na ushirikiano", "partnerText": "Wasambazaji, wasimamizi wa magari na washirika wanaweza kutambulisha kampuni zao na mapendekezo kwa barua pepe au fomu.", "socialTitle": "Tufuatilie", "socialText": "Fuatilia chaneli zetu rasmi kwa taarifa za kampuni na maudhui ya kiufundi.", "ytText": "Vidokezo na video za kiufundi", "waText": "Habari za kampuni na bidhaa", "partnerOption": "Ushirikiano / msambazaji", "generalOption": "Swali la jumla", "formDescription": "Jaza fomu. WhatsApp itafungua ujumbe wako; uhakiki kisha utume."}, "zh": {"contactTitle": "联系 T-MechaTrucks & Parts Ltd", "contactDescription": "无论您需要卡车配件、商用车辆、技术支持还是商业合作，本页面都能帮助您联系我们并说明您的需求。", "visitTitle": "参观我们的维修车间", "visitText": "使用 Google 地图导航至 Rusororo 的营业地点。出发前请联系我们确认。", "partnerTitle": "商业与合作", "partnerText": "欢迎供应商、车队运营商及潜在合作伙伴通过电子邮件或咨询表单介绍公司及合作方案。", "socialTitle": "关注我们", "socialText": "关注我们的官方频道，获取公司动态和技术内容。", "ytText": "卡车技巧与技术视频", "waText": "公司及产品动态", "partnerOption": "商业合作 / 供应商", "generalOption": "一般咨询", "formDescription": "填写表单后，WhatsApp 将打开预填消息；请核对并发送。"}}; Object.keys(contactCopy).forEach(lang=>Object.assign(translations[lang],contactCopy[lang]));
+
+const contactProCopy = {"en":{"contactTitle":"We are here to help you.","contactDescription":"Contact our team for trucks, spare parts, technical services and business partnerships.","supportTitle":"How can we assist you?","supportText":"At T-MechaTrucks \u0026 Parts Ltd, we understand the importance of reliable transportation. Our team takes time to understand your needs and help you identify suitable solutions for your vehicles and business.","supportTruck":"Truck Sales \u0026 Sourcing","supportTruckText":"Find suitable trucks and trailers for your transport operations.","supportParts":"Spare Parts","supportPartsText":"Discover new and quality used truck spare parts.","supportTechnical":"Technical Services","supportTechnicalText":"Professional repairs, maintenance and vehicle diagnostics.","supportPartnerText":"Explore opportunities to work with our company.","formTitle":"Tell us what you need","formDescription":"Provide clear information about your request. For spare parts or repairs, include the truck brand, model, VIN or part number where available. WhatsApp will open with your prepared message. Review it and press Send.","emergencyText":"Truck breakdowns can interrupt your operations. Our emergency assistance is available 24 hours a day, seven days a week. When requesting assistance, provide your location, vehicle details and a brief description of the problem.","partnerText":"We welcome opportunities to collaborate with truck manufacturers, spare parts suppliers, distributors, fleet operators and other businesses in the commercial transport sector.","partnerValues":"Our approach is based on professionalism, transparency, quality and long-term mutual benefit. Introduce your company and proposals through our email or enquiry form.","socialText":"Follow our official channels for truck updates, spare parts information, technical tips, company announcements and workshop activities.","ttText":"Workshop activities and truck videos"},"rw":{"contactTitle":"Turi hano kugira ngo tugufashe.","contactDescription":"Twandikire cyangwa uduhamagare ku bijyanye n\u0027amakamyo, spare parts, serivisi za tekiniki n\u0027ubufatanye mu bucuruzi.","supportTitle":"Twagufasha iki?","supportText":"Muri T-MechaTrucks \u0026 Parts Ltd, tuzi akamaro k\u0027ubwikorezi bwizewe. Dufata umwanya wo kumva ibyo ukeneye no kugufasha kubona ibisubizo bibereye ibinyabiziga byawe n\u0027ibikorwa byawe by\u0027ubucuruzi.","supportTruck":"Kugura no kugurisha amakamyo","supportTruckText":"Tugufasha kubona amakamyo na za trailer bijyanye n\u0027ibikorwa byawe.","supportParts":"Spare Parts","supportPartsText":"Menya spare parts nshya n\u0027izakoreshejwe zikimeze neza.","supportTechnical":"Serivisi za tekiniki","supportTechnicalText":"Gusana, kubungabunga no gusuzuma amakamyo mu buryo bw\u0027umwuga.","supportPartnerText":"Menya amahirwe yo gukorana n\u0027ikigo cyacu.","formTitle":"Tubwire icyo ukeneye","formDescription":"Duhe amakuru asobanutse ku byo ukeneye. Ku bijyanye na spare parts cyangwa gusana, shyiramo ubwoko bw\u0027ikamyo, model, VIN cyangwa part number niba ubifite. WhatsApp izafunguka irimo ubutumwa bwawe. Bugenzure maze ubohereze.","emergencyText":"Ikamyo ipfiriye mu muhanda ishobora guhagarika ibikorwa byawe. Ubufasha bwacu bwihutirwa buboneka amasaha 24 kuri 24, iminsi 7 kuri 7. Mu gihe usaba ubufasha, tubwire aho uri, amakuru y\u0027ikamyo n\u0027ikibazo yagize.","partnerText":"Twakira amahirwe yo gukorana n\u0027inganda zikora amakamyo, abatanga spare parts, abacuruzi, abacunga amakamyo n\u0027ibindi bigo bikora mu rwego rw\u0027ubwikorezi.","partnerValues":"Ubufatanye bwacu bushingiye ku bunyamwuga, gukorera mu mucyo, ubuziranenge n\u0027inyungu z\u0027impande zombi mu gihe kirekire. Tugezeho amakuru y\u0027ikigo cyawe n\u0027ibitekerezo byawe ukoresheje email cyangwa ifishi iri kuri uru rubuga.","socialText":"Dukurikire ku mbuga zacu zemewe ubone amakuru y\u0027amakamyo, spare parts, inama za tekiniki, amatangazo y\u0027ikigo n\u0027ibikorwa byo muri garaje.","ttText":"Ibikorwa byo muri garaje n\u0027amashusho y\u0027amakamyo"},"fr":{"contactTitle":"Nous sommes la pour vous aider.","contactDescription":"Contactez notre équipe pour vos besoins en camions, pièces détachées, services techniques et partenariats commerciaux.","supportTitle":"Comment pouvons-nous vous aider ?","supportText":"Chez T-MechaTrucks \u0026 Parts Ltd, nous comprenons l\u0027importance d\u0027un transport fiable. Notre équipe prend le temps de comprendre vos besoins et de vous proposer des solutions adaptées.","supportTruck":"Vente et recherche de camions","supportTruckText":"Trouvez des camions et remorques adaptés à vos activités.","supportParts":"Pièces détachées","supportPartsText":"Découvrez nos pièces neuves et d\u0027occasion de qualité.","supportTechnical":"Services techniques","supportTechnicalText":"Réparation, entretien et diagnostic professionnels.","supportPartnerText":"Découvrez les possibilités de collaboration.","formTitle":"Parlez-nous de vos besoins","formDescription":"Décrivez précisément votre demande. Pour les pièces ou réparations, indiquez la marque, le modèle, le VIN ou la référence si disponible. Vérifiez ensuite votre message sur WhatsApp avant de l\u0027envoyer.","emergencyText":"Une panne peut interrompre vos activités. Notre assistance est disponible 24h/24 et 7j/7. Indiquez votre position, les informations du véhicule et une description de la panne.","partnerText":"Nous souhaitons collaborer avec les constructeurs de camions, fournisseurs de pièces, distributeurs, gestionnaires de flottes et entreprises du transport commercial.","partnerValues":"Notre approche repose sur le professionnalisme, la transparence, la qualité et des avantages mutuels durables. Présentez votre entreprise et vos propositions par e-mail ou via notre formulaire.","socialText":"Suivez nos canaux officiels pour les actualités des camions, les pièces, les conseils techniques et les activités de notre atelier.","ttText":"Activités de l\u0027atelier et vidéos de camions"},"sw":{"contactTitle":"Tuko hapa kukusaidia.","contactDescription":"Wasiliana nasi kuhusu malori, vipuri, huduma za kiufundi na ushirikiano wa kibiashara.","supportTitle":"Tunawezaje kukusaidia?","supportText":"Tunaelewa umuhimu wa usafiri wa kuaminika. Timu yetu inasikiliza mahitaji yako na kukusaidia kupata suluhisho zinazofaa biashara yako.","supportTruck":"Mauzo na utafutaji wa malori","supportTruckText":"Pata malori na trela zinazofaa shughuli zako.","supportParts":"Vipuri","supportPartsText":"Pata vipuri vipya na vilivyotumika vya ubora.","supportTechnical":"Huduma za kiufundi","supportTechnicalText":"Ukarabati, matengenezo na uchunguzi wa kitaalamu.","supportPartnerText":"Chunguza fursa za kushirikiana nasi.","formTitle":"Tuambie unachohitaji","formDescription":"Eleza mahitaji yako kwa uwazi. Kwa vipuri au matengenezo, taja chapa, modeli, VIN au nambari ya kipuri ikiwa inapatikana. Hakiki ujumbe wako kwenye WhatsApp kabla ya kutuma.","emergencyText":"Hitilafu ya lori inaweza kusimamisha shughuli zako. Msaada wetu wa dharura unapatikana saa 24 kila siku. Taja eneo lako, taarifa za gari na tatizo lililotokea.","partnerText":"Tunakaribisha ushirikiano na watengenezaji wa malori, wasambazaji wa vipuri, wafanyabiashara na waendeshaji wa magari ya biashara.","partnerValues":"Ushirikiano wetu unazingatia taaluma, uwazi, ubora na manufaa ya muda mrefu kwa pande zote. Tuma taarifa za kampuni yako kupitia barua pepe au fomu.","socialText":"Fuatilia chaneli zetu rasmi kwa habari za malori, vipuri, vidokezo vya kiufundi na shughuli za karakana.","ttText":"Shughuli za karakana na video za malori"},"zh":{"contactTitle":"我们随时为您提供帮助。","contactDescription":"欢迎联系我们，咨询卡车、配件、技术服务及商业合作。","supportTitle":"我们能为您提供什么帮助？","supportText":"我们深知可靠运输的重要性。我们的团队认真了解您的需求，帮助您寻找适合车辆和业务的解决方案。","supportTruck":"卡车销售与采购","supportTruckText":"寻找适合您运输业务的卡车和挂车。","supportParts":"卡车配件","supportPartsText":"了解全新及优质二手卡车配件。","supportTechnical":"技术服务","supportTechnicalText":"专业维修、保养及车辆诊断。","supportPartnerText":"探索与我们公司的合作机会。","formTitle":"告诉我们您的需求","formDescription":"请详细说明您的需求。如需配件或维修，请尽可能提供品牌、型号、VIN或配件编号。在WhatsApp中核对预填消息后发送。","emergencyText":"卡车故障可能影响您的运营。我们提供全天候紧急援助。请求援助时，请提供您的位置、车辆信息和故障描述。","partnerText":"我们欢迎与卡车制造商、配件供应商、经销商、车队运营商及其他商用运输企业开展合作。","partnerValues":"我们的合作以专业、透明、质量和长期互利为基础。欢迎通过电子邮件或咨询表单介绍您的公司及合作方案。","socialText":"关注我们的官方频道，获取卡车资讯、配件信息、技术技巧、公司公告和车间动态。","ttText":"车间动态与卡车视频"}};
+Object.keys(contactProCopy).forEach(lang => {
+    Object.assign(translations[lang], contactProCopy[lang]);
+});
 const languageSelect=document.getElementById('languageSelect'), menuToggle=document.getElementById('menuToggle'), mainNav=document.getElementById('mainNav'), contactForm=document.getElementById('contactForm'), serviceSelect=document.getElementById('serviceNeeded');
 function getLanguage(){return translations[languageSelect.value]?languageSelect.value:'en'}
 function apply(){const lang=getLanguage(),d=translations[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(e=>{if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n]});document.querySelectorAll('[data-i18n-placeholder]').forEach(e=>{if(d[e.dataset.i18nPlaceholder])e.placeholder=d[e.dataset.i18nPlaceholder]});try{localStorage.setItem('tmecha-language',lang)}catch{}}
