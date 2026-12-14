@@ -1381,6 +1381,110 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <link rel="stylesheet" href="css/shared-footer.css?v=20261213-04">
 <link rel="stylesheet" href="css/shared-floating.css?v=20261211-01">
 <link rel="stylesheet" href="css/shared-hero.css?v=20261213-02">
+<style id="business-hours-style">
+
+.business-hours .hours-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff9800;
+    text-transform: uppercase;
+    font-size: 20px;
+}
+
+.hours-title svg,
+.emergency-call svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 0 20px;
+    color: #10243b;
+    font-size: 15px;
+    border-top: 1px solid #e0e8f0;
+}
+
+.hours-row strong:last-child {
+    white-space: nowrap;
+}
+
+.emergency-panel {
+    background: #10243b;
+    color: white;
+    border-radius: 14px;
+    padding: 24px 18px;
+    text-align: center;
+}
+
+.emergency-panel h4 {
+    color: #fff;
+    font-size: 18px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.emergency-availability {
+    color: #ff9800;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.emergency-panel p {
+    color: #e1eaf3 !important;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 12px 0 20px;
+}
+
+.emergency-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #ff9800;
+    color: #10243b !important;
+    border-radius: 10px;
+    padding: 14px 10px;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.emergency-call:hover {
+    background: #ffb340;
+}
+
+@media (max-width: 560px) {
+    .emergency-panel {
+        padding: 20px 14px;
+    }
+
+    .emergency-panel h4 {
+        font-size: 16px;
+    }
+
+    .hours-row {
+        font-size: 14px;
+    }
+}
+
+</style>
 </head>
 
 <body><header class="tm-header tm-shared">
@@ -1419,7 +1523,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             
           </div>
 
-          <article class="partner-panel"><h3 data-i18n="partnerTitle">Business & partnerships</h3><p data-i18n="partnerText">Suppliers, fleet operators and prospective partners are welcome to introduce their company and proposals by email or through the enquiry form.</p></article></div><form class="contact-form" id="contactForm">
+          <section class="contact-info business-hours" id="business-hours">
+
+    <h3 class="hours-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 6v6l4 2"/>
+        </svg>
+        <span data-i18n="businessHours">Business Hours</span>
+    </h3>
+
+    <div class="hours-row">
+        <strong data-i18n="workingDays">Monday – Sunday</strong>
+        <strong>07:00 – 18:00</strong>
+    </div>
+
+    <div class="emergency-panel">
+
+        <h4 data-i18n="emergencyTitle">
+            Emergency &amp; Roadside Assistance
+        </h4>
+
+        <div class="emergency-availability"
+             data-i18n="emergencyAvailability">
+            Available 24/7
+        </div>
+
+        <p data-i18n="emergencyText">
+            Day or night, we are ready to assist you.
+        </p>
+
+        <a class="emergency-call" href="tel:+250799908714">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 2-2 2-3 2C9 20 4 15 3 6c0-2 0-3 2-3Z"/>
+            </svg>
+            +250 799 908 714
+        </a>
+
+    </div>
+</section>
+<article class="partner-panel"><h3 data-i18n="partnerTitle">Business & partnerships</h3><p data-i18n="partnerText">Suppliers, fleet operators and prospective partners are welcome to introduce their company and proposals by email or through the enquiry form.</p></article></div><form class="contact-form" id="contactForm">
             <h3 data-i18n="formTitle">Send an Enquiry</h3>
             <p class="form-intro" data-i18n="formDescription">Complete the form and continue to WhatsApp to send your enquiry.</p>
 
@@ -1584,6 +1727,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 <script>const translations = {
   en: {
+    emergencyText: "Day or night, we are ready to assist you.",
+    emergencyTitle: "Emergency \u0026 Roadside Assistance",
+    businessHours: "Business Hours",
+    workingDays: "Monday – Sunday",
+    emergencyAvailability: "Available 24/7",
     locationShort: "East Africa",
     navHome: "Home",
     navAbout: "About Us",
@@ -1734,6 +1882,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   },
 
   rw: {
+    emergencyText: "Haba ku manywa cyangwa nijoro, twiteguye kugufasha.",
+    emergencyTitle: "Ubufasha bwihutirwa n’ubutabazi bwo mu muhanda",
+    businessHours: "Amasaha y’akazi",
+    workingDays: "Kuwa Mbere – Ku Cyumweru",
+    emergencyAvailability: "Amasaha 24/24, iminsi 7/7",
     locationShort: "East Africa",
     navHome: "Ahabanza",
     navAbout: "Abo Turibo",
@@ -1884,6 +2037,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   },
 
   fr: {
+    emergencyText: "De jour comme de nuit, nous sommes prêts à vous aider.",
+    emergencyTitle: "Assistance d’urgence et dépannage routier",
+    businessHours: "Horaires d’ouverture",
+    workingDays: "Lundi – Dimanche",
+    emergencyAvailability: "Disponible 24h/24 et 7j/7",
     locationShort: "East Africa",
     navHome: "Accueil",
     navAbout: "À propos",
@@ -2034,6 +2192,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   },
 
   sw: {
+    emergencyText: "Mchana au usiku, tuko tayari kukusaidia.",
+    emergencyTitle: "Msaada wa dharura na huduma za barabarani",
+    businessHours: "Saa za kazi",
+    workingDays: "Jumatatu – Jumapili",
+    emergencyAvailability: "Inapatikana 24/7",
     locationShort: "East Africa",
     navHome: "Mwanzo",
     navAbout: "Kuhusu Sisi",
@@ -2184,6 +2347,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   },
 
   zh: {
+    emergencyText: "无论白天还是夜晚，我们随时准备为您提供帮助。",
+    emergencyTitle: "紧急救援与道路援助",
+    businessHours: "营业时间",
+    workingDays: "周一至周日",
+    emergencyAvailability: "全天候24小时服务",
     locationShort: "东非",
     navHome: "首页",
     navAbout: "关于我们",
