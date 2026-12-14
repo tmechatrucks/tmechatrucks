@@ -1486,22 +1486,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 </style>
 
+
 <style id="contact-hero-photo">
 
 section.contact-banner.tm-shared-hero {
-    position: relative;
     background-image:
         linear-gradient(270deg,
-            rgba(4,22,40,.92) 0%,
-            rgba(4,22,40,.78) 30%,
-            rgba(4,22,40,.25) 55%,
-            rgba(4,22,40,0) 75%),
-        url("images/hero-contact.webp?v=20261214-02") !important;
-
+            rgba(4,22,40,.60),
+            rgba(4,22,40,0) 65%),
+        url("images/hero-contact.webp?v=20261214-03") !important;
     background-size: cover !important;
-    background-position: center center !important;
+    background-position: center top !important;
     background-repeat: no-repeat !important;
-    justify-content: center !important;
     padding: 0 !important;
     overflow: hidden;
 }
@@ -1511,37 +1507,52 @@ section.contact-banner.tm-shared-hero > .container {
     width: 46% !important;
     max-width: 680px !important;
     margin: 0 4% 0 auto !important;
-    padding: 30px 0 !important;
+    padding: clamp(25px,3vw,48px) !important;
+    background: rgba(4,22,40,.82);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 18px;
     text-align: left;
-}
-
-.contact-banner h1 {
-    font-size: clamp(28px, 3vw, 44px);
-    line-height: 1.2;
-    text-transform: uppercase;
-    color: white;
-    text-shadow: 0 2px 5px #0006;
-}
-
-.contact-banner p {
-    color: white;
-    font-size: 16px;
-    line-height: 1.7;
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
 }
 
 .contact-banner .section-kicker {
-    color: #ff9800;
+    color: #ff9800 !important;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 800;
 }
 
-@media (max-width: 850px) {
+.contact-banner h1 {
+    font-size: clamp(28px,3.2vw,48px);
+    line-height: 1.15;
+    margin: 20px 0 !important;
+    text-transform: uppercase;
+    color: #fff !important;
+}
+
+.contact-banner p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #edf3fa !important;
+}
+
+.contact-hero-emergency {
+    border-top: 1px solid rgba(255,255,255,.20);
+    margin-top: 24px;
+    padding-top: 20px;
+    color: #ffb45c;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+@media (max-width:850px) {
 
     section.contact-banner.tm-shared-hero {
         min-height: 0 !important;
         height: auto !important;
         aspect-ratio: auto !important;
         background: #10243b !important;
-        display: flex !important;
-        flex-direction: column !important;
     }
 
     section.contact-banner.tm-shared-hero::before {
@@ -1549,8 +1560,8 @@ section.contact-banner.tm-shared-hero > .container {
         position: static !important;
         display: block;
         width: 100%;
-        aspect-ratio: 16 / 9;
-        background: url("images/hero-contact.webp?v=20261214-02")
+        aspect-ratio: 1672 / 941;
+        background: url("images/hero-contact.webp?v=20261214-03")
             center / contain no-repeat !important;
         flex-shrink: 0;
     }
@@ -1559,20 +1570,25 @@ section.contact-banner.tm-shared-hero > .container {
         width: 100% !important;
         max-width: none !important;
         margin: 0 !important;
-        padding: 24px 20px !important;
+        padding: 26px 20px !important;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #10243b;
         text-align: center;
     }
 
     .contact-banner h1 {
-        font-size: clamp(22px, 5vw, 32px);
-        text-shadow: none;
+        font-size: clamp(24px,5vw,34px);
     }
 
     .contact-banner p {
         font-size: 14px;
-        line-height: 1.6;
-        text-shadow: none;
         margin: 0 auto;
+    }
+
+    .contact-hero-emergency {
+        font-size: 12px;
     }
 }
 
@@ -1606,7 +1622,7 @@ section.contact-banner.tm-shared-hero > .container {
 </button>
 </div>
 </div>
-</header><main><section class="contact-banner tm-shared-hero"><div class="container"><span class="section-kicker" data-i18n="contactKicker">Get in touch</span><h1 data-i18n="contactTitle">Contact T-MechaTrucks & Parts Ltd</h1><p data-i18n="contactDescription">Whether you need truck parts, a commercial vehicle, technical assistance or a business partnership, this page helps you reach our team and explain your needs.</p></div></section><section id="contact" class="section"><div class="container"><div class="contact-grid"><div class="contact-side"><div class="contact-info">
+</header><main><section class="contact-banner tm-shared-hero"><div class="container"><span class="section-kicker" data-i18n="contactKicker">Get in touch</span><h1 data-i18n="contactTitle">We are here to help you.</h1><p data-i18n="contactDescription">Contact our team for trucks, spare parts, technical services and business partnerships.</p><div class="contact-hero-emergency"><span>24/7</span> &middot; <span data-i18n="emergencyTitle">Emergency &amp; Roadside Assistance</span></div></div></section><section id="contact" class="section"><div class="container"><div class="contact-grid"><div class="contact-side"><div class="contact-info">
             <h3 data-i18n="contactDetails">Contact Details</h3>
             <div class="contact-item"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 2-2 2-3 2C9 20 4 15 3 6c0-2 0-3 2-3Z"/></svg></div><div><strong data-i18n="phoneLabel">Phone / WhatsApp</strong><a href="tel:+250799908714">+250 799 908 714</a></div></div>
             <div class="contact-item"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></div><div><strong data-i18n="emailLabel">Email</strong><a href="mailto:tmechatrucks@gmail.com">tmechatrucks@gmail.com</a></div></div>
@@ -1923,8 +1939,8 @@ section.contact-banner.tm-shared-hero > .container {
     panelButton: "Make an Enquiry →",
 
     contactKicker: "Get in Touch",
-    contactTitle: "How Can We Support Your Business?",
-    contactDescription: "Contact our team to enquire about trucks, spare parts, repairs and other services.",
+    contactTitle: "We are here to help you.",
+    contactDescription: "Contact our team for trucks, spare parts, technical services and business partnerships.",
     contactDetails: "Contact Information",
     phoneLabel: "Phone / WhatsApp",
     emailLabel: "Email",
@@ -2078,8 +2094,8 @@ section.contact-banner.tm-shared-hero > .container {
     panelButton: "Tugane ku byo Ukeneye →",
 
     contactKicker: "Tuvugishe",
-    contactTitle: "Twafasha Gute Ubucuruzi Bwawe?",
-    contactDescription: "Twandikire kugira ngo tuganire ku makamyo, spare parts, gusana cyangwa izindi serivisi.",
+    contactTitle: "Turi hano kugira ngo tugufashe.",
+    contactDescription: "Twandikire cyangwa uduhamagare ku bijyanye n\u0027amakamyo, spare parts, serivisi za tekiniki n\u0027ubufatanye mu bucuruzi.",
     contactDetails: "Amakuru yo Kutugeraho",
     phoneLabel: "Telefone / WhatsApp",
     emailLabel: "Imeyili",
@@ -2233,8 +2249,8 @@ section.contact-banner.tm-shared-hero > .container {
     panelButton: "Envoyer une demande →",
 
     contactKicker: "Contactez-nous",
-    contactTitle: "Comment Pouvons-Nous Accompagner Votre Activité ?",
-    contactDescription: "Contactez notre équipe pour toute demande concernant les camions, les pièces détachées, les réparations ou nos autres services.",
+    contactTitle: "Nous sommes la pour vous aider.",
+    contactDescription: "Contactez notre equipe pour vos besoins en camions, pieces detachees, services techniques et partenariats commerciaux.",
     contactDetails: "Coordonnées",
     phoneLabel: "Téléphone / WhatsApp",
     emailLabel: "E-mail",
@@ -2388,8 +2404,8 @@ section.contact-banner.tm-shared-hero > .container {
     panelButton: "Tuma Ombi →",
 
     contactKicker: "Wasiliana Nasi",
-    contactTitle: "Tunawezaje Kusaidia Biashara Yako?",
-    contactDescription: "Wasiliana na timu yetu kuhusu malori, vipuri, ukarabati au huduma nyingine.",
+    contactTitle: "Tuko hapa kukusaidia.",
+    contactDescription: "Wasiliana na timu yetu kuhusu malori, vipuri, huduma za kiufundi na ushirikiano wa kibiashara.",
     contactDetails: "Maelezo ya Mawasiliano",
     phoneLabel: "Simu / WhatsApp",
     emailLabel: "Barua Pepe",
@@ -2543,8 +2559,8 @@ section.contact-banner.tm-shared-hero > .container {
     panelButton: "提交咨询 →",
 
     contactKicker: "联系我们",
-    contactTitle: "我们如何为您的业务提供支持？",
-    contactDescription: "欢迎咨询卡车、配件、维修及其他相关服务。",
+    contactTitle: "我们随时为您提供帮助。",
+    contactDescription: "欢迎联系我们，咨询卡车、配件、技术服务及商业合作。",
     contactDetails: "联系方式",
     phoneLabel: "电话 / WhatsApp",
     emailLabel: "电子邮箱",
