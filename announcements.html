@@ -1365,6 +1365,39 @@ body{min-height:100vh;display:flex;flex-direction:column;background:var(--light)
 <link rel="stylesheet" href="css/shared-footer.css?v=20261214-05">
 <link rel="stylesheet" href="css/shared-floating.css?v=20261211-01">
 <link rel="stylesheet" href="css/shared-hero.css?v=20261213-02">
+<style id="announcements-hero-photo">
+
+section.announcement-hero.tm-shared-hero {
+    background-image:
+        linear-gradient(90deg,
+            rgba(4,22,40,.85) 0%,
+            rgba(4,22,40,.55) 45%,
+            rgba(4,22,40,.15) 75%,
+            rgba(4,22,40,0) 100%),
+        url("images/hero-announcements.webp") !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+section.announcement-hero.tm-shared-hero h1 {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,.95);
+}
+
+@media(max-width:560px) {
+    section.announcement-hero.tm-shared-hero {
+        background-image:
+            linear-gradient(
+                rgba(4,22,40,.35),
+                rgba(4,22,40,.65)),
+            url("images/hero-announcements.webp") !important;
+        background-position: center !important;
+    }
+}
+
+</style>
 </head><body><header class="tm-header tm-shared">
 <div class="tm-header-inner shared-inner">
 <a aria-label="T-MechaTrucks Home" class="tm-brand shared-brand" href="index.html">
