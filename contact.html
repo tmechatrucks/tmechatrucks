@@ -1806,6 +1806,18 @@ section.contact-banner.tm-shared-hero > .container {
 }
 
 </style>
+<style id="business-closed-style">
+.pro-closed {
+    border-top: 1px solid #dce5ee;
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+.pro-closed strong {
+    color: #c62828;
+    font-weight: 700;
+}
+</style>
 </head>
 
 <body><header class="tm-header tm-shared">
@@ -1882,9 +1894,14 @@ section.contact-banner.tm-shared-hero > .container {
           <div class="pro-hours">
     <h3 data-i18n="businessHours">Business Hours</h3>
     <div class="pro-hours-row">
-        <span data-i18n="workingDays">Monday - Sunday</span>
-        <strong>07:00 - 18:00</strong>
-    </div>
+    <span data-i18n="workingDays">Sunday - Friday</span>
+    <strong>07:00 - 18:00</strong>
+</div>
+
+<div class="pro-hours-row pro-closed">
+    <span data-i18n="saturdayLabel">Saturday</span>
+    <strong data-i18n="closedLabel">Closed</strong>
+</div>
 </div></div>
         <form class="contact-form" id="contactForm">
             <h3 data-i18n="formTitle">Send an Enquiry</h3>
@@ -2886,6 +2903,38 @@ const contactProCopy = {"en":{"contactTitle":"We are here to help you.","contact
 Object.keys(contactProCopy).forEach(lang => {
     Object.assign(translations[lang], contactProCopy[lang]);
 });
+const businessHoursCopy = {
+    en: {
+        workingDays: "Sunday - Friday",
+        saturdayLabel: "Saturday",
+        closedLabel: "Closed"
+    },
+    rw: {
+        workingDays: "Ku Cyumweru - Ku wa Gatanu",
+        saturdayLabel: "Ku wa Gatandatu",
+        closedLabel: "Turafunze"
+    },
+    fr: {
+        workingDays: "Dimanche - Vendredi",
+        saturdayLabel: "Samedi",
+        closedLabel: "Fermé"
+    },
+    sw: {
+        workingDays: "Jumapili - Ijumaa",
+        saturdayLabel: "Jumamosi",
+        closedLabel: "Tumefungwa"
+    },
+    zh: {
+        workingDays: "周日 - 周五",
+        saturdayLabel: "周六",
+        closedLabel: "休息"
+    }
+};
+
+Object.keys(businessHoursCopy).forEach(lang => {
+    Object.assign(translations[lang], businessHoursCopy[lang]);
+});
+
 const languageSelect=document.getElementById('languageSelect'), menuToggle=document.getElementById('menuToggle'), mainNav=document.getElementById('mainNav'), contactForm=document.getElementById('contactForm'), serviceSelect=document.getElementById('serviceNeeded');
 function getLanguage(){return translations[languageSelect.value]?languageSelect.value:'en'}
 function apply(){const lang=getLanguage(),d=translations[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(e=>{if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n]});document.querySelectorAll('[data-i18n-placeholder]').forEach(e=>{if(d[e.dataset.i18nPlaceholder])e.placeholder=d[e.dataset.i18nPlaceholder]});try{localStorage.setItem('tmecha-language',lang)}catch{}}
