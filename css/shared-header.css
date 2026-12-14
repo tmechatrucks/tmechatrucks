@@ -11,8 +11,8 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
 .tm-shared .shared-nav a {font:700 14px/1.3 Arial,sans-serif!important;color:#082b50!important;text-decoration:none!important;padding:6px 0!important;white-space:nowrap!important;}
 .tm-shared .shared-nav a.active,.tm-shared .shared-nav a:hover {color:#ff8a00!important;}
 .tm-shared .shared-toggle {display:none!important;}
-@media(min-width:1500px){.tm-shared .shared-nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:1 1 auto!important;position:static!important;width:auto!important;max-width:none!important;background:transparent!important;box-shadow:none!important;flex-wrap:wrap!important;}}
-@media(max-width:1499px){.tm-shared .shared-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;}.tm-shared .shared-nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;background:#fff!important;flex-direction:column!important;align-items:stretch!important;padding:16px 24px!important;box-sizing:border-box!important;max-height:75vh!important;overflow:auto!important;z-index:1000!important;}.tm-shared .shared-nav.shared-open{display:flex!important;}.tm-shared .shared-nav a{white-space:normal!important;}}
+@media(min-width:1025px){.tm-shared .shared-nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:1 1 auto!important;position:static!important;width:auto!important;max-width:none!important;background:transparent!important;box-shadow:none!important;flex-wrap:wrap!important;}}
+@media(max-width:1024px){.tm-shared .shared-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;}.tm-shared .shared-nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;background:#fff!important;flex-direction:column!important;align-items:stretch!important;padding:16px 24px!important;box-sizing:border-box!important;max-height:75vh!important;overflow:auto!important;z-index:1000!important;}.tm-shared .shared-nav.shared-open{display:flex!important;}.tm-shared .shared-nav a{white-space:normal!important;}}
 @media(max-width:600px){.tm-shared .shared-inner{min-height:72px!important;padding:8px 12px!important;gap:8px!important;}.tm-shared .shared-brand{flex:1 1 auto!important;min-width:0!important;gap:6px!important;}.tm-shared .shared-brand img{width:44px!important;height:44px!important;}.tm-shared .shared-name{font-size:14px!important;white-space:normal!important;}.tm-shared .shared-tag{font-size:9px!important;}}
 .tm-shared select.shared-language[data-flag="en"]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Crect%20width%3D%2230%22%20height%3D%2220%22%20fill%3D%22%2321468b%22/%3E%3Cpath%20d%3D%22M0%200l30%2020M30%200L0%2020%22%20stroke%3D%22white%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M0%200l30%2020M30%200L0%2020%22%20stroke%3D%22%23c8102e%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M15%200v20M0%2010h30%22%20stroke%3D%22white%22%20stroke-width%3D%227%22/%3E%3Cpath%20d%3D%22M15%200v20M0%2010h30%22%20stroke%3D%22%23c8102e%22%20stroke-width%3D%224%22/%3E%3C/svg%3E")!important;}
 .tm-shared select.shared-language[data-flag="rw"]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2020%22%3E%3Cpath%20fill%3D%22%2300a1de%22%20d%3D%22M0%200h30v10H0z%22/%3E%3Cpath%20fill%3D%22%23fad201%22%20d%3D%22M0%2010h30v5H0z%22/%3E%3Cpath%20fill%3D%22%2320603d%22%20d%3D%22M0%2015h30v5H0z%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%225%22%20r%3D%223%22%20fill%3D%22%23fad201%22/%3E%3C/svg%3E")!important;}
@@ -27,7 +27,7 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
     display: none;
 }
 
-@media (max-width:1499px) {
+@media (max-width:1024px) {
 
     header.tm-shared {
         z-index: 100000 !important;
@@ -170,7 +170,7 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
 
 
 /* Unified header and drawer corrections */
-@media (max-width:1499px) {
+@media (max-width:1024px) {
 
     header.tm-shared .shared-toggle {
         font-size: 0 !important;
@@ -286,7 +286,7 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
 
 
 /* Smooth vertical dropdown menus */
-@media (max-width:1499px) {
+@media (max-width:1024px) {
 
     body > .tm-drawer {
         bottom: auto !important;
@@ -357,7 +357,7 @@ header.tm-shared {background:#fff!important;border-bottom:2px solid #c49a32!impo
 
 
 /* Slow vertical menu animation */
-@media (max-width:1499px) {
+@media (max-width:1024px) {
 
     body > .tm-drawer {
         clip-path: none !important;
@@ -461,7 +461,7 @@ header.tm-shared .shared-tools {
     gap: 8px !important;
 }
 
-@media (min-width:1500px) {
+@media (min-width:1025px) {
     header.tm-shared .shared-nav {
         margin: 0 0 0 auto !important;
         padding: 0 !important;
@@ -475,7 +475,7 @@ header.tm-shared .shared-tools {
     }
 }
 
-@media (max-width:1499px) {
+@media (max-width:1024px) {
     header.tm-shared .tm-language-button {
         box-sizing: border-box !important;
         width: 76px !important;
@@ -524,4 +524,51 @@ header.tm-shared .shared-tools {
 /* COMPANY NAME UPPERCASE */
 header.tm-shared .shared-name {
     text-transform: uppercase !important;
+}
+
+/* DESKTOP NAVIGATION RESTORATION */
+
+@media (min-width:1025px) {
+
+    header.tm-shared .shared-inner {
+        gap: 10px !important;
+        padding: 10px 16px !important;
+    }
+
+    header.tm-shared .shared-nav {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: clamp(6px, 0.8vw, 14px) !important;
+    }
+
+    header.tm-shared .shared-nav a {
+        font-size: clamp(11px, 0.95vw, 14px) !important;
+        white-space: nowrap !important;
+    }
+
+    header.tm-shared .shared-toggle,
+    header.tm-shared .tm-language-button {
+        display: none !important;
+    }
+
+    header.tm-shared select.shared-language {
+        display: block !important;
+    }
+
+    header.tm-shared .shared-name {
+        font-size: clamp(12px, 1.2vw, 19px) !important;
+    }
+
+    header.tm-shared .shared-brand img {
+        width: clamp(42px, 4vw, 60px) !important;
+        height: clamp(42px, 4vw, 60px) !important;
+    }
+
+    body > .tm-drawer,
+    body > .tm-drawer-overlay {
+        display: none !important;
+    }
 }

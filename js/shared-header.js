@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     const h = document.querySelector('header.tm-shared');
     if (!h) return;
 
@@ -36,7 +36,7 @@
         zh: '\u4e2d\u6587'
     };
 
-    const mobile = matchMedia('(max-width:1499px)');
+    const mobile = matchMedia('(max-width:1024px)');
 
     const overlay = document.createElement('div');
     overlay.className = 'tm-drawer-overlay';
