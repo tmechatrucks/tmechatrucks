@@ -1398,6 +1398,66 @@ section.announcement-hero.tm-shared-hero h1 {
 }
 
 </style>
+<style id="announcement-hero-content">
+
+.announcement-hero .hero-inner {
+    width: 100%;
+    max-width: 780px;
+    box-sizing: border-box;
+}
+
+.announcement-hero #announcement-kicker {
+    display: block;
+    color: #FF9800 !important;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    line-height: 1.6;
+    text-shadow: 0 2px 5px #000;
+}
+
+.announcement-hero #page-title {
+    color: #FFFFFF !important;
+    font-size: clamp(30px,3.5vw,50px);
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+.announcement-hero #announcement-description {
+    color: #FFFFFF;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 18px 0 0;
+    text-shadow: 0 2px 5px #000;
+}
+
+@media(max-width:850px) {
+    .announcement-hero #page-title {
+        font-size: clamp(27px,4vw,38px);
+    }
+}
+
+@media(max-width:560px) {
+    .announcement-hero #announcement-kicker {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .announcement-hero #page-title {
+        font-size: clamp(25px,6vw,32px);
+        overflow-wrap: anywhere;
+    }
+
+    .announcement-hero #announcement-description {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+}
+
+</style>
 </head><body><header class="tm-header tm-shared">
 <div class="tm-header-inner shared-inner">
 <a aria-label="T-MechaTrucks Home" class="tm-brand shared-brand" href="index.html">
@@ -1425,7 +1485,21 @@ section.announcement-hero.tm-shared-hero h1 {
 </button>
 </div>
 </div>
-</header><section class="announcement-hero tm-shared-hero"><div class="hero-inner"><small>T-MECHATRUCKS &amp; PARTS LTD</small><h1 id="page-title">Announcements</h1></div></section><main aria-live="polite" id="announcement-list">Loading…</main><footer class="tm-unified-footer">
+</header><section class="announcement-hero tm-shared-hero">
+    <div class="hero-inner">
+        <small id="announcement-kicker">
+            STAY INFORMED &middot; STAY CONNECTED
+        </small>
+
+        <h1 id="page-title">
+            Latest News &amp; Announcements
+        </h1>
+
+        <p id="announcement-description">
+            Stay up to date with our company news, job opportunities, special offers, service updates and important announcements.
+        </p>
+    </div>
+</section><main aria-live="polite" id="announcement-list">Loading…</main><footer class="tm-unified-footer">
     <div class="tm-uf-container">
         <div class="tm-uf-grid">
 
@@ -1547,4 +1621,61 @@ section.announcement-hero.tm-shared-hero h1 {
 const l=document.getElementById('languageSelect');const nav=document.getElementById('mainNav');const menu=document.getElementById('menuToggle');menu.onclick=()=>{const open=nav.classList.toggle('tm-nav-open');menu.setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('tm-nav-open');menu.setAttribute('aria-expanded','false')}});nav.addEventListener('click',()=>{nav.classList.remove('tm-nav-open');menu.setAttribute('aria-expanded','false')});try{l.value=localStorage.getItem('tmecha-language')||'en'}catch{}if(!l.value)l.value='en';const labels={en:['Home','New Spare Parts','Quality Used Spare Parts','Our Services','About Us','Contact Us','Customer Reviews'],rw:['Ahabanza','Piyese nshya','Piyese zakoreshejwe','Serivisi zacu','Abo turi bo','Twandikire','Ibitekerezo by’abakiriya'],fr:['Accueil','Pièces neuves','Pièces d’occasion','Nos services','À propos','Contact','Avis clients'],sw:['Mwanzo','Vipuri vipya','Vipuri vilivyotumika','Huduma zetu','Kuhusu sisi','Wasiliana nasi','Maoni ya wateja'],zh:['首页','新配件','二手配件','我们的服务','关于我们','联系我们','客户评价']};function update(){document.documentElement.lang=l.value;labels[l.value].forEach((v,i)=>nav.children[i].textContent=v)}l.onchange=()=>{try{localStorage.setItem('tmecha-language',l.value)}catch{}update()};update();
 </script><script defer="" src="announcements.js"></script><script src="js/shared-header.js?v=20261214-01"></script>
 <script src="js/shared-footer.js?v=20261213-01"></script>
+<script id="announcement-hero-translations">
+(function () {
+
+    const copy = {
+        en: [
+            "STAY INFORMED · STAY CONNECTED",
+            "Latest News & Announcements",
+            "Stay up to date with our company news, job opportunities, special offers, service updates and important announcements."
+        ],
+
+        rw: [
+            "HORANA AMAKURU · KOMEZA KUDUKURIKIRA",
+            "Amakuru Mashya n’Amatangazo",
+            "Menya amakuru mashya y’ikigo cyacu, amahirwe y’akazi, poromosiyo, impinduka muri serivisi zacu n’amatangazo y’ingenzi."
+        ],
+
+        fr: [
+            "RESTEZ INFORMÉS · RESTEZ CONNECTÉS",
+            "Actualités et Annonces",
+            "Retrouvez les dernières actualités de notre entreprise, les offres d’emploi, les promotions, les nouveautés concernant nos services et les annonces importantes."
+        ],
+
+        sw: [
+            "PATA TAARIFA · ENDELEA KUWASILIANA NASI",
+            "Habari Mpya na Matangazo",
+            "Pata habari mpya za kampuni yetu, nafasi za kazi, ofa maalum, taarifa kuhusu huduma zetu na matangazo muhimu."
+        ],
+
+        zh: [
+            "掌握资讯 · 保持联系",
+            "最新资讯与公告",
+            "及时了解我们的公司动态、招聘信息、优惠活动、服务更新及重要公告。"
+        ]
+    };
+
+    const selector = document.getElementById("languageSelect");
+
+    function updateHero() {
+        const lang = selector ? selector.value : "en";
+        const content = copy[lang] || copy.en;
+
+        document.getElementById("announcement-kicker").textContent = content[0];
+        document.getElementById("page-title").textContent = content[1];
+        document.getElementById("announcement-description").textContent = content[2];
+    }
+
+    if (selector) {
+        selector.addEventListener("change", updateHero);
+    }
+
+    document.addEventListener("DOMContentLoaded", updateHero);
+    window.addEventListener("load", updateHero);
+
+    updateHero();
+
+})();
+</script>
 </body></html>
