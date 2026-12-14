@@ -1458,6 +1458,41 @@ section.announcement-hero.tm-shared-hero h1 {
 }
 
 </style>
+<style id="announcement-mobile-photo-fix">
+
+@media (max-width:850px) {
+
+    section.announcement-hero.tm-shared-hero {
+        background-color: #0b2948 !important;
+        background-image: none !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        justify-content: flex-start !important;
+    }
+
+    section.announcement-hero.tm-shared-hero::before {
+        content: "";
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        flex-shrink: 0;
+        background: url("images/hero-announcements.webp")
+                    center / contain no-repeat;
+    }
+
+    section.announcement-hero .hero-inner {
+        padding: 20px 5% !important;
+        margin: auto 0 !important;
+        text-align: left !important;
+    }
+
+    .announcement-hero #announcement-description {
+        margin-top: 10px !important;
+        line-height: 1.6 !important;
+    }
+}
+
+</style>
 </head><body><header class="tm-header tm-shared">
 <div class="tm-header-inner shared-inner">
 <a aria-label="T-MechaTrucks Home" class="tm-brand shared-brand" href="index.html">
