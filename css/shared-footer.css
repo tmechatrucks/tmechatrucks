@@ -274,3 +274,28 @@ footer.tm-unified-footer {
     filter: drop-shadow(-1.5px 0 #25F4EE)
             drop-shadow(1.5px 0 #FE2C55);
 }
+
+/* COMPACT FOOTER SOCIAL ICONS */
+
+.tm-uf-social {
+    gap: 12px !important;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+}
+
+.tm-uf-social a {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 0 !important;
+}
+
+.tm-uf-social a::before {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.tm-uf-social a img,
+.tm-uf-social a svg {
+    width: 20px !important;
+    height: 20px !important;
+}
