@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.tmechatrucks.com/sitemap.xml
+Sitemap: https://www.tmechatrucks.com/sitemap-products.xml
+Sitemap: https://www.tmechatrucks.com/services-image-sitemap.xml
