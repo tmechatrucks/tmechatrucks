@@ -855,6 +855,18 @@ body.tm-viewer-open { overflow:hidden; }
 }
 </style>
 
+
+<style id="service-mobile-photo-fix">
+@media (max-width:600px) {
+  .service-photo-button img[src$="truck-sales.webp"],
+  .service-photo-button img[src$="truck-trailer-sourcing.webp"] {
+    object-fit:cover !important;
+    object-position:center top !important;
+    transform:none !important;
+  }
+}
+</style>
+
 </head>
 
 <body>
