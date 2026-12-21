@@ -328,7 +328,7 @@ th{font-size:12px;color:var(--muted)}
       <a href="Messages.html" target="_blank" rel="noopener">✉ Messages ↗</a>
       <a href="admin-announcements.html" id="announcementAdmin" hidden>▣ Announcements</a>
       <button data-page="testimonials">★ Customer Reviews</button>
-    </nav>
+    <button data-page="trainingApplications" hidden>Training Applications</button></nav>
   </aside>
 
   <main class="main">
@@ -353,7 +353,7 @@ th{font-size:12px;color:var(--muted)}
 
     <div id="notice" class="alert hidden" role="status"></div>
 
-    <section id="overview" class="section active">
+    <section id="trainingApplications" class="section"><div class="card"><h3>Training Applications</h3><div id="trainingCounts" class="muted"></div><div class="toolbar"><input id="trainingSearch" class="search" placeholder="Search applicants"><select id="trainingFilter" class="search"><option value="">All statuses</option><option>pending</option><option>reviewing</option><option>accepted</option><option>rejected</option></select><button class="btn" id="trainingReload">Refresh applications</button></div><div id="trainingRows"></div></div></section><section id="overview" class="section active">
       <div class="stats">
         <div class="card">
           <p>All products</p>
@@ -539,6 +539,7 @@ th{font-size:12px;color:var(--muted)}
               <button id="saveDraft" class="btn secondary" type="button">
                 Save draft
               </button>
+              <button id="deleteProduct" class="btn danger hidden" type="button">Delete permanently</button>
               <button id="savePublish" class="btn" type="button">
                 Publish product
               </button>
@@ -867,13 +868,14 @@ function setPage(page) {
     stock:'Stock Management',
     reports:'Reports',
     activity:'Activity History',
-    testimonials:'Customer Reviews'
+    testimonials:'Customer Reviews',trainingApplications:'Training Applications'
   })[page];
 
   if (page === 'stock') renderStock();
   if (page === 'reports') renderReports();
   if (page === 'activity') loadActivity();
   if (page === 'testimonials') loadTestimonials();
+ if(page==='trainingApplications') loadTraining();
 }
 
 document.querySelectorAll('#nav button').forEach(btn => {
@@ -911,6 +913,7 @@ async function init() {
 
   const tab = document.querySelector('[data-page="testimonials"]');
   if (tab) tab.hidden = staffRole !== 'admin';
+ document.querySelector('[data-page=trainingApplications]').hidden=staffRole!=='admin';
   document.getElementById('announcementAdmin').hidden = staffRole !== 'admin';
 
   await load();
@@ -958,6 +961,9 @@ async function load() {
 }
 
 function renderList() {
+  $('deleteProduct').classList.toggle(
+    'hidden', staffRole !== 'admin' || !selected
+  );
   const q = $('search').value.trim().toLowerCase();
   const filter = $('filterCondition').value;
 
@@ -1684,7 +1690,87 @@ async function reviewTestimonial(id,status) {
   }
 }
 
+async function deleteProduct() {
+  if (busy || staffRole !== 'admin' || !selected) return;
+
+  const p = selected;
+
+  if (!['products', 'used_products'].includes(p._table)) return;
+
+  if (p.is_active !== false || p.stock_qty == null || Number(p.stock_qty) !== 0) {
+    notice('Save this product as Draft first. Stock must be zero.', true);
+    return;
+  }
+
+  const sku = String(p.sku || '');
+  if (!sku) return;
+
+  const answer = prompt(
+    'PERMANENT DELETE: ' + p.name +
+    '\nSKU: ' + sku +
+    '\nThis action cannot be undone.' +
+    '\nType the exact SKU to confirm:'
+  );
+
+  if (answer === null) return;
+
+  if (answer.trim() !== sku) {
+    notice('Deletion cancelled: incorrect SKU.', true);
+    return;
+  }
+
+  busy = true;
+  $('deleteProduct').disabled = true;
+
+  let deleted = false;
+
+  try {
+    const {data, error} = await db.from(p._table)
+      .delete()
+      .eq('id', p.id)
+      .eq('sku', sku)
+      .eq('is_active', false)
+      .eq('stock_qty', 0)
+      .select('id');
+
+    if (error) {
+      if (error.code === '23503') {
+        throw Error('Product has order or stock history. Keep it as Draft.');
+      }
+      throw error;
+    }
+
+    if (!data || data.length !== 1 || data[0].id !== p.id) {
+      throw Error('No product deleted. Refresh and verify permissions.');
+    }
+
+    deleted = true;
+    products = products.filter(
+      x => !(x.id === p.id && x._table === p._table)
+    );
+
+    reset();
+    renderStock();
+    renderReports();
+    await load();
+
+    notice('Product permanently deleted: ' + sku);
+
+  } catch (error) {
+    notice(
+      deleted
+        ? 'Product deleted, but refresh failed: ' + error.message
+        : 'Deletion failed: ' + error.message,
+      true
+    );
+  } finally {
+    busy = false;
+    $('deleteProduct').disabled = false;
+  }
+}
+
 // Events
+$('deleteProduct').onclick = deleteProduct;
 $('search').oninput = renderList;
 $('filterCondition').onchange = renderList;
 $('newProduct').onclick = () => {
@@ -1731,6 +1817,7 @@ $('exportCsv').onclick = exportCsv;
 $('loadActivity').onclick = loadActivity;
 
 $('testimonialFilter').onchange = renderTestimonials;
+let trainingRows=[]; async function loadTraining(){if(staffRole!=='admin')return;const {data,error}=await db.from('training_applications').select('*').order('created_at',{ascending:false}).limit(1000);if(error){$('trainingRows').textContent=error.message;return;}trainingRows=data;renderTraining();}function renderTraining(){const root=$('trainingRows');root.replaceChildren();$('trainingCounts').textContent='Loaded: '+trainingRows.length+' | '+['pending','reviewing','accepted','rejected'].map(s=>s+': '+trainingRows.filter(x=>x.status===s).length).join(' | ');const q=$('trainingSearch').value.toLowerCase(),filter=$('trainingFilter').value;for(const x of trainingRows.filter(x=>(!filter||x.status===filter)&&[x.full_name,x.phone,x.country,x.training_area].join(' ').toLowerCase().includes(q))){const card=document.createElement('details');card.className='card';const summary=document.createElement('summary');summary.textContent=x.full_name+' — '+x.training_area+' — '+x.status;card.append(summary);for(const k of ['created_at','nationality','country','phone','email','application_type','education','school','duration','experience','motivation','consent']){const p=document.createElement('p');p.textContent=k.replaceAll('_',' ')+': '+(x[k]??'');card.append(p);}const status=document.createElement('select');for(const s of ['pending','reviewing','accepted','rejected']){const o=document.createElement('option');o.value=o.textContent=s;status.append(o);}status.value=x.status;const notes=document.createElement('textarea');notes.value=x.notes;notes.placeholder='Internal notes';notes.maxLength=4000;notes.style.width='100%';const save=document.createElement('button');save.className='btn';save.textContent='Save decision';save.onclick=async()=>{save.disabled=true;try{const {error}=await db.from('training_applications').update({status:status.value,notes:notes.value}).eq('id',x.id).select('id').single();if(error)throw error;await loadTraining();notice('Application updated.');}catch(e){notice(e.message,true);}finally{save.disabled=false;}};card.append(status,notes,save);root.append(card);}if(!root.children.length)root.textContent='No matching applications.';}$('trainingReload').onclick=loadTraining;$('trainingSearch').oninput=renderTraining;$('trainingFilter').onchange=renderTraining;
 $('reloadTestimonials').onclick = loadTestimonials;
 
 $('refresh').onclick = async () => {
