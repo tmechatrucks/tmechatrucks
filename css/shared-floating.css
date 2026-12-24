@@ -169,3 +169,19 @@
         color: #fff;
     }
 }
+
+/* Mobile floating buttons position */
+@media (max-width: 850px) {
+    .tm-sf-contact {
+        bottom: 35vh !important;
+    }
+
+    .tm-sf-location {
+        bottom: calc(35vh + 92px) !important;
+    }
+
+    .np-floating-cart,
+    .cart-fab {
+        bottom: calc(35vh + 138px) !important;
+    }
+}
