@@ -715,7 +715,51 @@ const safe = value => String(value ?? '').replace(
 
 const money = n => Number(n || 0).toLocaleString('en-US');
 
+let actionToastTimer;
+
+function showActionToast(message, error = false) {
+    let box = document.getElementById('actionToast');
+
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'actionToast';
+        box.setAttribute('aria-hidden', 'true');
+
+        Object.assign(box.style, {
+            position: 'fixed',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            zIndex: '99999',
+            width: 'max-content',
+            maxWidth: '85vw',
+            padding: '24px 30px',
+            borderRadius: '16px',
+            color: '#fff',
+            textAlign: 'center',
+            fontSize: '16px',
+            fontWeight: '700',
+            boxShadow: '0 12px 40px rgba(0,0,0,.25)',
+            pointerEvents: 'none',
+            overflowWrap: 'anywhere'
+        });
+
+        document.body.appendChild(box);
+    }
+
+    box.style.background = error ? '#b91c1c' : '#15864a';
+    box.textContent = (error ? '\u26A0 ' : '\u2713 ') + message;
+    box.style.display = 'block';
+
+    clearTimeout(actionToastTimer);
+
+    actionToastTimer = setTimeout(() => {
+        box.style.display = 'none';
+    }, 5000);
+}
+
 function notice(message, error = false) {
+    showActionToast(message, error);
   const el = $('notice');
   el.textContent = message;
   el.className = 'alert' + (error ? ' error' : '');
