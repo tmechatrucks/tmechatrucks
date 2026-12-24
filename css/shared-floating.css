@@ -104,3 +104,68 @@
         transition: none;
     }
 }
+/* Mobile floating buttons layout */
+@media (max-width: 850px) {
+
+    .tm-sf-contact {
+        right: 12px;
+        bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+    }
+
+    .tm-sf-location,
+    .tm-sf-button,
+    .np-floating-cart,
+    .cart-fab {
+        width: 38px !important;
+        height: 38px !important;
+        box-sizing: border-box;
+        border: 2px solid #fff;
+        border-radius: 50%;
+    }
+
+    .tm-sf-location {
+        left: auto;
+        right: 12px;
+        top: auto;
+        bottom: calc(105px + env(safe-area-inset-bottom, 0px));
+        background: #2563eb;
+        animation: none;
+    }
+
+    .tm-sf-call {
+        background: #082b50;
+    }
+
+    .tm-sf-whatsapp {
+        background: #25d366;
+    }
+
+    .np-floating-cart,
+    .cart-fab {
+        right: 12px !important;
+        top: auto !important;
+        bottom: calc(151px + env(safe-area-inset-bottom, 0px)) !important;
+        background: #c65a00 !important;
+        color: #fff;
+        font-size: 18px;
+        z-index: 1150;
+        padding: 0;
+    }
+
+    .tm-sf-location svg,
+    .tm-sf-button svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .np-floating-cart-count,
+    .cart-fab .count {
+        min-width: 16px;
+        height: 16px;
+        font-size: 10px;
+        padding: 1px 3px;
+        background: #082b50;
+        color: #fff;
+    }
+}
