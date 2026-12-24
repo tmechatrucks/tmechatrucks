@@ -78,7 +78,7 @@
 
     .tm-sf-contact {
         right: 12px;
-        bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(113px + env(safe-area-inset-bottom, 0px));
         gap: 9px;
     }
 
@@ -109,7 +109,7 @@
 
     .tm-sf-contact {
         right: 12px;
-        bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(113px + env(safe-area-inset-bottom, 0px));
         gap: 8px;
     }
 
@@ -128,7 +128,7 @@
         left: auto;
         right: 12px;
         top: auto;
-        bottom: calc(105px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(205px + env(safe-area-inset-bottom, 0px));
         background: #2563eb;
         animation: none;
     }
@@ -145,7 +145,7 @@
     .cart-fab {
         right: 12px !important;
         top: auto !important;
-        bottom: calc(151px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(251px + env(safe-area-inset-bottom, 0px)) !important;
         background: #c65a00 !important;
         color: #fff;
         font-size: 18px;
