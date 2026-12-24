@@ -17,8 +17,8 @@
 
 .tm-sf-location {
     position: fixed;
-    left: 18px;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    right: 18px;
+    bottom: calc(144px + env(safe-area-inset-bottom, 0px));
     z-index: 1100;
     animation: tm-sf-wiggle 5s infinite;
 }
@@ -72,8 +72,8 @@
 
 @media(max-width:600px) {
     .tm-sf-location {
-        left: 10px;
-        bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+        right: 12px;
+        bottom: calc(121px + env(safe-area-inset-bottom, 0px));
     }
 
     .tm-sf-contact {
